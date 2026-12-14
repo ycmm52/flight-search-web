@@ -78,10 +78,10 @@
       'box-shadow:0 6px 24px rgba(0,0,0,.35)',
       'pointer-events:none',
     ].join(';');
-    const when = stamp(index && index.generated_at);
+    const when = stamp(index && index.data_captured_at);
     bar.textContent =
       '靜態快照' +
-      (when ? ' · 產生於 ' + when : '') +
+      (when ? ' · 資料時間 ' + when : '') +
       ' · 篩選／分頁／單班明細只在本機 WebUI 有效';
     document.body.appendChild(bar);
   };
