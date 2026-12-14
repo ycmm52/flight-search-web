@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "data": {
+    "config_path": "configs/2027-06-nagoya-openjaw.toml",
+    "db_path": "~/.local/share/flight-search/fares.db",
+    "database_missing": false,
+    "schema_version": 5,
+    "last_captured_at": "2026-12-14T12:26:16+00:00",
+    "legs": [
+      {
+        "name": "outbound",
+        "trip": "ONE_WAY",
+        "origins": [
+          "TPE"
+        ],
+        "destinations": [
+          "NGO"
+        ],
+        "from_date": "2027-05-01",
+        "to_date": "2027-06-19",
+        "return_from_date": null,
+        "return_to_date": null,
+        "refresh_window_days": 1,
+        "cabin": "ECONOMY",
+        "currency": "TWD",
+        "enabled": true,
+        "query_mode": "per_route",
+        "priority": 1
+      },
+      {
+        "name": "return",
+        "trip": "ONE_WAY",
+        "origins": [
+          "NRT",
+          "HND"
+        ],
+        "destinations": [
+          "TPE"
+        ],
+        "from_date": "2027-05-09",
+        "to_date": "2027-06-27",
+        "return_from_date": null,
+        "return_to_date": null,
+        "refresh_window_days": 1,
+        "cabin": "ECONOMY",
+        "currency": "TWD",
+        "enabled": true,
+        "query_mode": "per_route",
+        "priority": 1
+      }
+    ],
+    "trips": [
+      {
+        "name": "nagoya-tokyo",
+        "outbound": "outbound",
+        "return_leg": "return",
+        "min_nights": 8,
+        "max_nights": 8,
+        "max_total_price": null,
+        "airlines": [],
+        "max_stops": null
+      }
+    ],
+    "plans": [
+      {
+        "name": "sat-sun-8n",
+        "label": "六去日回 9天8夜（名古屋進、東京出）",
+        "notes": null,
+        "source_type": "trip",
+        "trip": "nagoya-tokyo",
+        "leg": null,
+        "depart_weekdays": [
+          "SAT"
+        ],
+        "return_weekdays": [
+          "SUN"
+        ],
+        "min_nights": 8,
+        "max_nights": 8,
+        "stay_nights": [],
+        "outbound_depart_hours": null,
+        "outbound_arrive_hours": null,
+        "return_depart_hours": null,
+        "return_arrive_hours": null,
+        "max_stops": null,
+        "max_duration_min": null,
+        "airlines": [],
+        "exclude_airlines": [],
+        "no_self_transfer": false,
+        "no_mixed_cabin": false,
+        "max_total_price": null,
+        "target_total_price": null,
+        "slot_count": 8,
+        "covered_slots": 8,
+        "uncovered_slots": []
+      }
+    ],
+    "observed": {
+      "airlines": [
+        "7G",
+        "BR",
+        "CI",
+        "CX",
+        "CZ",
+        "GK",
+        "IT",
+        "JL",
+        "JX",
+        "KE",
+        "MM",
+        "NH",
+        "PR",
+        "SL",
+        "TR",
+        "UO"
+      ],
+      "airports": [
+        "HND",
+        "NGO",
+        "NRT",
+        "TPE"
+      ],
+      "currencies": [
+        "TWD"
+      ]
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-14T13:05:05+00:00",
+    "read_only": true,
+    "schema_version": 5,
+    "database_missing": false,
+    "truncated": false
+  }
+}

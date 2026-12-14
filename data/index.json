@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-14T13:05:05.950818+00:00",
+  "routes": {
+    "plans": "plans.json",
+    "meta": "meta.json",
+    "overview": "overview.json",
+    "flights": "flights.json",
+    "report": "report.json",
+    "calendar": "calendar.json",
+    "movers": "movers.json",
+    "history/flight": "history-flight.json",
+    "history/unit": "history-unit.json",
+    "status": "status.json"
+  },
+  "failures": {}
+}

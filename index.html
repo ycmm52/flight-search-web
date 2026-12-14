@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="架在本機票價資料庫上的唯讀票價台：搜尋、價格歷史、熱區圖，以及系統主控台。">
+    <title>靜態快照 — 航班票價台 — 本機唯讀</title>
+    <!--
+      圖示刻意採用 `data:` URI。若沒有宣告圖示，瀏覽器會去要 /favicon.ico，那等於在
+      /static/* 之外多一個請求；這個頁面必須連一個都不能有。伺服器 CSP 的
+      `img-src 'self' data:` 已經允許它。
+    -->
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <!--
+      外殼。這個檔案負責語意地標與掛載點；app.js 會填入頂端列、工作區分頁、#main、
+      抽屜、比較匣、快速鍵表與提示訊息。這裡沒有任何行內執行的腳本，也沒有任何 on*=
+      處理器：唯一的腳本是最下方那個延後載入的模組，而那正是 `script-src 'self'` 所
+      允許的。每個資源都是同源的 /static/* 路徑。
+    -->
+    <div class="app" id="app">
+      <a class="skip-link" href="#main">跳至主要內容</a>
+
+      <header class="topbar">
+        <h1 class="sr-only">航班票價台 — 本機唯讀</h1>
+        <div class="topbar__inner" id="topbar-inner">
+          <span class="brand">
+            <span class="brand__mark" aria-hidden="true">FS</span>
+            <span class="brand__name">航班票價台</span>
+          </span>
+          <span class="readonly-badge">本機唯讀</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="工作區">
+        <div class="tabs__inner" id="tabs-inner" role="tablist" aria-label="工作區"></div>
+      </nav>
+
+      <main class="main" id="main" role="tabpanel" tabindex="-1" aria-labelledby="tab-overview">
+        <noscript>
+          <section class="view">
+            <header class="view__head">
+              <div class="stack stack--tight">
+                <h2 class="view__title">這個介面需要 JavaScript</h2>
+                <p class="view__sub">
+                  這是一個本機、零相依的頁面：整個介面就是幾個 ES 模組，全部由同一個
+                  伺服器提供，任何東西都不會離開你的機器。
+                </p>
+              </div>
+            </header>
+            <div class="banner banner--info">
+              <span class="stack stack--tight">
+                <span class="small strong">每個畫面也都可以用命令列讀取</span>
+                <span class="tiny mono code">flightsearch status --doctor</span>
+                <span class="tiny mono code">flightsearch report --leg outbound --matrix</span>
+                <span class="tiny mono code">flightsearch history --leg outbound --date 2027-05-01</span>
+                <span class="tiny muted">
+                  同樣的資料也以 JSON 形式放在 /api/v1/ 底下，任何本機工具都能取用。
+                </span>
+              </span>
+            </div>
+          </section>
+        </noscript>
+        <p class="banner banner--info" id="boot-note">
+          正在載入本機票價台…
+          <span class="tiny muted">
+            如果這行一直留在畫面上，表示 <code>/static/app.js</code> 沒有載入成功 ——
+            請檢查執行 <code>flightsearch web</code> 的那個終端機。
+          </span>
+        </p>
+      </main>
+
+      <!-- 外殼自己的掛載點。每一個都在主要地標之外，這樣工作區重繪時，絕不會在互動
+           途中把開啟中的抽屜、比較匣或提示訊息拔掉。 -->
+      <div id="drawer-mount"></div>
+      <div id="tray-mount"></div>
+      <div id="modal-mount"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="./static-snapshot.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

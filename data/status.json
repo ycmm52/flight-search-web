@@ -1,0 +1,244 @@
+{
+  "ok": true,
+  "data": {
+    "budget": {
+      "local_date": "2026-12-14",
+      "used": 24,
+      "cap": 60,
+      "daily_page_fetches_ceiling": 100,
+      "min_seconds_between_fetches_floor": 2.0,
+      "remaining": 36,
+      "min_seconds_between_fetches": 8.0
+    },
+    "units": {
+      "total_configured": 24,
+      "active": 24,
+      "past": 0,
+      "fresh": 24,
+      "stale": 0,
+      "never_attempted": 0,
+      "backoff": 0,
+      "next_backoff_expiry": null
+    },
+    "legs": [
+      {
+        "name": "outbound",
+        "trip": "ONE_WAY",
+        "active_units": 8,
+        "fresh_units": 8,
+        "stale_units": 0,
+        "backoff_units": 0,
+        "observations": 95,
+        "min_departure_date": "2027-05-01",
+        "max_departure_date": "2027-06-19",
+        "last_captured_at": "2026-12-14T12:25:31+00:00"
+      },
+      {
+        "name": "return",
+        "trip": "ONE_WAY",
+        "active_units": 16,
+        "fresh_units": 16,
+        "stale_units": 0,
+        "backoff_units": 0,
+        "observations": 263,
+        "min_departure_date": "2027-05-09",
+        "max_departure_date": "2027-06-27",
+        "last_captured_at": "2026-12-14T12:26:16+00:00"
+      }
+    ],
+    "watch": {
+      "open": true,
+      "state": "open",
+      "next_transition_at": null,
+      "interval_seconds": 60.0
+    },
+    "recent_runs": [
+      {
+        "id": 19,
+        "started_at": "2026-12-14T12:24:45+00:00",
+        "finished_at": "2026-12-14T12:26:25+00:00",
+        "attempted": 12,
+        "succeeded": 12,
+        "failed": 0,
+        "observations": 112,
+        "note": null
+      },
+      {
+        "id": 18,
+        "started_at": "2026-12-14T08:13:01+00:00",
+        "finished_at": "2026-12-14T08:13:01+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 17,
+        "started_at": "2026-12-14T02:11:48+00:00",
+        "finished_at": "2026-12-14T02:13:00+00:00",
+        "attempted": 9,
+        "succeeded": 9,
+        "failed": 0,
+        "observations": 81,
+        "note": null
+      },
+      {
+        "id": 16,
+        "started_at": "2026-12-13T20:11:29+00:00",
+        "finished_at": "2026-12-13T20:11:47+00:00",
+        "attempted": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "observations": 27,
+        "note": null
+      },
+      {
+        "id": 15,
+        "started_at": "2026-12-13T14:11:28+00:00",
+        "finished_at": "2026-12-13T14:11:28+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 14,
+        "started_at": "2026-12-13T08:11:27+00:00",
+        "finished_at": "2026-12-13T08:11:27+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 13,
+        "started_at": "2026-12-13T08:07:28+00:00",
+        "finished_at": "2026-12-13T08:07:28+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 12,
+        "started_at": "2026-12-13T07:58:26+00:00",
+        "finished_at": "2026-12-13T07:58:26+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 11,
+        "started_at": "2026-12-13T02:34:00+00:00",
+        "finished_at": "2026-12-13T02:34:00+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (12 inside the refresh window)"
+      },
+      {
+        "id": 10,
+        "started_at": "2026-12-12T20:32:48+00:00",
+        "finished_at": "2026-12-12T20:34:00+00:00",
+        "attempted": 9,
+        "succeeded": 9,
+        "failed": 0,
+        "observations": 83,
+        "note": null
+      }
+    ],
+    "db_stats": {
+      "exists": true,
+      "sizes": {
+        "db": 253952,
+        "wal": 0,
+        "shm": 0,
+        "total": 253952
+      },
+      "schema_version": 5,
+      "tables": {
+        "observation": 358,
+        "unit_state": 24,
+        "api_ledger": 5,
+        "run_log": 19,
+        "runtime_state": 1,
+        "fetch_cache": 24
+      },
+      "orphan_legs": []
+    },
+    "doctor": {
+      "ok": true,
+      "summary": "warn",
+      "checks": [
+        {
+          "name": "config",
+          "status": "ok",
+          "summary": "2 leg(s), 1 trip(s), database ~/.local/share/flight-search/fares.db",
+          "remediation": null
+        },
+        {
+          "name": "fli_adapter",
+          "status": "ok",
+          "summary": "fli is importable: live scan/watch/probe are available",
+          "remediation": null
+        },
+        {
+          "name": "database",
+          "status": "ok",
+          "summary": "schema v5",
+          "remediation": null
+        },
+        {
+          "name": "integrity",
+          "status": "ok",
+          "summary": "PRAGMA quick_check ok",
+          "remediation": null
+        },
+        {
+          "name": "wal_size",
+          "status": "ok",
+          "summary": "no -wal beside the database (253952 byte(s) in the file)",
+          "remediation": null
+        },
+        {
+          "name": "run_lock",
+          "status": "warn",
+          "summary": "skipped: probe_lock=False",
+          "remediation": null
+        },
+        {
+          "name": "backoff",
+          "status": "ok",
+          "summary": "no backed-off unit in a configured leg",
+          "remediation": null
+        },
+        {
+          "name": "orphan_legs",
+          "status": "ok",
+          "summary": "no orphan legs",
+          "remediation": null
+        },
+        {
+          "name": "block",
+          "status": "ok",
+          "summary": "no day-level block: today's fetches are allowed",
+          "remediation": null
+        }
+      ]
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-14T13:05:05+00:00",
+    "read_only": true,
+    "schema_version": 5,
+    "database_missing": false,
+    "truncated": false
+  }
+}
