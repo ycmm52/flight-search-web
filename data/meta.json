@@ -1,7 +1,7 @@
 {
   "ok": true,
   "data": {
-    "config_path": "~/GitHub/flight-search/configs/2027-06-nagoya-openjaw.toml",
+    "config_path": "<repo>/configs/2027-06-nagoya-openjaw.toml",
     "db_path": "~/.local/share/flight-search/fares.db",
     "database_missing": false,
     "schema_version": 5,
