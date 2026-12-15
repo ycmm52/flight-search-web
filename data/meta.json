@@ -5,7 +5,7 @@
     "db_path": "~/.local/share/flight-search/fares.db",
     "database_missing": false,
     "schema_version": 5,
-    "last_captured_at": "2026-12-14T12:26:16+00:00",
+    "last_captured_at": "2026-12-15T01:15:04+00:00",
     "legs": [
       {
         "name": "outbound",
@@ -99,6 +99,7 @@
       "airlines": [
         "7G",
         "BR",
+        "CA",
         "CI",
         "CX",
         "CZ",
@@ -108,6 +109,7 @@
         "JX",
         "KE",
         "MM",
+        "MU",
         "NH",
         "PR",
         "SL",
@@ -126,7 +128,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-12-14T12:26:16+00:00",
+    "generated_at": "2026-12-15T01:15:04+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
