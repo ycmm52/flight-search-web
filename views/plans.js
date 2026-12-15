@@ -12,7 +12,7 @@
  *   - Flight clocks use `fmtClock` (airport-local); `last_captured_at` uses `stampText` (UTC).
  */
 
-import { el, fmtClock, fmtPrice, pct, safeBookingUrl, signed } from '../dom.js';
+import { el, fmtClock, fmtDropTag, fmtPrice, pct, safeBookingUrl, signed } from '../dom.js';
 import { planSlotBars, sparkline, emptyState } from '../charts.js';
 import { airlineName, cityName, legName, stopsName } from '../i18n.js';
 
@@ -343,8 +343,8 @@ function combinerFlightItem(row, groupName, isSelected, currency, starred, compa
   const isPin = Boolean(compared && compared[uid]);
   const arrAt = outboundArrivalAt(row);
   const flags = [];
-  const d = finite(row.prev_delta);
-  if (d !== null && d < 0) flags.push(badge('降價', 'drop'));
+  const dropLabel = fmtDropTag(row.prev_delta, row.prev_delta_pct, row.currency || currency, row.latest_price);
+  if (dropLabel !== '') flags.push(badge(dropLabel, 'drop'));
   if (row.self_transfer === true || row.self_transfer === 1) flags.push(badge('自行轉機', 'selfxfer'));
   if (row.mixed_cabin === true || row.mixed_cabin === 1) flags.push(badge('混艙', 'mixed'));
   return el(
@@ -815,8 +815,8 @@ function slotCard(slot, props, actions) {
     if (slot.is_cheapest_slot) badges.push(badge('#1 最便宜', 'fresh'));
     if (resolved.displayMeetsTarget) badges.push(badge('達標', 'target'));
     if (!resolved.isCustomSelected && slot.at_low) badges.push(badge('=低點', 'low'));
-    const d = finite(resolved.displayDelta);
-    if (d !== null && d < 0) badges.push(badge('降價', 'drop'));
+    const dropLabel = fmtDropTag(resolved.displayDelta, resolved.displayDeltaPct, cur, resolved.displayPrice);
+    if (dropLabel !== '') badges.push(badge(dropLabel, 'drop'));
     if (slot.stale) badges.push(badge('待更新', 'stale'));
   } else if (slot.status === 'partial') {
     badges.push(badge(slot.outbound_count > 0 ? '僅有去程' : '僅有回程', 'sched'));

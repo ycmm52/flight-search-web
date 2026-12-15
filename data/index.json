@@ -1,8 +1,8 @@
 {
   "version": 2,
   "data_captured_at": "2026-12-15T07:16:21+00:00",
-  "last_commit_at": "2026-12-15T12:58:29+00:00",
-  "last_commit_sha": "7dfc7c1",
+  "last_commit_at": "2026-12-15T13:05:04+00:00",
+  "last_commit_sha": "3cd6751",
   "routes": {
     "plans": "plans.json",
     "meta": "meta.json",

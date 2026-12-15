@@ -16,7 +16,7 @@
  * validated by `safeBookingUrl`; when it fails, no anchor is emitted at all.
  */
 
-import { el, fmtClock, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
+import { el, fmtClock, fmtDropTag, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
 import { sparkline } from '../charts.js';
 import { airlineName, cityName, legName, stopsName, termName, tripTypeName } from '../i18n.js';
 
@@ -168,8 +168,8 @@ export function statusBadges(row) {
   const tags = [];
   const samples = finite(row.samples);
   if (isAtLow(row)) tags.push(badge(termName('at_low'), 'low'));
-  const change = finite(row.prev_delta);
-  if (change !== null && change < 0) tags.push(badge(termName('drop'), 'drop'));
+  const dropLabel = fmtDropTag(row.prev_delta, row.prev_delta_pct, row.currency, row.latest_price);
+  if (dropLabel !== '') tags.push(badge(dropLabel, 'drop'));
   if (row.present_in_latest === false) tags.push(badge(termName('gone'), 'gone'));
   if (row.schedule_changed === true) tags.push(badge('時刻異動', 'sched'));
   if (row.self_transfer === true || row.self_transfer === 1) tags.push(badge('自行轉機', 'selfxfer'));

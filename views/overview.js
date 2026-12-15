@@ -16,7 +16,7 @@
  * explicit "Acknowledge price" → one last-run + doctor summary line.
  */
 
-import { el, fmtClock, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
+import { el, fmtClock, fmtDropTag, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
 import { airlineName, cityName, legName, stopsName } from '../i18n.js';
 
 const EM_DASH = '\u2014';
@@ -133,8 +133,8 @@ function doctorStatusText(status, ok) {
 function tagsOf(row) {
   const tags = [];
   if (isAtLow(row)) tags.push(badge('=低點', 'low'));
-  const change = finite(row.prev_delta);
-  if (change !== null && change < 0) tags.push(badge('降價', 'drop'));
+  const dropLabel = fmtDropTag(row.prev_delta, row.prev_delta_pct, row.currency, row.latest_price);
+  if (dropLabel !== '') tags.push(badge(dropLabel, 'drop'));
   if (row.present_in_latest === false) tags.push(badge('已下架', 'gone'));
   if (row.schedule_changed === true) tags.push(badge('時刻\u0394', 'sched'));
   if (row.self_transfer === true || row.self_transfer === 1) tags.push(badge('自行轉機', 'selfxfer'));

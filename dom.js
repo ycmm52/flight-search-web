@@ -478,3 +478,29 @@ export function signed(value, digits = 0) {
 export function isAtLow(row) {
   return Boolean(row && (row.buy_signal === 'at_low' || row.at_low === true));
 }
+
+/**
+ * Format a price-drop badge showing the actual decreased amount and percentage,
+ * e.g. `↓ TWD 500 (-8.3%)`. Falls back to computing the percentage from `latestPrice`
+ * when `deltaPct` is absent. Returns `''` when `delta` is missing or not negative.
+ *
+ * @param {*} delta
+ * @param {*} deltaPct
+ * @param {string} [currency]
+ * @param {*} [latestPrice]
+ * @returns {string}
+ */
+export function fmtDropTag(delta, deltaPct, currency, latestPrice) {
+  const change = toNumber(delta);
+  if (change === null || change >= 0) return '';
+  let percent = toNumber(deltaPct);
+  if (percent === null) {
+    const latest = toNumber(latestPrice);
+    if (latest !== null) {
+      const prev = latest - change;
+      if (prev > 0) percent = (change / prev) * 100;
+    }
+  }
+  const amount = fmtPrice(Math.abs(change), currency);
+  return percent === null ? '\u2193 ' + amount : '\u2193 ' + amount + ' (' + pct(percent) + ')';
+}

@@ -18,7 +18,7 @@
  * through `el()`, and an unsafe `booking_url` emits no anchor.
  */
 
-import { el, fmtPrice, fmtClock, isAtLow, pct, signed, safeBookingUrl } from '../dom.js';
+import { el, fmtDropTag, fmtPrice, fmtClock, isAtLow, pct, signed, safeBookingUrl } from '../dom.js';
 import { overlay, seriesToken, seriesDash } from '../charts.js';
 import { MAX_COMPARE } from '../state.js';
 import { airlineName, cityName } from '../i18n.js';
@@ -178,8 +178,8 @@ function compareRow(label, value) {
 function flagsOf(row) {
   const flags = [];
   if (isAtLow(row)) flags.push('=低點');
-  const change = finite(row.prev_delta);
-  if (change !== null && change < 0) flags.push('降價');
+  const dropLabel = fmtDropTag(row.prev_delta, row.prev_delta_pct, row.currency, row.latest_price);
+  if (dropLabel !== '') flags.push(dropLabel);
   if (row.present_in_latest === false) flags.push('已下架');
   if (row.schedule_changed === true) flags.push('時刻\u0394');
   if (row.self_transfer === true || row.self_transfer === 1) flags.push('自行轉機');
