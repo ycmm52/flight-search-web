@@ -633,6 +633,15 @@ export function plansParams(url, legs) {
 /* The shell                                                          */
 /* ------------------------------------------------------------------ */
 
+function isStaticSnapshot(win) {
+  return Boolean(
+    win &&
+      typeof win === 'object' &&
+      win.__FLIGHTSEARCH_STATIC__ &&
+      win.__FLIGHTSEARCH_STATIC__.active === true,
+  );
+}
+
 /**
  * Build the shell over a document. Split out of `boot()` so a harness can supply a stub
  * document and a stub API without touching a browser.
@@ -924,7 +933,13 @@ export function createShell(options) {
         el('span', { class: 'brand__name' }, '航班票價台'),
       ),
     );
-    bar.appendChild(el('span', { class: 'readonly-badge' }, '本機唯讀'));
+    bar.appendChild(
+      el(
+        'span',
+        { class: 'readonly-badge' },
+        isStaticSnapshot(win) ? '靜態快照' : '本機唯讀',
+      ),
+    );
     ui.nodes.meta = el('span', { class: 'topbar__meta', id: 'topbar-meta' });
     bar.appendChild(ui.nodes.meta);
     bar.appendChild(el('span', { class: 'topbar__spacer' }));
@@ -986,7 +1001,7 @@ export function createShell(options) {
         {
           class: 'btn btn--sm btn--ghost',
           type: 'button',
-          'aria-label': '從本機資料庫重新整理',
+          'aria-label': isStaticSnapshot(win) ? '重新載入靜態快照資料' : '從本機資料庫重新整理',
           on: { click: refresh },
         },
         '\u21bb 重新整理',
@@ -1838,7 +1853,19 @@ export function createShell(options) {
   async function loadMatrix(url, signal) {
     await ensureMeta(signal);
     const trip = typeof url.trip === 'string' && url.trip !== '' ? url.trip : '';
-    const scope = trip !== '' ? { mode: 'trip', trip } : { mode: 'leg', leg: url.leg || firstLegName() };
+    const explicitLeg = typeof url.leg === 'string' && url.leg !== '' ? url.leg : '';
+    const allLegs = legsOf();
+    const hasRoundTripLeg = allLegs.some((entry) => entry && entry.trip === 'ROUND_TRIP');
+    const defaultTrip =
+      trip === '' && explicitLeg === '' && !hasRoundTripLeg && tripsOf().length > 0
+        ? firstTripName()
+        : '';
+    const scope =
+      trip !== ''
+        ? { mode: 'trip', trip }
+        : defaultTrip !== ''
+          ? { mode: 'trip', trip: defaultTrip }
+          : { mode: 'leg', leg: explicitLeg || firstLegName() };
     const [report, calendar] = await Promise.all([
       api.report(Object.assign({ limit: REPORT_LIMIT }, scope), { signal }),
       api.calendar(scope, { signal }),
@@ -1900,16 +1927,35 @@ export function createShell(options) {
         ui.historyMode = value === 'percent' ? 'percent' : 'absolute';
         paint('history');
       },
+      inspect: (uid, trigger) => openInspector(uid, { trigger: trigger || null }),
     };
+  }
+
+  function defaultHistoryDate(hmode, legName, tripName) {
+    if (hmode === 'trip') {
+      const tripSpec = tripsOf().find((t) => t && t.name === tripName) || null;
+      const outSpec = tripSpec && tripSpec.outbound ? legByName(tripSpec.outbound) : null;
+      if (outSpec && typeof outSpec.from_date === 'string' && outSpec.from_date !== '') {
+        return outSpec.from_date;
+      }
+    }
+    const spec = legName ? legByName(legName) : null;
+    if (spec && typeof spec.from_date === 'string' && spec.from_date !== '') {
+      return spec.from_date;
+    }
+    const first = legsOf()[0];
+    return first && typeof first.from_date === 'string' ? first.from_date : '';
   }
 
   /** The selection props the history view reads, rebuilt from the URL plus local toggles. */
   function historySelection(url) {
     const hmode = url.hmode === 'trip' ? 'trip' : 'flight';
+    const leg = url.leg || firstLegName();
+    const trip = url.trip || firstTripName();
     return {
-      leg: url.leg || firstLegName(),
-      trip: url.trip || firstTripName(),
-      date: url.date || '',
+      leg,
+      trip,
+      date: url.date || defaultHistoryDate(hmode, leg, trip),
       rdate: url.rdate || '',
       hmode,
       mode: ui.historyMode,
@@ -2341,6 +2387,12 @@ export function createShell(options) {
           }
         }
       }
+    }
+    const overviewPayload = ui.cache.overview && ui.cache.overview.overview;
+    if (overviewPayload && typeof overviewPayload === 'object') {
+      if (Array.isArray(overviewPayload.top_drops)) rows.push(...overviewPayload.top_drops);
+      if (Array.isArray(overviewPayload.top_jumps)) rows.push(...overviewPayload.top_jumps);
+      if (Array.isArray(overviewPayload.best_deals)) rows.push(...overviewPayload.best_deals);
     }
     rows.push(...ui.compareRows);
     for (const row of rows) {
@@ -3001,9 +3053,10 @@ export function boot(options) {
   }
   shell.start();
   const win = (options && options.window) || globalThis.window;
-  if (win && typeof globalThis.fetch === 'function') {
+  if (win && typeof globalThis.fetch === 'function' && !isStaticSnapshot(win)) {
     // Keep the server's idle-exit timer alive while this tab exists. `just run` starts
-    // it with `--idle-exit`, and closing the tab is what stops it.
+    // it with `--idle-exit`, and closing the tab is what stops it. Static snapshot hosts
+    // have no local server to keep alive.
     startHeartbeat(win, (url, init) => globalThis.fetch(url, init));
   }
   return shell;

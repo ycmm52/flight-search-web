@@ -18,9 +18,9 @@
  * tree as Text nodes through `el()`.
  */
 
-import { el, fmtPrice } from '../dom.js';
+import { el, fmtClock, fmtPrice } from '../dom.js';
 import { weekdayBars, stayBars, emptyState } from '../charts.js';
-import { cityName, legName, tripTypeName } from '../i18n.js';
+import { airlineName, cityName, legName, stopsName, tripTypeName } from '../i18n.js';
 
 const EM_DASH = '\u2014';
 const WEEKDAY_SHORT = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
@@ -89,7 +89,54 @@ function cellText(value, metric) {
   return fmtPrice(value, '');
 }
 
-function heatmapGroup(group, metric, actions) {
+function rowDetailHint(row) {
+  if (!row || typeof row !== 'object') return '';
+  if (row.outbound_carrier || row.return_carrier) {
+    const outC = airlineName(row.outbound_carrier || '', '', row.outbound_carrier || '');
+    const retC = airlineName(row.return_carrier || '', '', row.return_carrier || '');
+    const outNum = typeof row.out_flight_number === 'string' && row.out_flight_number !== '' ? row.out_flight_number : '';
+    const retNum = typeof row.return_flight_number === 'string' && row.return_flight_number !== '' ? row.return_flight_number : '';
+    const outClock = fmtClock(row.out_departure_at);
+    const retClock = fmtClock(row.return_departure_at);
+    const parts = [];
+    if (outC !== EM_DASH || outNum !== '') {
+      parts.push('去 ' + [outC !== EM_DASH ? outC : '', outNum, outClock !== '--:--' ? outClock : ''].filter(Boolean).join(' '));
+    }
+    if (retC !== EM_DASH || retNum !== '') {
+      parts.push('回 ' + [retC !== EM_DASH ? retC : '', retNum, retClock !== '--:--' ? retClock : ''].filter(Boolean).join(' '));
+    }
+    return parts.join(' / ');
+  }
+  const carrier = airlineName(row.latest_airline || '', '', row.latest_airline || '');
+  const num = typeof row.flight_number === 'string' ? row.flight_number : '';
+  const dep = fmtClock(row.departure_at);
+  const arr = fmtClock(row.outbound_arrival_at || row.arrival_at);
+  const stops = finite(row.outbound_stops);
+  const bits = [];
+  if (carrier !== EM_DASH) bits.push(carrier);
+  if (num !== '') bits.push(num);
+  if (dep !== '--:--') bits.push(dep + (arr !== '--:--' ? '\u2192' + arr : ''));
+  if (stops !== null) bits.push(stopsName(stops));
+  return bits.join(' ');
+}
+
+function rowIndex(reportRows) {
+  const map = new Map();
+  for (const row of Array.isArray(reportRows) ? reportRows : []) {
+    if (!row || typeof row !== 'object') continue;
+    const dep = String(row.departure_date || '');
+    const ret = String(row.return_date || '');
+    const cur = String(row.currency || '');
+    const route =
+      row.return_origin || row.return_destination
+        ? String(row.origin || '') + '-' + String(row.destination || '') + ' / ' + String(row.return_origin || '') + '-' + String(row.return_destination || '')
+        : String(row.origin || '') + '-' + String(row.destination || '');
+    map.set(route + '|' + cur + '|' + dep + '|' + ret, row);
+  }
+  return map;
+}
+
+function heatmapGroup(group, metric, actions, detailMap) {
   const currency = currencyOf(group.currency);
   const departures = Array.isArray(group.departures) ? group.departures : [];
   const rawReturns = Array.isArray(group.returns) ? group.returns : [];
@@ -134,6 +181,11 @@ function heatmapGroup(group, metric, actions) {
         const value = cellValue(cell, metric);
         const classes = ['matrix__cell', intensity(value, low, high)];
         if (cell.at_low === true) classes.push('matrix__cell--low');
+        const detailRow =
+          detailMap && typeof detailMap.get === 'function'
+            ? detailMap.get(String(group.route || group.label || '') + '|' + currency + '|' + departure + '|' + column)
+            : null;
+        const hint = rowDetailHint(detailRow);
         return el(
           'td',
           null,
@@ -146,7 +198,8 @@ function heatmapGroup(group, metric, actions) {
                 departure +
                 (column === '' ? '' : ' \u2192 ' + column) +
                 ' \u00b7 ' +
-                (finite(cell.nights) === null ? '單程' : finite(cell.nights) + ' 晚'),
+                (finite(cell.nights) === null ? '單程' : finite(cell.nights) + ' 晚') +
+                (hint !== '' ? ' \u00b7 最低：' + hint : ''),
               dataset: {
                 departure: departure,
                 returned: column,
@@ -546,6 +599,8 @@ export function render(props) {
         )
       : null;
 
+  const detailMap = rowIndex(report.rows);
+
   return el(
     'section',
     { class: 'view', 'aria-labelledby': 'view-matrix' },
@@ -581,7 +636,7 @@ export function render(props) {
             '熱度圖至少需要一個有票價的來回查詢單元；單程航段沒有回程軸。',
           ),
         )
-      : el('div', { class: 'stack' }, heatmaps.map((group) => heatmapGroup(group, metric, actions))),
+      : el('div', { class: 'stack' }, heatmaps.map((group) => heatmapGroup(group, metric, actions, detailMap))),
     months.length === 0
       ? el(
           'div',

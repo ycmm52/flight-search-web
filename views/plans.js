@@ -129,15 +129,35 @@ function flightStopsValue(row) {
   return finite(row && row.stops);
 }
 
+function layoverCodes(raw) {
+  if (typeof raw !== 'string' || raw === '') return [];
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const codes = [];
+  for (const item of parsed) {
+    if (item === null || typeof item !== 'object') continue;
+    const code = item.airport || item.code || item.iata || item.airport_code || item.station;
+    if (typeof code === 'string' && code !== '' && code.length <= 8) codes.push(code);
+  }
+  return codes;
+}
+
 function flightSummaryText(row) {
   if (!row || typeof row !== 'object') return EM_DASH;
   const carrier = airlineName(row.airline || '', row.airline_name || '', '');
   const number = typeof row.flight_number === 'string' ? row.flight_number : '';
   const stops = flightStopsValue(row);
+  const layovers = layoverCodes(row.layovers_json);
   const parts = [];
   if (carrier !== '' && carrier !== EM_DASH) parts.push(carrier);
   if (number !== '') parts.push(number);
-  parts.push(stops === null ? '轉機未知' : stopsName(stops));
+  const stopsLabel = stops === null ? '轉機未知' : stopsName(stops);
+  parts.push(layovers.length > 0 ? stopsLabel + ' (' + layovers.join('/') + ')' : stopsLabel);
   const dur = finite(row.outbound_duration_min) !== null ? row.outbound_duration_min : row.duration_min;
   if (finite(dur) !== null) parts.push(durationText(dur));
   return parts.join(' \u00b7 ');
@@ -322,6 +342,11 @@ function combinerFlightItem(row, groupName, isSelected, currency, starred, compa
   const isStar = Boolean(starred && starred[uid]);
   const isPin = Boolean(compared && compared[uid]);
   const arrAt = outboundArrivalAt(row);
+  const flags = [];
+  const d = finite(row.prev_delta);
+  if (d !== null && d < 0) flags.push(badge('降價', 'drop'));
+  if (row.self_transfer === true || row.self_transfer === 1) flags.push(badge('自行轉機', 'selfxfer'));
+  if (row.mixed_cabin === true || row.mixed_cabin === 1) flags.push(badge('混艙', 'mixed'));
   return el(
     'div',
     {
@@ -346,14 +371,16 @@ function combinerFlightItem(row, groupName, isSelected, currency, starred, compa
           { class: 'row wrap' },
           el('span', { class: 'strong' }, cityName(row.origin || '') + ' ' + String(row.origin || '') + ' \u2192 ' + cityName(row.destination || '') + ' ' + String(row.destination || '')),
           el('span', { class: 'clock' }, fmtClock(row.departure_at) + ' \u2192 ' + fmtClock(arrAt)),
+          ...flags,
         ),
         el('span', { class: 'tiny muted' }, flightSummaryText(row)),
       ),
     ),
     el(
       'div',
-      { class: 'row' },
+      { class: 'row wrap' },
       el('span', { class: 'price strong' }, fmtPrice(row.latest_price, row.currency || currency)),
+      bookLink(row.booking_url, '訂票 \u2197'),
       el(
         'button',
         {

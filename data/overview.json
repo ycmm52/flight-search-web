@@ -1274,8 +1274,8 @@
     },
     "coverage": {
       "total_active_units": 24,
-      "fresh_units": 24,
-      "stale_units": 0,
+      "fresh_units": 15,
+      "stale_units": 9,
       "never_attempted": 0,
       "backoff_units": 0
     },

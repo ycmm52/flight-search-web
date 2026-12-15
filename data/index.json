@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "data_captured_at": "2026-12-15T01:15:04+00:00",
   "routes": {
     "plans": "plans.json",
@@ -11,6 +12,93 @@
     "history/flight": "history-flight.json",
     "history/unit": "history-unit.json",
     "status": "status.json"
+  },
+  "datasets": {
+    "flights_all": "flights-all.json",
+    "plan_scopes": {
+      "": "plans.json",
+      "plan:sat-sun-8n": "plans/scope-plan_sat-sun-8n-55a5b46e.json"
+    },
+    "plan_slots": {
+      "plan:sat-sun-8n|2027-05-01..2027-05-09": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-01..2027-05-09.json",
+      "|2027-05-01..2027-05-09": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-01..2027-05-09.json",
+      "plan:sat-sun-8n|2027-05-08..2027-05-16": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-08..2027-05-16.json",
+      "|2027-05-08..2027-05-16": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-08..2027-05-16.json",
+      "plan:sat-sun-8n|2027-05-15..2027-05-23": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-15..2027-05-23.json",
+      "|2027-05-15..2027-05-23": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-15..2027-05-23.json",
+      "plan:sat-sun-8n|2027-05-22..2027-05-30": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-22..2027-05-30.json",
+      "|2027-05-22..2027-05-30": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-22..2027-05-30.json",
+      "plan:sat-sun-8n|2027-05-29..2027-06-06": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-29..2027-06-06.json",
+      "|2027-05-29..2027-06-06": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-05-29..2027-06-06.json",
+      "plan:sat-sun-8n|2027-06-05..2027-06-13": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-05..2027-06-13.json",
+      "|2027-06-05..2027-06-13": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-05..2027-06-13.json",
+      "plan:sat-sun-8n|2027-06-12..2027-06-20": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-12..2027-06-20.json",
+      "|2027-06-12..2027-06-20": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-12..2027-06-20.json",
+      "plan:sat-sun-8n|2027-06-19..2027-06-27": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-19..2027-06-27.json",
+      "|2027-06-19..2027-06-27": "plans/slot-plan_sat-sun-8n-55a5b46e-2027-06-19..2027-06-27.json"
+    },
+    "reports": {
+      "leg:outbound": "report/leg-outbound.json",
+      "leg:return": "report/leg-return.json",
+      "trip:nagoya-tokyo": "report/trip-nagoya-tokyo.json"
+    },
+    "calendars": {
+      "leg:outbound": "calendar/leg-outbound.json",
+      "leg:return": "calendar/leg-return.json",
+      "trip:nagoya-tokyo": "calendar/trip-nagoya-tokyo.json"
+    },
+    "history_flight": {
+      "outbound|2027-05-01|": "history/flight/outbound-2027-05-01.json",
+      "outbound|2027-05-08|": "history/flight/outbound-2027-05-08.json",
+      "outbound|2027-05-15|": "history/flight/outbound-2027-05-15.json",
+      "outbound|2027-05-22|": "history/flight/outbound-2027-05-22.json",
+      "outbound|2027-05-29|": "history/flight/outbound-2027-05-29.json",
+      "outbound|2027-06-05|": "history/flight/outbound-2027-06-05.json",
+      "outbound|2027-06-12|": "history/flight/outbound-2027-06-12.json",
+      "outbound|2027-06-19|": "history/flight/outbound-2027-06-19.json",
+      "return|2027-05-09|": "history/flight/return-2027-05-09.json",
+      "return|2027-05-16|": "history/flight/return-2027-05-16.json",
+      "return|2027-05-23|": "history/flight/return-2027-05-23.json",
+      "return|2027-05-30|": "history/flight/return-2027-05-30.json",
+      "return|2027-06-06|": "history/flight/return-2027-06-06.json",
+      "return|2027-06-13|": "history/flight/return-2027-06-13.json",
+      "return|2027-06-20|": "history/flight/return-2027-06-20.json",
+      "return|2027-06-27|": "history/flight/return-2027-06-27.json"
+    },
+    "history_unit": {
+      "leg|outbound|2027-05-01|": "history/unit/leg-outbound-2027-05-01.json",
+      "leg|outbound|2027-05-08|": "history/unit/leg-outbound-2027-05-08.json",
+      "leg|outbound|2027-05-15|": "history/unit/leg-outbound-2027-05-15.json",
+      "leg|outbound|2027-05-22|": "history/unit/leg-outbound-2027-05-22.json",
+      "leg|outbound|2027-05-29|": "history/unit/leg-outbound-2027-05-29.json",
+      "leg|outbound|2027-06-05|": "history/unit/leg-outbound-2027-06-05.json",
+      "leg|outbound|2027-06-12|": "history/unit/leg-outbound-2027-06-12.json",
+      "leg|outbound|2027-06-19|": "history/unit/leg-outbound-2027-06-19.json",
+      "leg|return|2027-05-09|": "history/unit/leg-return-2027-05-09.json",
+      "leg|return|2027-05-16|": "history/unit/leg-return-2027-05-16.json",
+      "leg|return|2027-05-23|": "history/unit/leg-return-2027-05-23.json",
+      "leg|return|2027-05-30|": "history/unit/leg-return-2027-05-30.json",
+      "leg|return|2027-06-06|": "history/unit/leg-return-2027-06-06.json",
+      "leg|return|2027-06-13|": "history/unit/leg-return-2027-06-13.json",
+      "leg|return|2027-06-20|": "history/unit/leg-return-2027-06-20.json",
+      "leg|return|2027-06-27|": "history/unit/leg-return-2027-06-27.json",
+      "trip|nagoya-tokyo|2027-05-01|2027-05-09": "history/unit/trip-nagoya-tokyo-2027-05-01-2027-05-09.json",
+      "trip|nagoya-tokyo|2027-05-01|": "history/unit/trip-nagoya-tokyo-2027-05-01-2027-05-09.json",
+      "trip|nagoya-tokyo|2027-05-08|2027-05-16": "history/unit/trip-nagoya-tokyo-2027-05-08-2027-05-16.json",
+      "trip|nagoya-tokyo|2027-05-08|": "history/unit/trip-nagoya-tokyo-2027-05-08-2027-05-16.json",
+      "trip|nagoya-tokyo|2027-05-15|2027-05-23": "history/unit/trip-nagoya-tokyo-2027-05-15-2027-05-23.json",
+      "trip|nagoya-tokyo|2027-05-15|": "history/unit/trip-nagoya-tokyo-2027-05-15-2027-05-23.json",
+      "trip|nagoya-tokyo|2027-05-22|2027-05-30": "history/unit/trip-nagoya-tokyo-2027-05-22-2027-05-30.json",
+      "trip|nagoya-tokyo|2027-05-22|": "history/unit/trip-nagoya-tokyo-2027-05-22-2027-05-30.json",
+      "trip|nagoya-tokyo|2027-05-29|2027-06-06": "history/unit/trip-nagoya-tokyo-2027-05-29-2027-06-06.json",
+      "trip|nagoya-tokyo|2027-05-29|": "history/unit/trip-nagoya-tokyo-2027-05-29-2027-06-06.json",
+      "trip|nagoya-tokyo|2027-06-05|2027-06-13": "history/unit/trip-nagoya-tokyo-2027-06-05-2027-06-13.json",
+      "trip|nagoya-tokyo|2027-06-05|": "history/unit/trip-nagoya-tokyo-2027-06-05-2027-06-13.json",
+      "trip|nagoya-tokyo|2027-06-12|2027-06-20": "history/unit/trip-nagoya-tokyo-2027-06-12-2027-06-20.json",
+      "trip|nagoya-tokyo|2027-06-12|": "history/unit/trip-nagoya-tokyo-2027-06-12-2027-06-20.json",
+      "trip|nagoya-tokyo|2027-06-19|2027-06-27": "history/unit/trip-nagoya-tokyo-2027-06-19-2027-06-27.json",
+      "trip|nagoya-tokyo|2027-06-19|": "history/unit/trip-nagoya-tokyo-2027-06-19-2027-06-27.json"
+    }
   },
   "failures": {}
 }

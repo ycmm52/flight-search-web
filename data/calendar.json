@@ -36,7 +36,7 @@
         "flight_count": 7,
         "at_low_count": 7,
         "drop_count": 0,
-        "stale": false
+        "stale": true
       },
       {
         "departure_date": "2027-05-22",
@@ -47,7 +47,7 @@
         "flight_count": 7,
         "at_low_count": 7,
         "drop_count": 0,
-        "stale": false
+        "stale": true
       },
       {
         "departure_date": "2027-05-29",
@@ -58,7 +58,7 @@
         "flight_count": 7,
         "at_low_count": 7,
         "drop_count": 0,
-        "stale": false
+        "stale": true
       },
       {
         "departure_date": "2027-06-05",

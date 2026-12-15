@@ -99,7 +99,7 @@
         "layovers_json": null,
         "prev_price": 6510.0,
         "total_rows": 8,
-        "stale": false
+        "stale": true
       },
       {
         "leg": "outbound",
@@ -131,7 +131,7 @@
         "layovers_json": null,
         "prev_price": 6510.0,
         "total_rows": 8,
-        "stale": false
+        "stale": true
       },
       {
         "leg": "outbound",
@@ -163,7 +163,7 @@
         "layovers_json": null,
         "prev_price": 6099.0,
         "total_rows": 8,
-        "stale": false
+        "stale": true
       },
       {
         "leg": "outbound",
@@ -311,7 +311,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": false
+            "stale": true
           },
           "2027-05-22|": {
             "latest_price": 6510.0,
@@ -320,7 +320,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": false
+            "stale": true
           },
           "2027-05-29|": {
             "latest_price": 6099.0,
@@ -329,7 +329,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": false
+            "stale": true
           },
           "2027-06-05|": {
             "latest_price": 5560.0,

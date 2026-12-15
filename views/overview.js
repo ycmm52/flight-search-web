@@ -16,8 +16,8 @@
  * explicit "Acknowledge price" → one last-run + doctor summary line.
  */
 
-import { el, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
-import { airlineName, cityName, legName } from '../i18n.js';
+import { el, fmtClock, fmtPrice, isAtLow, pct, proportion, safeBookingUrl, signed } from '../dom.js';
+import { airlineName, cityName, legName, stopsName } from '../i18n.js';
 
 const EM_DASH = '\u2014';
 
@@ -179,11 +179,99 @@ function identityLine(row) {
   return parts.length > 0 ? parts.join(' \u00b7 ') : EM_DASH;
 }
 
-/** One compact mover row: identity, route/date, latest price and its delta. */
+function outboundArrivalAt(row) {
+  if (row === null || typeof row !== 'object') return null;
+  return row.outbound_arrival_at !== undefined && row.outbound_arrival_at !== null
+    ? row.outbound_arrival_at
+    : row.arrival_at;
+}
+
+function durationText(minutes) {
+  const total = finite(minutes);
+  if (total === null) return '';
+  const whole = Math.max(0, Math.round(total));
+  const hours = Math.floor(whole / 60);
+  const rest = whole % 60;
+  if (hours === 0) return rest + '分';
+  return rest === 0 ? hours + '小時' : hours + '小時' + rest + '分';
+}
+
+function layoverCodes(raw) {
+  if (typeof raw !== 'string' || raw === '') return [];
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const codes = [];
+  for (const item of parsed) {
+    if (item === null || typeof item !== 'object') continue;
+    const code = item.airport || item.code || item.iata || item.airport_code || item.station;
+    if (typeof code === 'string' && code !== '' && code.length <= 8) codes.push(code);
+  }
+  return codes;
+}
+
+function stopsBrief(stopsValue, layoversRaw) {
+  const stops = finite(stopsValue);
+  const codes = layoverCodes(layoversRaw);
+  const suffix = codes.length > 0 ? ' · ' + codes.join('/') : '';
+  if (stops === null) return '';
+  return stopsName(stops) + suffix;
+}
+
+function flightClockDetail(row) {
+  const parts = [];
+  const dep = fmtClock(row.departure_at);
+  const arr = fmtClock(outboundArrivalAt(row));
+  if (dep !== '--:--' || arr !== '--:--') parts.push(dep + ' \u2192 ' + arr);
+  const dur = durationText(
+    row.outbound_duration_min !== undefined && row.outbound_duration_min !== null
+      ? row.outbound_duration_min
+      : row.duration_min,
+  );
+  if (dur !== '') parts.push(dur);
+  const st = stopsBrief(
+    row.effective_stops !== undefined && row.effective_stops !== null
+      ? row.effective_stops
+      : row.stops,
+    row.layovers_json,
+  );
+  if (st !== '') parts.push(st);
+  return parts.join(' \u00b7 ');
+}
+
+function carrierFlightLabel(code, number) {
+  const c = typeof code === 'string' ? code.trim() : '';
+  const n = typeof number === 'string' ? number.trim() : '';
+  const name = c !== '' ? airlineName(c, '', c) : '';
+  const flightCode = c !== '' && n !== '' && !n.toUpperCase().startsWith(c.toUpperCase()) ? c + n : n;
+  const parts = [];
+  if (name !== '' && name !== EM_DASH) parts.push(name);
+  if (flightCode !== '') parts.push(flightCode);
+  return parts.join(' ');
+}
+
+function tripLegClockDetail(prefix, depAt, arrAt, stopsVal, durMin, layoversRaw) {
+  const parts = [];
+  const dep = fmtClock(depAt);
+  const arr = fmtClock(arrAt);
+  if (dep !== '--:--' || arr !== '--:--') parts.push(dep + '\u2192' + arr);
+  const st = stopsBrief(stopsVal, layoversRaw);
+  if (st !== '') parts.push(st);
+  const dur = durationText(durMin);
+  if (dur !== '') parts.push(dur);
+  return parts.length > 0 ? prefix + ' ' + parts.join(' · ') : '';
+}
+
+/** One compact mover row: identity, route/date, clock/duration/stops, latest price and delta. */
 function moverRow(row, actions, windowMode) {
   const price = fmtPrice(row.latest_price, row.currency);
   const deltaVal = windowMode === 'net' ? row.net_delta : row.prev_delta;
   const deltaPctVal = windowMode === 'net' ? row.net_delta_pct : row.prev_delta_pct;
+  const clockDetail = flightClockDetail(row);
   const button = el(
     'button',
     {
@@ -208,7 +296,11 @@ function moverRow(row, actions, windowMode) {
       'span',
       { class: 'stack stack--tight' },
       el('span', { class: 'small strong truncate' }, identityLine(row)),
-      el('span', { class: 'tiny muted nowrap' }, routeLabel(row) + ' \u00b7 ' + (row.departure_date || '')),
+      el(
+        'span',
+        { class: 'tiny muted nowrap' },
+        routeLabel(row) + ' \u00b7 ' + (row.departure_date || '') + (clockDetail ? ' \u00b7 ' + clockDetail : ''),
+      ),
     ),
     el(
       'span',
@@ -222,17 +314,21 @@ function moverRow(row, actions, windowMode) {
 
 function tripDealRow(row, actions) {
   const titleParts = [typeof row.trip === 'string' && row.trip !== '' ? row.trip : '行程'];
-  const carriers = [row.out_flight_number || row.out_airline, row.return_flight_number || row.return_airline].filter(
-    (part) => typeof part === 'string' && part !== '',
-  );
+  const outCarrier = carrierFlightLabel(row.outbound_carrier || row.out_airline, row.out_flight_number);
+  const retCarrier = carrierFlightLabel(row.return_carrier || row.return_airline, row.return_flight_number);
+  const carriers = [outCarrier, retCarrier].filter(Boolean);
   if (carriers.length > 0) titleParts.push(carriers.join(' / '));
   const nights = finite(row.nights);
   const dates =
     (row.departure_date || '') +
     (typeof row.return_date === 'string' && row.return_date !== '' ? ' .. ' + row.return_date : '') +
     (nights !== null ? ' \u00b7 住 ' + nights + ' 晚' : '');
-  const outUrl = safeBookingUrl(row.out_booking_url || row.booking_url);
-  const retUrl = safeBookingUrl(row.return_booking_url);
+  const legDetails = [
+    tripLegClockDetail('去', row.out_departure_at, row.out_arrival_at, row.outbound_stops, row.out_duration_min, row.out_layovers_json),
+    tripLegClockDetail('回', row.return_departure_at, row.return_arrival_at, row.return_stops, row.return_duration_min, row.return_layovers_json),
+  ].filter(Boolean);
+  const outUrl = safeBookingUrl(row.latest_out_booking_url || row.out_booking_url || row.booking_url);
+  const retUrl = safeBookingUrl(row.latest_return_booking_url || row.return_booking_url);
   return el(
     'li',
     { class: 'row row--between' },
@@ -241,6 +337,7 @@ function tripDealRow(row, actions) {
       { class: 'stack stack--tight' },
       el('span', { class: 'small strong truncate' }, titleParts.join(' \u00b7 ')),
       el('span', { class: 'tiny muted nowrap' }, tripRouteLabel(row) + (dates ? ' \u00b7 ' + dates : '')),
+      legDetails.length > 0 ? el('span', { class: 'tiny muted' }, legDetails.join(' / ')) : null,
     ),
     el(
       'span',
@@ -291,6 +388,7 @@ function dealRow(row, actions) {
     return tripDealRow(row, actions);
   }
   const link = bookLink(row.booking_url);
+  const clockDetail = flightClockDetail(row);
   return el(
     'li',
     { class: 'row row--between' },
@@ -301,7 +399,7 @@ function dealRow(row, actions) {
       el(
         'span',
         { class: 'tiny muted nowrap' },
-        routeLabel(row) + ' \u00b7 ' + (row.departure_date || ''),
+        routeLabel(row) + ' \u00b7 ' + (row.departure_date || '') + (clockDetail ? ' \u00b7 ' + clockDetail : ''),
       ),
     ),
     el(

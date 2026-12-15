@@ -15,9 +15,9 @@
  * the caller owns the selection, so the URL and the legend can never disagree.
  */
 
-import { el, fmtPrice, pct, signed } from '../dom.js';
+import { el, fmtClock, fmtPrice, pct, signed } from '../dom.js';
 import { overlay, seriesToken, seriesDash, emptyState } from '../charts.js';
-import { airlineName, cityName, legName, tripTypeName } from '../i18n.js';
+import { airlineName, cityName, legName, stopsName, tripTypeName } from '../i18n.js';
 
 const EM_DASH = '\u2014';
 const MAX_SERIES = 8;
@@ -214,7 +214,39 @@ function legend(series, selected, actions) {
   );
 }
 
-function metricsTable(series) {
+function durationText(minutes) {
+  const total = finite(minutes);
+  if (total === null) return '';
+  const whole = Math.max(0, Math.round(total));
+  const hours = Math.floor(whole / 60);
+  const rest = whole % 60;
+  if (hours === 0) return rest + '分';
+  return rest === 0 ? hours + '小時' : hours + '小時' + rest + '分';
+}
+
+function scheduleSummary(schedule) {
+  if (!schedule || typeof schedule !== 'object') return EM_DASH;
+  const parts = [];
+  const dep = fmtClock(schedule.departure_at);
+  const arr = fmtClock(schedule.outbound_arrival_at || schedule.arrival_at);
+  if (dep !== '--:--' || arr !== '--:--') parts.push(dep + ' \u2192 ' + arr);
+  const dur = durationText(
+    schedule.outbound_duration_min !== undefined && schedule.outbound_duration_min !== null
+      ? schedule.outbound_duration_min
+      : schedule.duration_min,
+  );
+  if (dur !== '') parts.push(dur);
+  const stops = finite(
+    schedule.outbound_stops !== undefined && schedule.outbound_stops !== null
+      ? schedule.outbound_stops
+      : schedule.stops,
+  );
+  if (stops !== null) parts.push(stopsName(stops));
+  return parts.length > 0 ? parts.join(' \u00b7 ') : EM_DASH;
+}
+
+function metricsTable(series, actions) {
+  const canInspect = actions && typeof actions.inspect === 'function';
   return el(
     'div',
     { class: 'table-wrap' },
@@ -228,6 +260,7 @@ function metricsTable(series) {
           'tr',
           null,
           el('th', { scope: 'col' }, '航班'),
+          el('th', { scope: 'col' }, '時刻／航程'),
           el('th', { scope: 'col', class: 'num' }, '樣本數'),
           el('th', { scope: 'col', class: 'num' }, '最新'),
           el('th', { scope: 'col', class: 'num' }, '最低'),
@@ -236,6 +269,7 @@ function metricsTable(series) {
           el('th', { scope: 'col', class: 'num' }, '淨變動'),
           el('th', { scope: 'col' }, '出現次數'),
           el('th', { scope: 'col' }, '訊號'),
+          canInspect ? el('th', { scope: 'col' }, '') : null,
         ),
       ),
       el(
@@ -243,6 +277,9 @@ function metricsTable(series) {
         null,
         series.map((entry) => {
           const summary = entry.unit && entry.unit.summary ? entry.unit.summary : {};
+          const schedule = entry.unit && entry.unit.schedule ? entry.unit.schedule : null;
+          const identity = entry.unit && entry.unit.identity ? entry.unit.identity : {};
+          const uid = String(identity.flight_uid || entry.id || '');
           const currency = entry.unit && entry.unit.unit ? entry.unit.unit.currency : '';
           const samples = finite(summary.samples);
           const total = finite(summary.total_batches);
@@ -250,6 +287,7 @@ function metricsTable(series) {
             'tr',
             null,
             el('td', null, entry.label),
+            el('td', { class: 'tiny muted nowrap' }, scheduleSummary(schedule)),
             el('td', { class: 'num' }, samples === null ? EM_DASH : String(samples)),
             el('td', { class: 'num price' }, fmtPrice(summary.latest_price, currency)),
             el('td', { class: 'num price' }, fmtPrice(summary.best_price !== undefined ? summary.best_price : summary.min_price, currency)),
@@ -267,6 +305,25 @@ function metricsTable(series) {
             ),
             el('td', { class: 'num' }, samples === null || total === null ? EM_DASH : samples + '/' + total),
             el('td', null, signalPill(summary.buy_signal)),
+            canInspect
+              ? el(
+                  'td',
+                  null,
+                  uid !== ''
+                    ? el(
+                        'button',
+                        {
+                          class: 'btn btn--sm btn--ghost',
+                          type: 'button',
+                          on: {
+                            click: (event) => actions.inspect(uid, event ? event.currentTarget : null),
+                          },
+                        },
+                        '檢視',
+                      )
+                    : null,
+                )
+              : null,
           );
         }),
       ),
@@ -615,7 +672,7 @@ export function render(props) {
         )
       : hmode === 'trip'
         ? el('div', { class: 'stack' }, units.map((unit) => tripSummary(unit)))
-        : metricsTable(allSeries),
+        : metricsTable(allSeries, actions),
     units.length > 0
       ? el(
           'p',
