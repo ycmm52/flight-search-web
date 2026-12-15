@@ -125,7 +125,9 @@
       "currencies": [
         "TWD"
       ]
-    }
+    },
+    "last_commit_at": "2026-12-15T12:58:29+00:00",
+    "last_commit_sha": "7dfc7c1"
   },
   "meta": {
     "generated_at": "2026-12-15T07:16:21+00:00",

@@ -1222,6 +1222,16 @@ export function render(props) {
       plan ? badge(String(plan.label || plan.name || ''), 'fresh') : null,
       plan ? badge(String(plan.covered_slots || 0) + '/' + String(plan.slot_count || 0) + ' 個時段已涵蓋', 'neutral') : null,
       meta && meta.last_captured_at ? badge('擷取於 ' + stampText(meta.last_captured_at), 'neutral') : null,
+      meta && typeof meta.last_commit_at === 'string' && meta.last_commit_at !== ''
+        ? badge(
+            '提交於 ' +
+              stampText(meta.last_commit_at) +
+              (typeof meta.last_commit_sha === 'string' && meta.last_commit_sha !== ''
+                ? ' (' + meta.last_commit_sha + ')'
+                : ''),
+            'neutral',
+          )
+        : null,
     ),
   );
 

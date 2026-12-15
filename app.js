@@ -877,6 +877,27 @@ export function createShell(options) {
     } else {
       node.appendChild(el('span', { class: 'tiny muted nowrap' }, '尚未抓取'));
     }
+    const staticInfo =
+      win && typeof win === 'object' && win.__FLIGHTSEARCH_STATIC__
+        ? win.__FLIGHTSEARCH_STATIC__
+        : null;
+    const commitAt =
+      typeof meta.last_commit_at === 'string' && meta.last_commit_at !== ''
+        ? meta.last_commit_at
+        : staticInfo && typeof staticInfo.lastCommitAt === 'string' && staticInfo.lastCommitAt !== ''
+          ? staticInfo.lastCommitAt
+          : '';
+    const commitSha =
+      typeof meta.last_commit_sha === 'string' && meta.last_commit_sha !== ''
+        ? meta.last_commit_sha
+        : staticInfo && typeof staticInfo.lastCommitSha === 'string' && staticInfo.lastCommitSha !== ''
+          ? staticInfo.lastCommitSha
+          : '';
+    if (commitAt !== '') {
+      const commitLabel =
+        '上次提交 ' + stampText(commitAt) + (commitSha !== '' ? ' (' + commitSha + ')' : '');
+      node.appendChild(el('span', { class: 'tiny muted nowrap' }, commitLabel));
+    }
     const legs = Array.isArray(meta.legs) ? meta.legs.length : 0;
     const trips = Array.isArray(meta.trips) ? meta.trips.length : 0;
     const plans = Array.isArray(meta.plans) ? meta.plans.length : 0;

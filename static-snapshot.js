@@ -9,6 +9,8 @@
   window.__FLIGHTSEARCH_STATIC__ = {
     active: true,
     dataCapturedAt: null,
+    lastCommitAt: null,
+    lastCommitSha: null,
   };
 
   let indexPromise = null;
@@ -21,6 +23,12 @@
         .then((doc) => {
           if (doc && typeof doc.data_captured_at === 'string' && doc.data_captured_at !== '') {
             window.__FLIGHTSEARCH_STATIC__.dataCapturedAt = doc.data_captured_at;
+          }
+          if (doc && typeof doc.last_commit_at === 'string' && doc.last_commit_at !== '') {
+            window.__FLIGHTSEARCH_STATIC__.lastCommitAt = doc.last_commit_at;
+          }
+          if (doc && typeof doc.last_commit_sha === 'string' && doc.last_commit_sha !== '') {
+            window.__FLIGHTSEARCH_STATIC__.lastCommitSha = doc.last_commit_sha;
           }
           return doc;
         })
@@ -1247,6 +1255,12 @@
         },
         404,
       );
+    }
+    if (route === 'meta' && doc.data && typeof doc.data === 'object') {
+      const merged = Object.assign({}, doc.data);
+      if (!merged.last_commit_at && index.last_commit_at) merged.last_commit_at = index.last_commit_at;
+      if (!merged.last_commit_sha && index.last_commit_sha) merged.last_commit_sha = index.last_commit_sha;
+      return jsonResponse(Object.assign({}, doc, { data: merged }));
     }
     return jsonResponse(doc);
   };

@@ -602,6 +602,16 @@ export function render(props) {
       meta && meta.last_captured_at
         ? badge('擷取於 ' + stampText(meta.last_captured_at), 'fresh')
         : badge('尚未擷取', 'stale'),
+      meta && typeof meta.last_commit_at === 'string' && meta.last_commit_at !== ''
+        ? badge(
+            '提交於 ' +
+              stampText(meta.last_commit_at) +
+              (typeof meta.last_commit_sha === 'string' && meta.last_commit_sha !== ''
+                ? ' (' + meta.last_commit_sha + ')'
+                : ''),
+            'neutral',
+          )
+        : null,
       status && status.watch && status.watch.state === 'open'
         ? badge('監看開啟', 'fresh')
         : badge('監看關閉', 'stale'),
