@@ -626,6 +626,9 @@ export function plansParams(url, legs) {
   }
   if (typeof source.psort === 'string' && source.psort !== '') params.sort = source.psort;
   if (typeof source.slot === 'string' && source.slot !== '') params.slot = source.slot;
+  if (typeof source.exclude_airline === 'string' && source.exclude_airline !== '') {
+    params.exclude_airline = source.exclude_airline;
+  }
   return params;
 }
 
@@ -670,7 +673,10 @@ export function createShell(options) {
     moversWindow: 'prev',
     planSelectedOut: '',
     planSelectedRet: '',
+    planSelectedRt: '',
     planReturnAirport: '',
+    /** Per-slot custom ticket selections so a plan card remembers chosen flights even when collapsed. */
+    planSelections: {},
     /** A slot key to reveal once the next plans render has landed; consumed per render. */
     pendingPlanAnchor: '',
     historyMode: 'absolute',
@@ -1495,7 +1501,9 @@ export function createShell(options) {
           ui.offset = 0;
           ui.planSelectedOut = '';
           ui.planSelectedRet = '';
+          ui.planSelectedRt = '';
           ui.planReturnAirport = '';
+          ui.planSelections = {};
           setUrl(
             Object.assign(
               { view: 'plans', slot: d && r ? d + '..' + r : '', inspect: '' },
@@ -1602,6 +1610,7 @@ export function createShell(options) {
       target_price: source.target_price || '',
       psort: source.psort || '',
       slot: source.slot || '',
+      exclude_airline: source.exclude_airline || '',
     };
   }
 
@@ -1609,6 +1618,53 @@ export function createShell(options) {
     const activePlanObj = () => {
       const cached = ui.cache.plans && ui.cache.plans.data ? ui.cache.plans.data : null;
       return cached && cached.plan && typeof cached.plan === 'object' ? cached.plan : null;
+    };
+    const savePlanSelection = () => {
+      const slotKey = currentUrl().slot || '';
+      if (slotKey === '') return;
+      const cached = ui.cache.plans;
+      const detail =
+        (cached && cached.detail) ||
+        (cached && cached.data && cached.data.slot_detail) ||
+        null;
+      if (!detail || detail.slot_key !== slotKey) return;
+      if (detail.mode === 'trip') {
+        const outList = Array.isArray(detail.outbound_flights) ? detail.outbound_flights : [];
+        const retList = Array.isArray(detail.return_flights) ? detail.return_flights : [];
+        const visRet =
+          ui.planReturnAirport !== ''
+            ? retList.filter((r) => r && String(r.origin || '') === ui.planReturnAirport)
+            : retList;
+        const outFlight =
+          outList.find((r) => r && r.flight_uid === ui.planSelectedOut) || outList[0] || null;
+        const retFlight =
+          visRet.find((r) => r && r.flight_uid === ui.planSelectedRet) ||
+          visRet[0] ||
+          retList[0] ||
+          null;
+        ui.planSelections[slotKey] = {
+          outUid: outFlight ? String(outFlight.flight_uid || '') : ui.planSelectedOut,
+          retUid: retFlight ? String(retFlight.flight_uid || '') : ui.planSelectedRet,
+          rtUid: '',
+          returnAirport: ui.planReturnAirport,
+          outFlight,
+          retFlight,
+          rtFlight: null,
+        };
+      } else {
+        const rtList = Array.isArray(detail.roundtrip_flights) ? detail.roundtrip_flights : [];
+        const rtFlight =
+          rtList.find((r) => r && r.flight_uid === ui.planSelectedRt) || rtList[0] || null;
+        ui.planSelections[slotKey] = {
+          outUid: '',
+          retUid: '',
+          rtUid: rtFlight ? String(rtFlight.flight_uid || '') : ui.planSelectedRt,
+          returnAirport: '',
+          outFlight: null,
+          retFlight: null,
+          rtFlight,
+        };
+      }
     };
     return {
       scope: (next) => {
@@ -1618,7 +1674,9 @@ export function createShell(options) {
         ui.currency = '';
         ui.planSelectedOut = '';
         ui.planSelectedRet = '';
+        ui.planSelectedRt = '';
         ui.planReturnAirport = '';
+        ui.planSelections = {};
         setUrl(
           {
             view: 'plans',
@@ -1652,7 +1710,8 @@ export function createShell(options) {
             key === 'nights' ||
             key === 'max_stops' ||
             key === 'target_price' ||
-            key === 'psort'
+            key === 'psort' ||
+            key === 'exclude_airline'
           ) {
             next[key] = val === undefined || val === null || val === false ? '' : String(val);
           }
@@ -1660,13 +1719,17 @@ export function createShell(options) {
         if (Object.keys(next).length > 0) {
           ui.planSelectedOut = '';
           ui.planSelectedRet = '';
+          ui.planSelectedRt = '';
+          ui.planSelections = {};
           setUrl(next, 'replace');
         }
       },
       reset: () => {
         ui.planSelectedOut = '';
         ui.planSelectedRet = '';
+        ui.planSelectedRt = '';
         ui.planReturnAirport = '';
+        ui.planSelections = {};
         setUrl(
           {
             dw: '',
@@ -1678,6 +1741,7 @@ export function createShell(options) {
             max_stops: '',
             target_price: '',
             psort: '',
+            exclude_airline: '',
           },
           'replace',
         );
@@ -1692,10 +1756,14 @@ export function createShell(options) {
         const curSlot = currentUrl().slot || '';
         const forceOpen = Boolean(opts && opts.forceOpen === true);
         const nextSlot = !forceOpen && curSlot === key ? '' : key;
-        ui.planSelectedOut = '';
-        ui.planSelectedRet = '';
+        const saved = nextSlot !== '' && ui.planSelections[nextSlot] ? ui.planSelections[nextSlot] : null;
+        const explicitAirport =
+          opts && typeof opts.returnAirport === 'string' ? opts.returnAirport : null;
+        ui.planSelectedOut = saved ? saved.outUid || '' : '';
+        ui.planSelectedRet = explicitAirport !== null ? '' : saved ? saved.retUid || '' : '';
+        ui.planSelectedRt = saved ? saved.rtUid || '' : '';
         ui.planReturnAirport =
-          opts && typeof opts.returnAirport === 'string' ? opts.returnAirport : '';
+          explicitAirport !== null ? explicitAirport : saved ? saved.returnAirport || '' : '';
         setUrl({ view: 'plans', slot: nextSlot }, 'replace');
       },
       /**
@@ -1707,9 +1775,11 @@ export function createShell(options) {
       jumpToSlot: (slotKey) => {
         const key = typeof slotKey === 'string' ? slotKey : '';
         if (key === '') return;
-        ui.planSelectedOut = '';
-        ui.planSelectedRet = '';
-        ui.planReturnAirport = '';
+        const saved = ui.planSelections[key] || null;
+        ui.planSelectedOut = saved ? saved.outUid || '' : '';
+        ui.planSelectedRet = saved ? saved.retUid || '' : '';
+        ui.planSelectedRt = saved ? saved.rtUid || '' : '';
+        ui.planReturnAirport = saved ? saved.returnAirport || '' : '';
         ui.pendingPlanAnchor = key;
         if (!setUrl({ view: 'plans', slot: key }, 'replace')) {
           ui.pendingPlanAnchor = '';
@@ -1720,15 +1790,23 @@ export function createShell(options) {
       backToChart: () => revealPlanChart(),
       selectOut: (uid) => {
         ui.planSelectedOut = typeof uid === 'string' ? uid : '';
+        savePlanSelection();
         paint('plans');
       },
       selectRet: (uid) => {
         ui.planSelectedRet = typeof uid === 'string' ? uid : '';
+        savePlanSelection();
+        paint('plans');
+      },
+      selectRt: (uid) => {
+        ui.planSelectedRt = typeof uid === 'string' ? uid : '';
+        savePlanSelection();
         paint('plans');
       },
       selectReturnAirport: (code) => {
         ui.planReturnAirport = typeof code === 'string' ? code : '';
         ui.planSelectedRet = '';
+        savePlanSelection();
         paint('plans');
       },
       inspect: (uid, trigger) => openInspector(uid, { trigger: trigger || null }),
@@ -1787,10 +1865,12 @@ export function createShell(options) {
     if (!url.slot || detail === null || detail.slot_key !== url.slot) {
       ui.planSelectedOut = '';
       ui.planSelectedRet = '';
+      ui.planSelectedRt = '';
       ui.planReturnAirport = '';
     } else {
       const outList = Array.isArray(detail.outbound_flights) ? detail.outbound_flights : [];
       const retList = Array.isArray(detail.return_flights) ? detail.return_flights : [];
+      const rtList = Array.isArray(detail.roundtrip_flights) ? detail.roundtrip_flights : [];
       const airports = Array.isArray(detail.return_airports) ? detail.return_airports : [];
       if (ui.planReturnAirport !== '' && !airports.includes(ui.planReturnAirport)) {
         ui.planReturnAirport = '';
@@ -1800,6 +1880,9 @@ export function createShell(options) {
       }
       if (ui.planSelectedRet !== '' && !retList.some((r) => r && r.flight_uid === ui.planSelectedRet)) {
         ui.planSelectedRet = '';
+      }
+      if (ui.planSelectedRt !== '' && !rtList.some((r) => r && r.flight_uid === ui.planSelectedRt)) {
+        ui.planSelectedRt = '';
       }
     }
     return {
@@ -1813,7 +1896,9 @@ export function createShell(options) {
       detailLoading: false,
       selectedOutUid: ui.planSelectedOut,
       selectedRetUid: ui.planSelectedRet,
+      selectedRtUid: ui.planSelectedRt,
       returnAirport: ui.planReturnAirport,
+      slotSelections: ui.planSelections,
       starred: starredMap(),
       compared: comparedMap(),
       on: plansActions(),
@@ -2051,7 +2136,9 @@ export function createShell(options) {
         detailLoading: false,
         selectedOutUid: ui.planSelectedOut,
         selectedRetUid: ui.planSelectedRet,
+        selectedRtUid: ui.planSelectedRt,
         returnAirport: ui.planReturnAirport,
+        slotSelections: ui.planSelections,
         starred: starredMap(),
         compared: comparedMap(),
         on: plansActions(),
@@ -2318,7 +2405,9 @@ export function createShell(options) {
         ui.offset = 0;
         ui.planSelectedOut = '';
         ui.planSelectedRet = '';
+        ui.planSelectedRt = '';
         ui.planReturnAirport = '';
+        ui.planSelections = {};
         setUrl(
           Object.assign(
             { view: 'plans', slot: departure + '..' + returned, inspect: '' },

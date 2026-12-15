@@ -422,35 +422,55 @@ function combinerFlightItem(row, groupName, isSelected, currency, starred, compa
   );
 }
 
-function roundtripDetailList(detail, currency, targetPrice, starred, compared, actions) {
+function roundtripDetailList(slot, detail, props, actions) {
   const flights = Array.isArray(detail.roundtrip_flights) ? detail.roundtrip_flights : [];
   if (flights.length === 0) {
     return el('p', { class: 'small muted' }, '此來回時段在目前篩選下沒有符合的航班。');
   }
+  const currency = String(slot.currency || '');
+  const targetPrice = props.targetPrice;
+  const starred = props.starred;
+  const compared = props.compared;
+  const pickRt = flights.find((r) => r && r.flight_uid === props.selectedRtUid) || flights[0] || null;
+  const rtUid = pickRt ? String(pickRt.flight_uid || '') : '';
+  const groupName = 'plan-rt-' + String(slot.slot_key || '');
+
   return el(
     'div',
     { class: 'stack stack--tight' },
     flights.map((row) => {
       const uid = String(row.flight_uid || '');
+      const isSelected = uid !== '' && uid === rtUid;
       const isStar = Boolean(starred && starred[uid]);
       const isPin = Boolean(compared && compared[uid]);
       const price = finite(row.latest_price);
       const met = finite(targetPrice) !== null && price !== null && price <= finite(targetPrice);
       return el(
         'div',
-        { class: 'plan-flight', dataset: { uid } },
+        { class: isSelected ? 'plan-flight plan-flight--selected' : 'plan-flight', dataset: { uid } },
         el(
-          'div',
-          { class: 'stack stack--tight' },
+          'label',
+          { class: 'plan-flight__pick' },
+          el('input', {
+            type: 'radio',
+            name: groupName,
+            value: uid,
+            checked: isSelected ? true : null,
+            on: { change: () => typeof actions.selectRt === 'function' && actions.selectRt(uid) },
+          }),
           el(
-            'div',
-            { class: 'row wrap' },
-            el('span', { class: 'strong' }, cityName(row.origin || '') + ' \u2194 ' + cityName(row.destination || '')),
-            el('span', { class: 'clock tiny' }, '去 ' + fmtClock(row.departure_at) + '\u2192' + fmtClock(outboundArrivalAt(row))),
-            el('span', { class: 'clock tiny' }, '回 ' + fmtClock(row.return_departure_at) + '\u2192' + fmtClock(row.arrival_at)),
-            met ? badge('達標', 'target') : null,
+            'span',
+            { class: 'stack stack--tight' },
+            el(
+              'span',
+              { class: 'row wrap' },
+              el('span', { class: 'strong' }, cityName(row.origin || '') + ' \u2194 ' + cityName(row.destination || '')),
+              el('span', { class: 'clock tiny' }, '去 ' + fmtClock(row.departure_at) + '\u2192' + fmtClock(outboundArrivalAt(row))),
+              el('span', { class: 'clock tiny' }, '回 ' + fmtClock(row.return_departure_at) + '\u2192' + fmtClock(row.arrival_at)),
+              met ? badge('達標', 'target') : null,
+            ),
+            el('span', { class: 'tiny muted' }, flightSummaryText(row) + ' / ' + returnLegSummaryText(row)),
           ),
-          el('span', { class: 'tiny muted' }, flightSummaryText(row) + ' / ' + returnLegSummaryText(row)),
         ),
         el(
           'div',
@@ -665,11 +685,115 @@ function openJawCombiner(slot, detail, props, actions) {
   );
 }
 
+function resolveSlotDisplay(slot, props, isExpanded) {
+  const slotKey = String(slot.slot_key || '');
+  const combo = slot.best_combo && typeof slot.best_combo === 'object' ? slot.best_combo : null;
+  const defaultOut = combo && combo.outbound ? combo.outbound : null;
+  const defaultRet = combo && combo.return ? combo.return : null;
+  const defaultRt = (combo && combo.roundtrip) || slot.best_flight || null;
+  const saved = props.slotSelections && props.slotSelections[slotKey] ? props.slotSelections[slotKey] : null;
+
+  let displayOut = defaultOut;
+  let displayRet = defaultRet;
+  let displayRt = defaultRt;
+
+  if (isExpanded && props.detail && props.detail.slot_key === slotKey) {
+    if (props.detail.mode === 'trip') {
+      const outList = Array.isArray(props.detail.outbound_flights) ? props.detail.outbound_flights : [];
+      const retList = Array.isArray(props.detail.return_flights) ? props.detail.return_flights : [];
+      const selAirport = typeof props.returnAirport === 'string' ? props.returnAirport : '';
+      const visRet = selAirport !== ''
+        ? retList.filter((r) => r && String(r.origin || '') === selAirport)
+        : retList;
+      displayOut = outList.find((r) => r && r.flight_uid === props.selectedOutUid) || outList[0] || defaultOut;
+      displayRet = visRet.find((r) => r && r.flight_uid === props.selectedRetUid) || visRet[0] || retList[0] || defaultRet;
+    } else {
+      const rtList = Array.isArray(props.detail.roundtrip_flights) ? props.detail.roundtrip_flights : [];
+      displayRt = rtList.find((r) => r && r.flight_uid === props.selectedRtUid) || rtList[0] || defaultRt;
+    }
+  } else if (saved) {
+    if (saved.outFlight) displayOut = saved.outFlight;
+    if (saved.retFlight) displayRet = saved.retFlight;
+    if (saved.rtFlight) displayRt = saved.rtFlight;
+  }
+
+  let isCustomSelected = false;
+  if (displayOut && displayRet) {
+    const outChanged = defaultOut
+      ? displayOut.flight_uid !== defaultOut.flight_uid
+      : Boolean(props.selectedOutUid || (saved && saved.outUid));
+    const retChanged = defaultRet
+      ? displayRet.flight_uid !== defaultRet.flight_uid
+      : Boolean(props.selectedRetUid || (saved && saved.retUid));
+    isCustomSelected = outChanged || retChanged;
+  } else if (displayRt) {
+    isCustomSelected = defaultRt
+      ? displayRt.flight_uid !== defaultRt.flight_uid
+      : Boolean(props.selectedRtUid || (saved && saved.rtUid));
+  }
+
+  let displayPrice = finite(slot.latest_price);
+  let displayCur = String(slot.currency || '');
+  let displayDelta = finite(slot.prev_delta);
+  let displayDeltaPct = finite(slot.prev_delta_pct);
+  let displayMeetsTarget = Boolean(slot.meets_target);
+  let diffVsSlotCheapest = null;
+
+  if (isCustomSelected) {
+    if (displayOut && displayRet) {
+      const curOut = String(displayOut.currency || slot.currency || '');
+      const curRet = String(displayRet.currency || slot.currency || '');
+      const pOut = finite(displayOut.latest_price);
+      const pRet = finite(displayRet.latest_price);
+      if (curOut !== '' && curOut === curRet && pOut !== null && pRet !== null) {
+        displayPrice = pOut + pRet;
+        displayCur = curOut;
+        const dOut = finite(displayOut.prev_delta);
+        const dRet = finite(displayRet.prev_delta);
+        if (dOut !== null && dRet !== null) {
+          displayDelta = dOut + dRet;
+          const prevTotal = displayPrice - displayDelta;
+          displayDeltaPct = prevTotal > 0 ? (displayDelta / prevTotal) * 100 : null;
+        } else {
+          displayDelta = null;
+          displayDeltaPct = null;
+        }
+      }
+    } else if (displayRt) {
+      const pRt = finite(displayRt.latest_price);
+      if (pRt !== null) {
+        displayPrice = pRt;
+        displayCur = String(displayRt.currency || slot.currency || '');
+        displayDelta = finite(displayRt.prev_delta);
+        displayDeltaPct = finite(displayRt.prev_delta_pct);
+      }
+    }
+    const target = finite(props.targetPrice);
+    displayMeetsTarget = target !== null && displayPrice !== null ? displayPrice <= target : false;
+    const slotBasePrice = finite(slot.latest_price);
+    diffVsSlotCheapest = slotBasePrice !== null && displayPrice !== null ? displayPrice - slotBasePrice : null;
+  }
+
+  return {
+    displayOut,
+    displayRet,
+    displayRt,
+    isCustomSelected,
+    displayPrice,
+    displayCur,
+    displayDelta,
+    displayDeltaPct,
+    displayMeetsTarget,
+    diffVsSlotCheapest,
+  };
+}
+
 function slotCard(slot, props, actions) {
   const slotKey = String(slot.slot_key || '');
   const isExpanded = props.activeSlot === slotKey;
-  const cur = String(slot.currency || '');
   const isPriced = slot.status === 'priced';
+  const resolved = resolveSlotDisplay(slot, props, isExpanded);
+  const cur = resolved.displayCur || String(slot.currency || '');
   const depWd = WEEKDAY_ZH[slot.depart_weekday] || slot.depart_weekday || '';
   const retWd = WEEKDAY_ZH[slot.return_weekday] || slot.return_weekday || '';
   const titleText =
@@ -687,10 +811,11 @@ function slotCard(slot, props, actions) {
   const badges = [];
   if (slot.label) badges.push(badge(String(slot.label), 'neutral'));
   if (isPriced) {
+    if (resolved.isCustomSelected) badges.push(badge('已自選班機', 'fresh'));
     if (slot.is_cheapest_slot) badges.push(badge('#1 最便宜', 'fresh'));
-    if (slot.meets_target) badges.push(badge('達標', 'target'));
-    if (slot.at_low) badges.push(badge('=低點', 'low'));
-    const d = finite(slot.prev_delta);
+    if (resolved.displayMeetsTarget) badges.push(badge('達標', 'target'));
+    if (!resolved.isCustomSelected && slot.at_low) badges.push(badge('=低點', 'low'));
+    const d = finite(resolved.displayDelta);
     if (d !== null && d < 0) badges.push(badge('降價', 'drop'));
     if (slot.stale) badges.push(badge('待更新', 'stale'));
   } else if (slot.status === 'partial') {
@@ -705,19 +830,27 @@ function slotCard(slot, props, actions) {
   }
 
   const diffVsCheapest = finite(slot.diff_vs_cheapest);
-  const diffText = !isPriced
-    ? ''
-    : slot.is_cheapest_slot
-      ? '最划算時段'
-      : diffVsCheapest !== null && diffVsCheapest > 0
-        ? '較最便宜貴 ' + fmtPrice(diffVsCheapest, cur)
-        : '';
+  let diffText = '';
+  if (isPriced) {
+    if (resolved.isCustomSelected && resolved.diffVsSlotCheapest !== null) {
+      if (resolved.diffVsSlotCheapest > 0) {
+        diffText = '較此方案最低 +' + fmtPrice(resolved.diffVsSlotCheapest, cur);
+      } else if (resolved.diffVsSlotCheapest < 0) {
+        diffText = '較此方案最低 -' + fmtPrice(Math.abs(resolved.diffVsSlotCheapest), cur);
+      } else {
+        diffText = '同此方案最低';
+      }
+    } else if (slot.is_cheapest_slot) {
+      diffText = '最划算時段';
+    } else if (diffVsCheapest !== null && diffVsCheapest > 0) {
+      diffText = '較最便宜貴 ' + fmtPrice(diffVsCheapest, cur);
+    }
+  }
 
-  const combo = slot.best_combo && typeof slot.best_combo === 'object' ? slot.best_combo : null;
   const legRows = [];
-  if (combo && combo.outbound && combo.return) {
-    const o = combo.outbound;
-    const r = combo.return;
+  if (resolved.displayOut && resolved.displayRet) {
+    const o = resolved.displayOut;
+    const r = resolved.displayRet;
     legRows.push(
       legPreviewRow(
         '去程',
@@ -727,7 +860,7 @@ function slotCard(slot, props, actions) {
         outboundArrivalAt(o),
         flightSummaryText(o),
         o.latest_price,
-        cur,
+        o.currency || cur,
       ),
     );
     legRows.push(
@@ -739,11 +872,11 @@ function slotCard(slot, props, actions) {
         r.arrival_at,
         flightSummaryText(r),
         r.latest_price,
-        cur,
+        r.currency || cur,
       ),
     );
-  } else if (combo && combo.roundtrip) {
-    const rt = combo.roundtrip;
+  } else if (resolved.displayRt) {
+    const rt = resolved.displayRt;
     legRows.push(
       legPreviewRow(
         '去程',
@@ -753,7 +886,7 @@ function slotCard(slot, props, actions) {
         outboundArrivalAt(rt),
         flightSummaryText(rt),
         rt.latest_price,
-        cur,
+        rt.currency || cur,
       ),
     );
     legRows.push(
@@ -765,7 +898,7 @@ function slotCard(slot, props, actions) {
         rt.arrival_at,
         returnLegSummaryText(rt),
         null,
-        cur,
+        rt.currency || cur,
       ),
     );
   }
@@ -814,7 +947,8 @@ function slotCard(slot, props, actions) {
 
   const cardClasses = ['card', 'plan-slot'];
   if (isPriced && slot.is_cheapest_slot) cardClasses.push('plan-slot--cheapest');
-  if (isPriced && slot.meets_target) cardClasses.push('plan-slot--target');
+  if (isPriced && resolved.displayMeetsTarget) cardClasses.push('plan-slot--target');
+  if (isPriced && resolved.isCustomSelected) cardClasses.push('plan-slot--custom');
 
   let detailNode = null;
   if (isExpanded) {
@@ -823,19 +957,24 @@ function slotCard(slot, props, actions) {
     } else if (props.detail && props.detail.slot_key === slotKey) {
       detailNode = props.detail.mode === 'trip'
         ? openJawCombiner(slot, props.detail, props, actions)
-        : roundtripDetailList(props.detail, cur, props.targetPrice, props.starred, props.compared, actions);
+        : roundtripDetailList(slot, props.detail, props, actions);
     }
   }
 
-  const outBook = combo && combo.outbound ? bookLink(combo.outbound.booking_url, '去程訂票 \u2197') : null;
-  const retBook = combo && combo.return ? bookLink(combo.return.booking_url, '回程訂票 \u2197') : null;
-  const rtBook = combo && combo.roundtrip ? bookLink(combo.roundtrip.booking_url, '訂票 \u2197') : null;
+  const outBook = resolved.displayOut ? bookLink(resolved.displayOut.booking_url, '去程訂票 \u2197') : null;
+  const retBook = resolved.displayRet ? bookLink(resolved.displayRet.booking_url, '回程訂票 \u2197') : null;
+  const rtBook = resolved.displayRt ? bookLink(resolved.displayRt.booking_url, '訂票 \u2197') : null;
 
   return el(
     'article',
     {
       class: cardClasses.join(' '),
-      dataset: { slot: slotKey, status: String(slot.status || ''), planCard: slotKey },
+      dataset: {
+        slot: slotKey,
+        status: String(slot.status || ''),
+        planCard: slotKey,
+        customSelected: resolved.isCustomSelected ? 'true' : 'false',
+      },
       tabindex: '-1',
     },
     el(
@@ -867,8 +1006,12 @@ function slotCard(slot, props, actions) {
         el(
           'div',
           { class: 'stack stack--tight right' },
-          el('span', { class: 'price kpi__value' }, isPriced ? fmtPrice(slot.latest_price, cur) : EM_DASH),
-          isPriced ? deltaPill(slot.prev_delta, slot.prev_delta_pct) : null,
+          el(
+            'span',
+            { class: 'price kpi__value', dataset: { planPrice: slotKey } },
+            isPriced ? fmtPrice(resolved.displayPrice, cur) : EM_DASH,
+          ),
+          isPriced ? deltaPill(resolved.displayDelta, resolved.displayDeltaPct) : null,
         ),
         el(
           'button',
@@ -941,10 +1084,103 @@ function slotCard(slot, props, actions) {
  *   returnAirport?: string,
  *   starred?: Object<string, boolean>,
  *   compared?: Object<string, boolean>,
+ *   selectedRtUid?: string,
+ *   slotSelections?: Object<string, Object>,
  *   on?: Object,
  * }} props
  * @returns {Element}
  */
+function airlineFilterBar(availableAirlines, excludedRaw, actions) {
+  const carriers = Array.isArray(availableAirlines)
+    ? availableAirlines.filter((item) => item && typeof item.code === 'string' && item.code.trim() !== '')
+    : [];
+  if (carriers.length === 0) return null;
+
+  const excludedSet = new Set(
+    String(excludedRaw || '')
+      .split(',')
+      .map((s) => s.trim().toUpperCase())
+      .filter(Boolean),
+  );
+  const allCodes = carriers.map((item) => String(item.code || '').trim().toUpperCase());
+  const includedCount = allCodes.filter((code) => !excludedSet.has(code)).length;
+
+  const applyExcluded = (nextSet) => {
+    const nextValue = Array.from(nextSet).sort().join(',');
+    if (typeof actions.filter === 'function') actions.filter({ exclude_airline: nextValue });
+  };
+
+  return el(
+    'section',
+    { class: 'plan-airlines', dataset: { planAirlines: 'true' }, 'aria-label': '航空公司篩選' },
+    el(
+      'div',
+      { class: 'plan-airlines__head' },
+      el(
+        'div',
+        { class: 'row wrap' },
+        el('span', { class: 'field__label' }, '航空公司篩選（套用至所有方案）'),
+        el('span', { class: 'tiny muted' }, '已選 ' + includedCount + ' / ' + allCodes.length + ' 家'),
+      ),
+      el(
+        'div',
+        { class: 'row wrap' },
+        el(
+          'button',
+          {
+            class: 'btn btn--sm btn--ghost',
+            type: 'button',
+            dataset: { airlineSelectAll: 'true' },
+            disabled: includedCount === allCodes.length ? true : null,
+            on: { click: () => applyExcluded(new Set()) },
+          },
+          '全選',
+        ),
+        el(
+          'button',
+          {
+            class: 'btn btn--sm btn--ghost',
+            type: 'button',
+            dataset: { airlineDeselectAll: 'true' },
+            disabled: includedCount === 0 ? true : null,
+            on: { click: () => applyExcluded(new Set(allCodes)) },
+          },
+          '全不選',
+        ),
+      ),
+    ),
+    el(
+      'div',
+      { class: 'chips', role: 'group', 'aria-label': '包含或排除的航空公司' },
+      carriers.map((item) => {
+        const code = String(item.code || '').trim().toUpperCase();
+        const rawName = typeof item.name === 'string' ? item.name : '';
+        const label = airlineName(code, rawName, '');
+        const displayLabel = label === '' || label === EM_DASH || label === code ? code : label + ' (' + code + ')';
+        const isIncluded = !excludedSet.has(code);
+        return el(
+          'button',
+          {
+            class: 'chip',
+            type: 'button',
+            'aria-pressed': isIncluded ? 'true' : 'false',
+            dataset: { airlineCode: code },
+            on: {
+              click: () => {
+                const next = new Set(excludedSet);
+                if (isIncluded) next.add(code);
+                else next.delete(code);
+                applyExcluded(next);
+              },
+            },
+          },
+          displayLabel,
+        );
+      }),
+    ),
+  );
+}
+
 export function render(props) {
   const input = props !== null && typeof props === 'object' ? props : {};
   const data = input.data !== null && typeof input.data === 'object' ? input.data : {};
@@ -956,6 +1192,7 @@ export function render(props) {
   const availablePlans = Array.isArray(data.available_plans) ? data.available_plans : [];
   const availableTrips = Array.isArray(data.available_trips) ? data.available_trips : [];
   const availableRT = Array.isArray(data.available_roundtrips) ? data.available_roundtrips : [];
+  const availableAirlines = Array.isArray(data.available_airlines) ? data.available_airlines : [];
   const slots = Array.isArray(data.slots) ? data.slots : [];
   const kpis = Array.isArray(data.kpis_by_currency) ? data.kpis_by_currency : [];
   const currencies = Array.isArray(data.currencies) ? data.currencies : [];
@@ -1349,7 +1586,9 @@ export function render(props) {
               detailLoading: input.detailLoading === true,
               selectedOutUid: input.selectedOutUid || '',
               selectedRetUid: input.selectedRetUid || '',
+              selectedRtUid: input.selectedRtUid || '',
               returnAirport: input.returnAirport || '',
+              slotSelections: input.slotSelections || {},
               targetPrice: effectiveTarget,
               starred: input.starred || {},
               compared: input.compared || {},
@@ -1359,10 +1598,13 @@ export function render(props) {
         ),
       );
 
+  const airlineBar = airlineFilterBar(availableAirlines, filters.exclude_airline || '', actions);
+
   return el(
     'section',
     { class: 'view', 'aria-labelledby': 'view-plans' },
     head,
+    airlineBar,
     filterBar,
     coverageBanner,
     truncatedBanner,

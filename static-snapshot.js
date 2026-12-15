@@ -514,6 +514,37 @@
       .filter(Boolean);
   };
 
+  const parseAirlineList = (raw) => {
+    if (typeof raw !== 'string' || raw.trim() === '') return [];
+    const out = [];
+    const seen = new Set();
+    for (const part of raw.split(',')) {
+      const tok = part.trim();
+      if (!tok) continue;
+      const key = tok.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(key);
+    }
+    return out;
+  };
+
+  const matchesAirlines = (row, allowlist, blocklist, includeReturn) => {
+    if ((!allowlist || allowlist.length === 0) && (!blocklist || blocklist.length === 0)) {
+      return true;
+    }
+    const fields = [row.airline, row.airline_name];
+    if (includeReturn) fields.push(row.return_airline, row.return_airline_name);
+    const tokens = fields
+      .filter((v) => typeof v === 'string' && v.trim() !== '')
+      .map((v) => v.trim().toLowerCase());
+    const hit = (wanted) =>
+      wanted.some((w) => tokens.some((t) => t === w || t.includes(w)));
+    if (allowlist && allowlist.length > 0 && !hit(allowlist)) return false;
+    if (blocklist && blocklist.length > 0 && hit(blocklist)) return false;
+    return true;
+  };
+
   const rebuildOpenJawPlan = (baseData, allRows, sp, slotKey) => {
     const plan = baseData.plan;
     const outLeg = plan.outbound_leg;
@@ -533,6 +564,12 @@
         ? plan.return_depart_hours
         : null;
     const maxStops = sp.has('max_stops') ? finite(sp.get('max_stops')) : finite(plan.max_stops);
+    const allowAirlines = sp.has('airline')
+      ? parseAirlineList(sp.get('airline') || '')
+      : parseAirlineList((plan.airlines || []).join(','));
+    const blockAirlines = sp.has('exclude_airline')
+      ? parseAirlineList(sp.get('exclude_airline') || '')
+      : parseAirlineList((plan.exclude_airlines || []).join(','));
     const targetPrice = sp.has('target_price')
       ? finite(sp.get('target_price'))
       : finite(plan.target_total_price);
@@ -546,6 +583,7 @@
         const s = effectiveStops(r, false);
         if (s === null || s > maxStops) return false;
       }
+      if (!matchesAirlines(r, allowAirlines, blockAirlines, false)) return false;
       return true;
     });
     const retRows = active.filter((r) => {
@@ -555,6 +593,7 @@
         const s = effectiveStops(r, false);
         if (s === null || s > maxStops) return false;
       }
+      if (!matchesAirlines(r, allowAirlines, blockAirlines, false)) return false;
       return true;
     });
 
@@ -677,8 +716,8 @@
           stale: base ? base.stale : false,
           latest_price: total,
           best_price: bestTotal,
-          prev_delta: base && !outHours && !retHours && maxStops === null ? base.prev_delta : null,
-          prev_delta_pct: base && !outHours && !retHours && maxStops === null ? base.prev_delta_pct : null,
+          prev_delta: base && !outHours && !retHours && maxStops === null && allowAirlines.length === 0 && blockAirlines.length === 0 ? base.prev_delta : null,
+          prev_delta_pct: base && !outHours && !retHours && maxStops === null && allowAirlines.length === 0 && blockAirlines.length === 0 ? base.prev_delta_pct : null,
           from_low: Math.max(0, total - bestTotal),
           at_low: total <= bestTotal && (finite(bestO.samples) || 0) >= 2 && (finite(bestR.samples) || 0) >= 2,
           meets_target: false,
@@ -697,7 +736,7 @@
               (finite(bestO.duration_min) || 0) + (finite(bestR.duration_min) || 0),
           },
           route_breakdown: routeBreakdown,
-          sparkline_prices: base && !outHours && !retHours && maxStops === null ? base.sparkline_prices || [] : [],
+          sparkline_prices: base && !outHours && !retHours && maxStops === null && allowAirlines.length === 0 && blockAirlines.length === 0 ? base.sparkline_prices || [] : [],
         });
       }
       if (!added) {
@@ -771,6 +810,192 @@
     });
   };
 
+  const rebuildRoundTripPlan = (baseData, allRows, sp, slotKey) => {
+    const plan = baseData.plan;
+    const legName = plan.leg;
+    const depWds = parseWeekdayParam(sp.get('depart_weekdays'), plan.depart_weekdays);
+    const retWds = parseWeekdayParam(sp.get('return_weekdays'), plan.return_weekdays);
+    const minNights = sp.has('min_nights') ? finite(sp.get('min_nights')) : finite(plan.min_nights);
+    const maxNights = sp.has('max_nights') ? finite(sp.get('max_nights')) : finite(plan.max_nights);
+    const outHours = sp.has('outbound_depart_hours')
+      ? parseHoursRange(sp.get('outbound_depart_hours') || '')
+      : Array.isArray(plan.outbound_depart_hours)
+        ? plan.outbound_depart_hours
+        : null;
+    const retHours = sp.has('return_depart_hours')
+      ? parseHoursRange(sp.get('return_depart_hours') || '')
+      : Array.isArray(plan.return_depart_hours)
+        ? plan.return_depart_hours
+        : null;
+    const maxStops = sp.has('max_stops') ? finite(sp.get('max_stops')) : finite(plan.max_stops);
+    const allowAirlines = sp.has('airline')
+      ? parseAirlineList(sp.get('airline') || '')
+      : parseAirlineList((plan.airlines || []).join(','));
+    const blockAirlines = sp.has('exclude_airline')
+      ? parseAirlineList(sp.get('exclude_airline') || '')
+      : parseAirlineList((plan.exclude_airlines || []).join(','));
+    const targetPrice = sp.has('target_price')
+      ? finite(sp.get('target_price'))
+      : finite(plan.target_total_price);
+    const sortName = (sp.get('sort') || plan.sort || 'date').trim();
+
+    const active = allRows.filter(
+      (r) => r && r.leg === legName && r.present_in_latest !== false && finite(r.latest_price) !== null && r.departure_date && r.return_date,
+    );
+    const filtered = active.filter((r) => {
+      if (outHours && !inHourWindow(r.departure_at, outHours)) return false;
+      if (retHours && !inHourWindow(r.return_departure_at, retHours)) return false;
+      if (maxStops !== null) {
+        const s = effectiveStops(r, true);
+        if (s === null || s > maxStops) return false;
+      }
+      if (!matchesAirlines(r, allowAirlines, blockAirlines, true)) return false;
+      return true;
+    });
+
+    const byPair = new Map();
+    for (const r of filtered) {
+      const key = String(r.departure_date) + '..' + String(r.return_date);
+      if (!byPair.has(key)) byPair.set(key, []);
+      byPair.get(key).push(r);
+    }
+    const baseSlotMap = new Map();
+    for (const s of Array.isArray(baseData.slots) ? baseData.slots : []) {
+      if (s && s.slot_key) baseSlotMap.set(s.slot_key, s);
+    }
+    const pairKeys = Array.from(
+      new Set([
+        ...byPair.keys(),
+        ...active.map((r) => String(r.departure_date) + '..' + String(r.return_date)),
+      ]),
+    ).sort();
+
+    const byPrice = (a, b) =>
+      numOrInf(a.latest_price) - numOrInf(b.latest_price) ||
+      String(a.departure_at || '').localeCompare(String(b.departure_at || '')) ||
+      String(a.flight_uid || '').localeCompare(String(b.flight_uid || ''));
+
+    const newSlots = [];
+    for (const key of pairKeys) {
+      const [dep, ret] = key.split('..');
+      if (depWds.length > 0 && !depWds.includes(weekdayOf(dep))) continue;
+      if (retWds.length > 0 && !retWds.includes(weekdayOf(ret))) continue;
+      const nights = nightsBetween(dep, ret);
+      if (nights === null) continue;
+      if (minNights !== null && nights < minNights) continue;
+      if (maxNights !== null && nights > maxNights) continue;
+      const base = baseSlotMap.get(key) || null;
+      const rows = (byPair.get(key) || []).slice().sort(byPrice);
+      const curSet = Array.from(new Set(rows.map((r) => r.currency).filter(Boolean))).sort();
+      let added = false;
+      for (const cur of curSet) {
+        const group = rows.filter((r) => r.currency === cur);
+        if (group.length === 0) continue;
+        added = true;
+        const best = group[0];
+        const total = finite(best.latest_price) || 0;
+        const bestPrice = Math.min(...group.map((r) => numOrInf(r.best_price ?? r.latest_price)));
+        const bestTotal = Number.isFinite(bestPrice) ? bestPrice : total;
+        newSlots.push({
+          slot_key: key,
+          label: base ? base.label : null,
+          departure_date: dep,
+          return_date: ret,
+          depart_weekday: weekdayOf(dep),
+          return_weekday: weekdayOf(ret),
+          nights,
+          currency: cur,
+          status: 'priced',
+          covered_by_config: base ? base.covered_by_config : true,
+          stale: base ? base.stale : false,
+          latest_price: total,
+          best_price: bestTotal,
+          prev_delta: best.prev_delta ?? null,
+          prev_delta_pct: best.prev_delta_pct ?? null,
+          from_low: Math.max(0, total - bestTotal),
+          at_low: total <= bestTotal && (finite(best.samples) || 0) >= 2,
+          meets_target: false,
+          rank: null,
+          is_cheapest_slot: false,
+          diff_vs_cheapest: null,
+          outbound_count: group.length,
+          return_count: group.length,
+          flight_count: group.length,
+          best_combo: {
+            roundtrip: best,
+            total_price: total,
+            total_stops: effectiveStops(best, true),
+            total_duration_min: finite(best.total_duration_min) ?? finite(best.duration_min),
+          },
+          route_breakdown: [],
+          sparkline_prices: Array.isArray(best.sparkline_prices) ? best.sparkline_prices : [],
+        });
+      }
+      if (!added) {
+        newSlots.push({
+          slot_key: key,
+          label: base ? base.label : null,
+          departure_date: dep,
+          return_date: ret,
+          depart_weekday: weekdayOf(dep),
+          return_weekday: weekdayOf(ret),
+          nights,
+          currency: '',
+          status: 'filtered_out',
+          covered_by_config: base ? base.covered_by_config : true,
+          stale: false,
+          latest_price: null,
+          best_price: null,
+          prev_delta: null,
+          prev_delta_pct: null,
+          from_low: null,
+          at_low: false,
+          meets_target: false,
+          rank: null,
+          is_cheapest_slot: false,
+          diff_vs_cheapest: null,
+          outbound_count: 0,
+          return_count: 0,
+          flight_count: 0,
+          best_combo: null,
+          route_breakdown: [],
+          sparkline_prices: [],
+        });
+      }
+    }
+
+    const ranked = recomputePlanRankAndKpis(newSlots, targetPrice, sortName);
+    let detail = null;
+    if (slotKey && slotKey.includes('..')) {
+      const [depS, retS] = slotKey.split('..');
+      detail = {
+        slot_key: slotKey,
+        mode: 'leg',
+        leg: legName,
+        departure_date: depS,
+        return_date: retS,
+        nights: nightsBetween(depS, retS),
+        roundtrip_flights: (byPair.get(slotKey) || []).slice().sort(byPrice).slice(0, 120),
+      };
+    }
+
+    return Object.assign({}, baseData, {
+      plan: Object.assign({}, plan, {
+        depart_weekdays: depWds,
+        return_weekdays: retWds,
+        min_nights: minNights,
+        max_nights: maxNights,
+        max_stops: maxStops,
+        target_total_price: targetPrice,
+        sort: sortName,
+      }),
+      currencies: ranked.currencies,
+      kpis_by_currency: ranked.kpis,
+      slots: ranked.slots,
+      slot_detail: detail,
+    });
+  };
+
   const handlePlans = async (sp, index) => {
     const datasets = index.datasets || {};
     const scopes = datasets.plan_scopes || {};
@@ -804,11 +1029,18 @@
       'outbound_depart_hours',
       'return_depart_hours',
       'max_stops',
+      'airline',
+      'exclude_airline',
     ].some((k) => sp.has(k) && sp.get(k) !== '');
 
     if (hasFilterOverride && baseDoc.data.plan && baseDoc.data.plan.source_type === 'trip') {
       const all = await loadAllFlights(index);
       const rebuilt = rebuildOpenJawPlan(baseDoc.data, all.rows, sp, slotKey);
+      return jsonResponse({ ok: true, data: rebuilt, meta: baseDoc.meta || makeMeta(index) });
+    }
+    if (hasFilterOverride && baseDoc.data.plan && baseDoc.data.plan.source_type === 'leg') {
+      const all = await loadAllFlights(index);
+      const rebuilt = rebuildRoundTripPlan(baseDoc.data, all.rows, sp, slotKey);
       return jsonResponse({ ok: true, data: rebuilt, meta: baseDoc.meta || makeMeta(index) });
     }
 

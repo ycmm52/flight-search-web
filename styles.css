@@ -1950,6 +1950,29 @@ html[data-tray="open"] .main {
   border-color: var(--accent);
 }
 
+.plan-airlines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.plan-airlines__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.plan-slot--custom {
+  border-color: var(--accent-line);
+}
+
 .line--target {
   stroke: var(--amber);
   stroke-width: 1.5;
@@ -1963,6 +1986,10 @@ html[data-tray="open"] .main {
 }
 
 @media print {
+  .plan-airlines {
+    display: none !important;
+  }
+
   .plan-slot {
     break-inside: avoid;
   }

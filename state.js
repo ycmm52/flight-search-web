@@ -109,6 +109,7 @@ export const DEFAULT_URL_STATE = Object.freeze({
   nights: '',
   target_price: '',
   psort: '',
+  exclude_airline: '',
   q: '',
   origin: '',
   dest: '',
@@ -499,6 +500,19 @@ function validNightsRange(value) {
   return match[2] === undefined ? String(low) : String(low) + '-' + String(high);
 }
 
+function validAirlineList(value) {
+  const text = trimOnly(value);
+  if (text === '') return '';
+  const out = [];
+  for (const raw of text.split(',')) {
+    const piece = raw.trim();
+    if (piece === '' || piece.length > 32) continue;
+    const token = piece.length <= 2 ? piece.toUpperCase() : piece;
+    if (!out.includes(token)) out.push(token);
+  }
+  return out.join(',');
+}
+
 function validUid(value) {
   if (typeof value !== 'string') return '';
   if (value !== value.trim()) return '';
@@ -575,6 +589,7 @@ export function parseUrl(search) {
   state.nights = validNightsRange(params.get('nights'));
   state.target_price = validAmount(params.get('target_price'));
   state.psort = validChoice(params.get('psort'), URL_PLAN_SORTS);
+  state.exclude_airline = validAirlineList(params.get('exclude_airline'));
   state.q = cleanText(params.get('q'), MAX_QUERY_LENGTH);
   state.origin = validIata(params.get('origin'));
   state.dest = validIata(params.get('dest'));
@@ -652,6 +667,9 @@ export function buildUrl(state) {
 
   const psort = validChoice(merged.psort, URL_PLAN_SORTS);
   if (psort !== '') params.set('psort', psort);
+
+  const excludeAirline = validAirlineList(merged.exclude_airline);
+  if (excludeAirline !== '') params.set('exclude_airline', excludeAirline);
 
   const q = cleanText(merged.q, MAX_QUERY_LENGTH);
   if (q !== '') params.set('q', q);
