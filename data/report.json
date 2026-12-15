@@ -83,8 +83,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 2,
-        "last_seen": "2026-12-14T02:11:48+00:00",
+        "samples": 3,
+        "last_seen": "2026-12-15T07:15:16+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTE1Ih8KA1RQRRIKMjAyNy0wNS0xNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -99,7 +99,7 @@
         "layovers_json": null,
         "prev_price": 6510.0,
         "total_rows": 8,
-        "stale": true
+        "stale": false
       },
       {
         "leg": "outbound",
@@ -115,8 +115,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 2,
-        "last_seen": "2026-12-14T02:11:58+00:00",
+        "samples": 3,
+        "last_seen": "2026-12-15T07:15:27+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTIyIh8KA1RQRRIKMjAyNy0wNS0yMhoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -131,7 +131,7 @@
         "layovers_json": null,
         "prev_price": 6510.0,
         "total_rows": 8,
-        "stale": true
+        "stale": false
       },
       {
         "leg": "outbound",
@@ -147,8 +147,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 2,
-        "last_seen": "2026-12-14T02:12:16+00:00",
+        "samples": 3,
+        "last_seen": "2026-12-15T07:15:45+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTI5Ih8KA1RQRRIKMjAyNy0wNS0yORoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "206",
         "return_flight_number": null,
@@ -163,7 +163,7 @@
         "layovers_json": null,
         "prev_price": 6099.0,
         "total_rows": 8,
-        "stale": true
+        "stale": false
       },
       {
         "leg": "outbound",
@@ -311,7 +311,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": true
+            "stale": false
           },
           "2027-05-22|": {
             "latest_price": 6510.0,
@@ -320,7 +320,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": true
+            "stale": false
           },
           "2027-05-29|": {
             "latest_price": 6099.0,
@@ -329,7 +329,7 @@
             "nights": null,
             "at_low": true,
             "drop": 0.0,
-            "stale": true
+            "stale": false
           },
           "2027-06-05|": {
             "latest_price": 5560.0,
@@ -363,7 +363,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-15T01:15:04+00:00",
+    "generated_at": "2026-12-15T07:16:21+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
