@@ -19,8 +19,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 1,
-        "last_seen": "2026-12-14T12:24:45+00:00",
+        "samples": 2,
+        "last_seen": "2026-12-15T13:16:34+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -33,7 +33,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": null,
+        "prev_price": 4440.0,
         "total_rows": 8,
         "stale": false
       },
@@ -51,8 +51,8 @@
         "outbound_stops": 1,
         "return_stops": null,
         "return_airline": null,
-        "samples": 1,
-        "last_seen": "2026-12-14T12:24:55+00:00",
+        "samples": 2,
+        "last_seen": "2026-12-15T13:16:44+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wORoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "117",
         "return_flight_number": null,
@@ -65,7 +65,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": "[{\"dir\":\"out\",\"airport\":\"HKG\",\"duration_min\":690,\"overnight\":true,\"change_of_airport\":false}]",
-        "prev_price": null,
+        "prev_price": 6699.0,
         "total_rows": 8,
         "stale": false
       },
@@ -211,8 +211,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 1,
-        "last_seen": "2026-12-14T12:25:13+00:00",
+        "samples": 2,
+        "last_seen": "2026-12-15T13:17:02+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEyIh8KA1RQRRIKMjAyNy0wNi0xMhoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -225,7 +225,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": null,
+        "prev_price": 5560.0,
         "total_rows": 8,
         "stale": false
       },
@@ -243,8 +243,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 1,
-        "last_seen": "2026-12-14T12:25:31+00:00",
+        "samples": 2,
+        "last_seen": "2026-12-15T13:17:19+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTE5Ih8KA1RQRRIKMjAyNy0wNi0xORoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -257,7 +257,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": null,
+        "prev_price": 5140.0,
         "total_rows": 8,
         "stale": false
       }
@@ -291,8 +291,8 @@
             "best_price": 4440.0,
             "from_low": 0.0,
             "nights": null,
-            "at_low": false,
-            "drop": null,
+            "at_low": true,
+            "drop": 0.0,
             "stale": false
           },
           "2027-05-08|": {
@@ -300,8 +300,8 @@
             "best_price": 6699.0,
             "from_low": 0.0,
             "nights": null,
-            "at_low": false,
-            "drop": null,
+            "at_low": true,
+            "drop": 0.0,
             "stale": false
           },
           "2027-05-15|": {
@@ -345,8 +345,8 @@
             "best_price": 5560.0,
             "from_low": 0.0,
             "nights": null,
-            "at_low": false,
-            "drop": null,
+            "at_low": true,
+            "drop": 0.0,
             "stale": false
           },
           "2027-06-19|": {
@@ -354,8 +354,8 @@
             "best_price": 5140.0,
             "from_low": 0.0,
             "nights": null,
-            "at_low": false,
-            "drop": null,
+            "at_low": true,
+            "drop": 0.0,
             "stale": false
           }
         }
@@ -363,7 +363,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-15T07:16:21+00:00",
+    "generated_at": "2026-12-15T13:18:04+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
