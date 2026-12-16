@@ -4,11 +4,11 @@
     "kpis_by_currency": [
       {
         "currency": "TWD",
-        "active_flights": 234,
+        "active_flights": 231,
         "cheapest_latest": 4176.0,
         "cheapest_best": 3108.0,
-        "at_low_count": 16,
-        "drops_count": 9
+        "at_low_count": 14,
+        "drops_count": 7
       }
     ],
     "top_drops": [
@@ -84,7 +84,7 @@
           17354.0,
           14149.0
         ],
-        "total_rows": 82
+        "total_rows": 72
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|CI:CI154:s0:",
@@ -159,7 +159,7 @@
           16093.0,
           12963.0
         ],
-        "total_rows": 82
+        "total_rows": 72
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|CI:CI154:s0:",
@@ -234,7 +234,7 @@
           12214.0,
           9609.0
         ],
-        "total_rows": 82
+        "total_rows": 72
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-29||TWD|CI:CI154:s0:",
@@ -309,15 +309,15 @@
           12214.0,
           9609.0
         ],
-        "total_rows": 82
+        "total_rows": 72
       },
       {
-        "flight_uid": "outbound|TPE-NGO|2027-05-01||TWD|CI:CI154:s0:",
+        "flight_uid": "outbound|TPE-NGO|2027-06-05||TWD|CI:CI154:s0:",
         "flight_key": "CI:CI154:s0:",
         "leg": "outbound",
         "origin": "TPE",
         "destination": "NGO",
-        "departure_date": "2027-05-01",
+        "departure_date": "2027-06-05",
         "return_date": null,
         "currency": "TWD",
         "airline": "CI",
@@ -326,9 +326,9 @@
         "return_airline": null,
         "return_airline_name": null,
         "return_flight_number": null,
-        "departure_at": "2027-05-01T07:30:00",
-        "arrival_at": "2027-05-01T11:20:00",
-        "outbound_arrival_at": "2027-05-01T11:20:00",
+        "departure_at": "2027-06-05T07:30:00",
+        "arrival_at": "2027-06-05T11:20:00",
+        "outbound_arrival_at": "2027-06-05T11:20:00",
         "return_departure_at": null,
         "duration_min": 170,
         "outbound_duration_min": 170,
@@ -341,128 +341,55 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "nights": null,
         "schedule_changed": false,
-        "first_departure_at": "2027-05-01T07:30:00",
-        "latest_departure_at": "2027-05-01T07:30:00",
+        "first_departure_at": "2027-06-05T07:30:00",
+        "latest_departure_at": "2027-06-05T07:30:00",
         "schedule_changes": [],
-        "samples": 2,
-        "unit_batches": 2,
-        "total_batches": 2,
+        "samples": 5,
+        "unit_batches": 5,
+        "total_batches": 5,
         "presence_ratio": 1.0,
         "present_in_latest": true,
-        "latest_price": 10353.0,
-        "prev_price": 12214.0,
-        "prev_delta": -1861.0,
-        "prev_delta_pct": -15.24,
-        "last_delta": -1861.0,
-        "last_delta_pct": -15.24,
-        "first_price": 12214.0,
-        "net_delta": -1861.0,
-        "net_delta_pct": -15.24,
-        "min_price": 10353.0,
-        "best_price": 10353.0,
-        "median_price": 11283.5,
-        "max_price": 12214.0,
-        "price_range": 1861.0,
-        "price_stddev": 930.5,
-        "price_changes": 1,
+        "latest_price": 11529.0,
+        "prev_price": 13699.0,
+        "prev_delta": -2170.0,
+        "prev_delta_pct": -15.84,
+        "last_delta": -2170.0,
+        "last_delta_pct": -15.84,
+        "first_price": 13697.0,
+        "net_delta": -2168.0,
+        "net_delta_pct": -15.83,
+        "min_price": 11529.0,
+        "best_price": 11529.0,
+        "median_price": 13698.0,
+        "max_price": 13699.0,
+        "price_range": 2170.0,
+        "price_stddev": 867.6,
+        "price_changes": 3,
         "from_low": 0.0,
-        "unit_latest_min": 4440.0,
-        "premium_vs_unit_min": 5913.0,
+        "unit_latest_min": 5560.0,
+        "premium_vs_unit_min": 5969.0,
         "percentile_rank": 0.0,
         "buy_signal": "at_low",
-        "best_captured_at": "2026-12-15T13:16:34+00:00",
+        "best_captured_at": "2026-12-16T01:18:22+00:00",
         "best_airline": "CI",
-        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "first_seen": "2026-12-14T12:24:45+00:00",
-        "last_seen": "2026-12-15T13:16:34+00:00",
-        "unit_last_seen": "2026-12-15T13:16:34+00:00",
+        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "first_seen": "2026-12-11T13:10:12+00:00",
+        "last_seen": "2026-12-16T01:18:22+00:00",
+        "unit_last_seen": "2026-12-16T01:18:22+00:00",
         "sparkline_prices": [
-          12214.0,
-          10353.0
+          13697.0,
+          13698.0,
+          13698.0,
+          13699.0,
+          11529.0
         ],
-        "total_rows": 82
+        "total_rows": 72
       }
     ],
     "top_jumps": [
-      {
-        "flight_uid": "outbound|TPE-NGO|2027-06-05||TWD|JX:JX838:s0:",
-        "flight_key": "JX:JX838:s0:",
-        "leg": "outbound",
-        "origin": "TPE",
-        "destination": "NGO",
-        "departure_date": "2027-06-05",
-        "return_date": null,
-        "currency": "TWD",
-        "airline": "JX",
-        "airline_name": "STARLUX Airlines",
-        "flight_number": "838",
-        "return_airline": null,
-        "return_airline_name": null,
-        "return_flight_number": null,
-        "departure_at": "2027-06-05T14:55:00",
-        "arrival_at": "2027-06-05T18:45:00",
-        "outbound_arrival_at": "2027-06-05T18:45:00",
-        "return_departure_at": null,
-        "duration_min": 170,
-        "outbound_duration_min": 170,
-        "return_duration_min": null,
-        "total_duration_min": 170,
-        "stops": 0,
-        "outbound_stops": 0,
-        "return_stops": null,
-        "effective_stops": 0,
-        "self_transfer": null,
-        "mixed_cabin": null,
-        "layovers_json": null,
-        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJKWDIDODM4agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "nights": null,
-        "schedule_changed": false,
-        "first_departure_at": "2027-06-05T14:55:00",
-        "latest_departure_at": "2027-06-05T14:55:00",
-        "schedule_changes": [],
-        "samples": 4,
-        "unit_batches": 4,
-        "total_batches": 4,
-        "presence_ratio": 1.0,
-        "present_in_latest": true,
-        "latest_price": 20701.0,
-        "prev_price": 18828.0,
-        "prev_delta": 1873.0,
-        "prev_delta_pct": 9.95,
-        "last_delta": 1873.0,
-        "last_delta_pct": 9.95,
-        "first_price": 20699.0,
-        "net_delta": 2.0,
-        "net_delta_pct": 0.01,
-        "min_price": 18828.0,
-        "best_price": 18828.0,
-        "median_price": 20699.5,
-        "max_price": 20701.0,
-        "price_range": 1873.0,
-        "price_stddev": 810.6,
-        "price_changes": 3,
-        "from_low": 1873.0,
-        "unit_latest_min": 5560.0,
-        "premium_vs_unit_min": 15141.0,
-        "percentile_rank": 100.0,
-        "buy_signal": "high",
-        "best_captured_at": "2026-12-13T20:11:29+00:00",
-        "best_airline": "JX",
-        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJKWDIDODM4agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "first_seen": "2026-12-11T13:10:12+00:00",
-        "last_seen": "2026-12-15T01:14:54+00:00",
-        "unit_last_seen": "2026-12-15T01:14:54+00:00",
-        "sparkline_prices": [
-          20699.0,
-          20700.0,
-          18828.0,
-          20701.0
-        ],
-        "total_rows": 110
-      },
       {
         "flight_uid": "return|NRT-TPE|2027-05-09||TWD|GK:GK11:s0:",
         "flight_key": "GK:GK11:s0:",
@@ -535,7 +462,7 @@
           3108.0,
           4784.0
         ],
-        "total_rows": 110
+        "total_rows": 121
       },
       {
         "flight_uid": "return|NRT-TPE|2027-05-16||TWD|JX:JX803:s0:",
@@ -609,7 +536,7 @@
           10008.0,
           11093.0
         ],
-        "total_rows": 110
+        "total_rows": 121
       },
       {
         "flight_uid": "return|NRT-TPE|2027-06-20||TWD|JX:JX805:s0:",
@@ -683,26 +610,26 @@
           10008.0,
           11093.0
         ],
-        "total_rows": 110
+        "total_rows": 121
       },
       {
-        "flight_uid": "return|NRT-TPE|2027-06-13||TWD|JX:JX805:s0:",
-        "flight_key": "JX:JX805:s0:",
+        "flight_uid": "return|NRT-TPE|2027-06-20||TWD|JX:JX803:s0:",
+        "flight_key": "JX:JX803:s0:",
         "leg": "return",
         "origin": "NRT",
         "destination": "TPE",
-        "departure_date": "2027-06-13",
+        "departure_date": "2027-06-20",
         "return_date": null,
         "currency": "TWD",
         "airline": "JX",
         "airline_name": "STARLUX Airlines",
-        "flight_number": "805",
+        "flight_number": "803",
         "return_airline": null,
         "return_airline_name": null,
         "return_flight_number": null,
-        "departure_at": "2027-06-13T20:40:00",
-        "arrival_at": "2027-06-13T23:20:00",
-        "outbound_arrival_at": "2027-06-13T23:20:00",
+        "departure_at": "2027-06-20T16:20:00",
+        "arrival_at": "2027-06-20T19:00:00",
+        "outbound_arrival_at": "2027-06-20T19:00:00",
         "return_departure_at": null,
         "duration_min": 220,
         "outbound_duration_min": 220,
@@ -715,51 +642,123 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODA1agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTIwIh8KA05SVBIKMjAyNy0wNi0yMBoDVFBFKgJKWDIDODAzagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "nights": null,
         "schedule_changed": false,
-        "first_departure_at": "2027-06-13T20:40:00",
-        "latest_departure_at": "2027-06-13T20:40:00",
+        "first_departure_at": "2027-06-20T16:20:00",
+        "latest_departure_at": "2027-06-20T16:20:00",
         "schedule_changes": [],
-        "samples": 4,
-        "unit_batches": 4,
-        "total_batches": 4,
+        "samples": 2,
+        "unit_batches": 2,
+        "total_batches": 2,
         "presence_ratio": 1.0,
         "present_in_latest": true,
-        "latest_price": 11096.0,
-        "prev_price": 10051.0,
-        "prev_delta": 1045.0,
-        "prev_delta_pct": 10.4,
-        "last_delta": 1045.0,
-        "last_delta_pct": 10.4,
-        "first_price": 10045.0,
-        "net_delta": 1051.0,
-        "net_delta_pct": 10.46,
-        "min_price": 10045.0,
-        "best_price": 10045.0,
-        "median_price": 10051.0,
-        "max_price": 11096.0,
-        "price_range": 1051.0,
-        "price_stddev": 453.37,
-        "price_changes": 2,
-        "from_low": 1051.0,
-        "unit_latest_min": 5480.0,
-        "premium_vs_unit_min": 5616.0,
+        "latest_price": 12054.0,
+        "prev_price": 11091.0,
+        "prev_delta": 963.0,
+        "prev_delta_pct": 8.68,
+        "last_delta": 963.0,
+        "last_delta_pct": 8.68,
+        "first_price": 11091.0,
+        "net_delta": 963.0,
+        "net_delta_pct": 8.68,
+        "min_price": 11091.0,
+        "best_price": 11091.0,
+        "median_price": 11572.5,
+        "max_price": 12054.0,
+        "price_range": 963.0,
+        "price_stddev": 481.5,
+        "price_changes": 1,
+        "from_low": 963.0,
+        "unit_latest_min": 4924.0,
+        "premium_vs_unit_min": 7130.0,
         "percentile_rank": 100.0,
         "buy_signal": "high",
-        "best_captured_at": "2026-12-11T13:10:22+00:00",
+        "best_captured_at": "2026-12-14T12:25:58+00:00",
         "best_airline": "JX",
-        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODA1agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "first_seen": "2026-12-11T13:10:22+00:00",
-        "last_seen": "2026-12-15T01:15:04+00:00",
-        "unit_last_seen": "2026-12-15T01:15:04+00:00",
+        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTIwIh8KA05SVBIKMjAyNy0wNi0yMBoDVFBFKgJKWDIDODAzagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "first_seen": "2026-12-14T12:25:58+00:00",
+        "last_seen": "2026-12-15T13:17:46+00:00",
+        "unit_last_seen": "2026-12-15T13:17:46+00:00",
         "sparkline_prices": [
-          10045.0,
-          10051.0,
-          10051.0,
-          11096.0
+          11091.0,
+          12054.0
         ],
-        "total_rows": 110
+        "total_rows": 121
+      },
+      {
+        "flight_uid": "return|NRT-TPE|2027-06-27||TWD|JX:JX801:s0:",
+        "flight_key": "JX:JX801:s0:",
+        "leg": "return",
+        "origin": "NRT",
+        "destination": "TPE",
+        "departure_date": "2027-06-27",
+        "return_date": null,
+        "currency": "TWD",
+        "airline": "JX",
+        "airline_name": "STARLUX Airlines",
+        "flight_number": "801",
+        "return_airline": null,
+        "return_airline_name": null,
+        "return_flight_number": null,
+        "departure_at": "2027-06-27T14:10:00",
+        "arrival_at": "2027-06-27T16:50:00",
+        "outbound_arrival_at": "2027-06-27T16:50:00",
+        "return_departure_at": null,
+        "duration_min": 220,
+        "outbound_duration_min": 220,
+        "return_duration_min": null,
+        "total_duration_min": 220,
+        "stops": 0,
+        "outbound_stops": 0,
+        "return_stops": null,
+        "effective_stops": 0,
+        "self_transfer": null,
+        "mixed_cabin": null,
+        "layovers_json": null,
+        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTI3Ih8KA05SVBIKMjAyNy0wNi0yNxoDVFBFKgJKWDIDODAxagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "nights": null,
+        "schedule_changed": false,
+        "first_departure_at": "2027-06-27T14:10:00",
+        "latest_departure_at": "2027-06-27T14:10:00",
+        "schedule_changes": [],
+        "samples": 2,
+        "unit_batches": 2,
+        "total_batches": 2,
+        "presence_ratio": 1.0,
+        "present_in_latest": true,
+        "latest_price": 12054.0,
+        "prev_price": 11091.0,
+        "prev_delta": 963.0,
+        "prev_delta_pct": 8.68,
+        "last_delta": 963.0,
+        "last_delta_pct": 8.68,
+        "first_price": 11091.0,
+        "net_delta": 963.0,
+        "net_delta_pct": 8.68,
+        "min_price": 11091.0,
+        "best_price": 11091.0,
+        "median_price": 11572.5,
+        "max_price": 12054.0,
+        "price_range": 963.0,
+        "price_stddev": 481.5,
+        "price_changes": 1,
+        "from_low": 963.0,
+        "unit_latest_min": 4924.0,
+        "premium_vs_unit_min": 7130.0,
+        "percentile_rank": 100.0,
+        "buy_signal": "high",
+        "best_captured_at": "2026-12-14T12:26:16+00:00",
+        "best_airline": "JX",
+        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTI3Ih8KA05SVBIKMjAyNy0wNi0yNxoDVFBFKgJKWDIDODAxagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "first_seen": "2026-12-14T12:26:16+00:00",
+        "last_seen": "2026-12-15T13:18:04+00:00",
+        "unit_last_seen": "2026-12-15T13:18:04+00:00",
+        "sparkline_prices": [
+          11091.0,
+          12054.0
+        ],
+        "total_rows": 121
       }
     ],
     "best_deals": [
@@ -836,7 +835,7 @@
           4179.0,
           4176.0
         ],
-        "total_rows": 104
+        "total_rows": 94
       },
       {
         "flight_uid": "return|NRT-TPE|2027-06-06||TWD|SL:SL395:s0:",
@@ -911,7 +910,7 @@
           4318.0,
           4317.0
         ],
-        "total_rows": 104
+        "total_rows": 94
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-01||TWD|MM:MM724:s0:",
@@ -985,7 +984,7 @@
           4440.0,
           4440.0
         ],
-        "total_rows": 104
+        "total_rows": 94
       },
       {
         "flight_uid": "return|HND-TPE|2027-06-06||TWD|IT:IT217:s0:",
@@ -1060,7 +1059,7 @@
           4685.0,
           4681.0
         ],
-        "total_rows": 104
+        "total_rows": 94
       },
       {
         "flight_uid": "return|HND-TPE|2027-05-30||TWD|IT:IT217:s0:",
@@ -1135,7 +1134,7 @@
           4889.0,
           4886.0
         ],
-        "total_rows": 104
+        "total_rows": 94
       }
     ],
     "best_trips": [
@@ -1265,11 +1264,11 @@
     ],
     "budget": {
       "local_date": "2026-12-16",
-      "used": 0,
+      "used": 3,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 60
+      "remaining": 57
     },
     "coverage": {
       "total_active_units": 24,
@@ -1279,6 +1278,16 @@
       "backoff_units": 0
     },
     "recent_runs": [
+      {
+        "id": 26,
+        "started_at": "2026-12-16T01:18:22+00:00",
+        "finished_at": "2026-12-16T01:18:40+00:00",
+        "attempted": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "observations": 31,
+        "note": null
+      },
       {
         "id": 25,
         "started_at": "2026-12-15T19:18:17+00:00",
@@ -1318,21 +1327,11 @@
         "failed": 0,
         "observations": 34,
         "note": null
-      },
-      {
-        "id": 21,
-        "started_at": "2026-12-14T19:14:50+00:00",
-        "finished_at": "2026-12-14T19:14:50+00:00",
-        "attempted": 0,
-        "succeeded": 0,
-        "failed": 0,
-        "observations": 0,
-        "note": "no unit is currently eligible (24 inside the refresh window)"
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-15T13:18:04+00:00",
+    "generated_at": "2026-12-16T01:18:31+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
