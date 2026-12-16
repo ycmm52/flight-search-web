@@ -40,39 +40,39 @@
         "first_departure_at": "2027-05-08T07:30:00",
         "latest_departure_at": "2027-05-08T07:30:00",
         "schedule_changes": [],
-        "samples": 2,
-        "unit_batches": 2,
-        "total_batches": 2,
+        "samples": 3,
+        "unit_batches": 3,
+        "total_batches": 3,
         "presence_ratio": 1.0,
         "present_in_latest": true,
-        "latest_price": 14149.0,
-        "prev_price": 17354.0,
-        "prev_delta": -3205.0,
-        "prev_delta_pct": -18.47,
-        "last_delta": -3205.0,
-        "last_delta_pct": -18.47,
+        "latest_price": 14150.0,
+        "prev_price": 14149.0,
+        "prev_delta": 1.0,
+        "prev_delta_pct": 0.01,
+        "last_delta": 1.0,
+        "last_delta_pct": 0.01,
         "first_price": 17354.0,
-        "net_delta": -3205.0,
-        "net_delta_pct": -18.47,
+        "net_delta": -3204.0,
+        "net_delta_pct": -18.46,
         "min_price": 14149.0,
         "best_price": 14149.0,
-        "median_price": 15751.5,
+        "median_price": 14150.0,
         "max_price": 17354.0,
         "price_range": 3205.0,
-        "price_stddev": 1602.5,
-        "price_changes": 1,
-        "from_low": 0.0,
+        "price_stddev": 1510.62,
+        "price_changes": 2,
+        "from_low": 1.0,
         "unit_latest_min": 6699.0,
-        "premium_vs_unit_min": 7450.0,
+        "premium_vs_unit_min": 7451.0,
         "percentile_rank": 0.0,
-        "buy_signal": "at_low",
+        "buy_signal": "near_low",
         "best_captured_at": "2026-12-15T13:16:44+00:00",
         "best_airline": "CI",
         "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "first_seen": "2026-12-14T12:24:55+00:00",
-        "last_seen": "2026-12-15T13:16:44+00:00",
-        "unit_last_seen": "2026-12-15T13:16:44+00:00",
-        "total_rows": 91
+        "last_seen": "2026-12-16T13:20:12+00:00",
+        "unit_last_seen": "2026-12-16T13:20:12+00:00",
+        "total_rows": 172
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|CI:CI154:s0:",
@@ -142,7 +142,7 @@
         "first_seen": "2026-12-12T20:32:48+00:00",
         "last_seen": "2026-12-16T07:18:45+00:00",
         "unit_last_seen": "2026-12-16T07:18:45+00:00",
-        "total_rows": 91
+        "total_rows": 172
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|CI:CI154:s0:",
@@ -212,7 +212,7 @@
         "first_seen": "2026-12-12T20:32:58+00:00",
         "last_seen": "2026-12-16T07:18:55+00:00",
         "unit_last_seen": "2026-12-16T07:18:55+00:00",
-        "total_rows": 91
+        "total_rows": 172
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-29||TWD|CI:CI154:s0:",
@@ -282,7 +282,7 @@
         "first_seen": "2026-12-12T20:33:16+00:00",
         "last_seen": "2026-12-16T07:19:13+00:00",
         "unit_last_seen": "2026-12-16T07:19:13+00:00",
-        "total_rows": 91
+        "total_rows": 172
       },
       {
         "flight_uid": "return|HND-TPE|2027-05-23||TWD|UO:UO625:s1:HKG",
@@ -352,13 +352,13 @@
         "first_seen": "2026-12-12T20:32:49+00:00",
         "last_seen": "2026-12-16T07:18:46+00:00",
         "unit_last_seen": "2026-12-16T07:18:46+00:00",
-        "total_rows": 91
+        "total_rows": 172
       }
     ],
     "count": 5
   },
   "meta": {
-    "generated_at": "2026-12-16T07:19:49+00:00",
+    "generated_at": "2026-12-16T13:21:32+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
