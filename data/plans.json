@@ -96,6 +96,10 @@
         "name": "Peach Aviation"
       },
       {
+        "code": "MU",
+        "name": "China Eastern Airlines"
+      },
+      {
         "code": "NH",
         "name": "All Nippon Airways"
       },
@@ -124,7 +128,7 @@
         "currency": "TWD",
         "priced_slots": 8,
         "total_slots": 8,
-        "at_low_slots": 3,
+        "at_low_slots": 2,
         "meets_target_slots": 0,
         "stale_slots": 0,
         "cheapest_slot_key": "2027-05-01..2027-05-09",
@@ -865,19 +869,19 @@
         "status": "priced",
         "covered_by_config": true,
         "stale": false,
-        "latest_price": 11029.0,
+        "latest_price": 11059.0,
         "best_price": 11029.0,
-        "prev_delta": -20.0,
-        "prev_delta_pct": -0.18101185627658611,
-        "from_low": 0.0,
-        "at_low": true,
+        "prev_delta": 30.0,
+        "prev_delta_pct": 0.27201015504578835,
+        "from_low": 30.0,
+        "at_low": false,
         "meets_target": false,
         "rank": 5,
         "is_cheapest_slot": false,
-        "diff_vs_cheapest": 1892.0,
+        "diff_vs_cheapest": 1922.0,
         "outbound_count": 8,
-        "return_count": 23,
-        "flight_count": 184,
+        "return_count": 22,
+        "flight_count": 176,
         "best_combo": {
           "outbound": {
             "flight_uid": "outbound|TPE-NGO|2027-06-05||TWD|MM:MM724:s0:",
@@ -910,9 +914,9 @@
             "latest_price": 5560.0,
             "best_price": 5560.0,
             "prev_delta": 0.0,
-            "samples": 6,
-            "unit_batches": 6,
-            "last_seen": "2026-12-17T01:21:50+00:00",
+            "samples": 7,
+            "unit_batches": 7,
+            "last_seen": "2026-12-18T01:25:22+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -943,15 +947,15 @@
             "self_transfer": false,
             "mixed_cabin": false,
             "layovers_json": null,
-            "latest_price": 5469.0,
+            "latest_price": 5499.0,
             "best_price": 5469.0,
-            "prev_delta": -20.0,
-            "samples": 6,
-            "unit_batches": 6,
-            "last_seen": "2026-12-17T01:22:00+00:00",
+            "prev_delta": 30.0,
+            "samples": 7,
+            "unit_batches": 7,
+            "last_seen": "2026-12-18T01:25:31+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA2LTEzIh4KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJHSzICMTFqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
-          "total_price": 11029.0,
+          "total_price": 11059.0,
           "total_stops": 0,
           "total_duration_min": 405
         },
@@ -961,7 +965,7 @@
             "destination": "NGO",
             "return_origin": "NRT",
             "return_destination": "TPE",
-            "min_total_price": 11029.0,
+            "min_total_price": 11059.0,
             "best_total_price": 11029.0,
             "outbound_count": 8,
             "return_count": 18,
@@ -973,10 +977,10 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 11411.0,
+            "min_total_price": 11442.0,
             "best_total_price": 11411.0,
             "outbound_count": 8,
-            "return_count": 5,
+            "return_count": 4,
             "cheapest_outbound_uid": "outbound|TPE-NGO|2027-06-05||TWD|MM:MM724:s0:",
             "cheapest_return_uid": "return|HND-TPE|2027-06-13||TWD|IT:IT217:s0:"
           }
@@ -997,7 +1001,10 @@
           11049.0,
           11049.0,
           11411.0,
-          11029.0
+          11029.0,
+          11029.0,
+          11442.0,
+          11059.0
         ]
       },
       {
@@ -1289,7 +1296,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2026-12-17T13:25:02+00:00",
+    "generated_at": "2026-12-18T01:25:31+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
