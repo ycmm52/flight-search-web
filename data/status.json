@@ -54,6 +54,16 @@
     },
     "recent_runs": [
       {
+        "id": 39,
+        "started_at": "2026-12-19T02:53:37+00:00",
+        "finished_at": "2026-12-19T02:53:37+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (24 inside the refresh window)"
+      },
+      {
         "id": 38,
         "started_at": "2026-12-19T01:28:52+00:00",
         "finished_at": "2026-12-19T01:29:12+00:00",
@@ -142,16 +152,6 @@
         "failed": 0,
         "observations": 31,
         "note": null
-      },
-      {
-        "id": 29,
-        "started_at": "2026-12-16T19:21:46+00:00",
-        "finished_at": "2026-12-16T19:21:46+00:00",
-        "attempted": 0,
-        "succeeded": 0,
-        "failed": 0,
-        "observations": 0,
-        "note": "no unit is currently eligible (24 inside the refresh window)"
       }
     ],
     "db_stats": {
@@ -167,7 +167,7 @@
         "observation": 1339,
         "unit_state": 24,
         "api_ledger": 10,
-        "run_log": 38,
+        "run_log": 39,
         "runtime_state": 1,
         "fetch_cache": 24
       },
