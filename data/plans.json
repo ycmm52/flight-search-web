@@ -122,6 +122,10 @@
       {
         "code": "UO",
         "name": "Hong Kong Express Airways"
+      },
+      {
+        "code": "VJ",
+        "name": "VietJet Air"
       }
     ],
     "currencies": [
@@ -887,16 +891,16 @@
         "status": "priced",
         "covered_by_config": true,
         "stale": false,
-        "latest_price": 11059.0,
+        "latest_price": 11048.0,
         "best_price": 11029.0,
-        "prev_delta": 30.0,
-        "prev_delta_pct": 0.27201015504578835,
-        "from_low": 30.0,
+        "prev_delta": -11.0,
+        "prev_delta_pct": -0.09946649787503392,
+        "from_low": 19.0,
         "at_low": false,
         "meets_target": false,
         "rank": 5,
         "is_cheapest_slot": false,
-        "diff_vs_cheapest": 1927.0,
+        "diff_vs_cheapest": 1916.0,
         "outbound_count": 8,
         "return_count": 22,
         "flight_count": 176,
@@ -932,9 +936,9 @@
             "latest_price": 5560.0,
             "best_price": 5560.0,
             "prev_delta": 0.0,
-            "samples": 7,
-            "unit_batches": 7,
-            "last_seen": "2026-12-18T01:25:22+00:00",
+            "samples": 8,
+            "unit_batches": 8,
+            "last_seen": "2026-12-19T01:28:52+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -965,15 +969,15 @@
             "self_transfer": false,
             "mixed_cabin": false,
             "layovers_json": null,
-            "latest_price": 5499.0,
+            "latest_price": 5488.0,
             "best_price": 5469.0,
-            "prev_delta": 30.0,
-            "samples": 7,
-            "unit_batches": 7,
-            "last_seen": "2026-12-18T01:25:31+00:00",
+            "prev_delta": -11.0,
+            "samples": 8,
+            "unit_batches": 8,
+            "last_seen": "2026-12-19T01:29:03+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA2LTEzIh4KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJHSzICMTFqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
-          "total_price": 11059.0,
+          "total_price": 11048.0,
           "total_stops": 0,
           "total_duration_min": 405
         },
@@ -983,7 +987,7 @@
             "destination": "NGO",
             "return_origin": "NRT",
             "return_destination": "TPE",
-            "min_total_price": 11059.0,
+            "min_total_price": 11048.0,
             "best_total_price": 11029.0,
             "outbound_count": 8,
             "return_count": 18,
@@ -995,7 +999,7 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 11442.0,
+            "min_total_price": 11431.0,
             "best_total_price": 11411.0,
             "outbound_count": 8,
             "return_count": 4,
@@ -1022,7 +1026,10 @@
           11029.0,
           11029.0,
           11442.0,
-          11059.0
+          11059.0,
+          11059.0,
+          11431.0,
+          11048.0
         ]
       },
       {
@@ -1320,7 +1327,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2026-12-18T13:28:34+00:00",
+    "generated_at": "2026-12-19T01:29:03+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
