@@ -13,8 +13,8 @@
           "departure_date": "2027-05-01",
           "return_date": null,
           "currency": "TWD",
-          "unit_last_seen": "2026-12-18T13:27:04+00:00",
-          "unit_batch_count": 5
+          "unit_last_seen": "2026-12-19T14:54:59+00:00",
+          "unit_batch_count": 6
         },
         "unit_batches": [
           {
@@ -39,6 +39,11 @@
           },
           {
             "captured_at": "2026-12-18T13:27:04+00:00",
+            "unit_batch_min": 4440.0,
+            "flight_count": 7
+          },
+          {
+            "captured_at": "2026-12-19T14:54:59+00:00",
             "unit_batch_min": 4440.0,
             "flight_count": 7
           }
@@ -75,9 +80,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 4440.0,
@@ -101,14 +106,15 @@
               "premium_vs_unit_min": 0.0,
               "percentile_rank": null,
               "buy_signal": "at_low",
-              "best_captured_at": "2026-12-18T13:27:04+00:00",
+              "best_captured_at": "2026-12-19T14:54:59+00:00",
               "best_airline": "MM",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
+              4440.0,
               4440.0,
               4440.0,
               4440.0,
@@ -195,6 +201,22 @@
                 "outbound_arrival_at": "2027-05-01T06:00:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 4440.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 0.0,
+                "rank_in_batch": 1,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T02:10:00",
+                "arrival_at": "2027-05-01T06:00:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T06:00:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -230,9 +252,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 5099.0,
@@ -256,14 +278,15 @@
               "premium_vs_unit_min": 659.0,
               "percentile_rank": null,
               "buy_signal": "at_low",
-              "best_captured_at": "2026-12-18T13:27:04+00:00",
+              "best_captured_at": "2026-12-19T14:54:59+00:00",
               "best_airline": "IT",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
+              5099.0,
               5099.0,
               5099.0,
               5099.0,
@@ -350,6 +373,22 @@
                 "outbound_arrival_at": "2027-05-01T12:55:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 5099.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 0.0,
+                "rank_in_batch": 2,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T09:00:00",
+                "arrival_at": "2027-05-01T12:55:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T12:55:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -385,9 +424,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 8068.0,
@@ -401,10 +440,10 @@
               "net_delta_pct": 0.05,
               "min_price": 8064.0,
               "best_price": 8064.0,
-              "median_price": 8066.0,
+              "median_price": 8067.0,
               "max_price": 8068.0,
               "price_range": 4.0,
-              "price_stddev": 1.6,
+              "price_stddev": 1.61,
               "price_changes": 3,
               "from_low": 4.0,
               "unit_latest_min": 4440.0,
@@ -415,13 +454,14 @@
               "best_airline": "CI",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTUwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
               8064.0,
               8065.0,
               8066.0,
+              8068.0,
               8068.0,
               8068.0
             ],
@@ -505,6 +545,22 @@
                 "outbound_arrival_at": "2027-05-01T20:45:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTUwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 8068.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 4.0,
+                "rank_in_batch": 3,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T16:55:00",
+                "arrival_at": "2027-05-01T20:45:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T20:45:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTUwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -540,9 +596,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 8700.0,
@@ -556,10 +612,10 @@
               "net_delta_pct": 0.05,
               "min_price": 8696.0,
               "best_price": 8696.0,
-              "median_price": 8698.0,
+              "median_price": 8699.0,
               "max_price": 8700.0,
               "price_range": 4.0,
-              "price_stddev": 1.6,
+              "price_stddev": 1.61,
               "price_changes": 3,
               "from_low": 4.0,
               "unit_latest_min": 4440.0,
@@ -570,13 +626,14 @@
               "best_airline": "JX",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJKWDIDODM4agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
               8696.0,
               8697.0,
               8698.0,
+              8700.0,
               8700.0,
               8700.0
             ],
@@ -660,6 +717,22 @@
                 "outbound_arrival_at": "2027-05-01T18:45:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJKWDIDODM4agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 8700.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 4.0,
+                "rank_in_batch": 4,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T14:55:00",
+                "arrival_at": "2027-05-01T18:45:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T18:45:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJKWDIDODM4agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -695,9 +768,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 10060.0,
@@ -721,14 +794,15 @@
               "premium_vs_unit_min": 5620.0,
               "percentile_rank": null,
               "buy_signal": "at_low",
-              "best_captured_at": "2026-12-18T13:27:04+00:00",
+              "best_captured_at": "2026-12-19T14:54:59+00:00",
               "best_airline": "UO",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wMhoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
+              10060.0,
               10060.0,
               10060.0,
               10060.0,
@@ -815,6 +889,22 @@
                 "outbound_arrival_at": "2027-05-02T15:50:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wMhoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 10060.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 0.0,
+                "rank_in_batch": 5,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T21:25:00",
+                "arrival_at": "2027-05-02T15:50:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-02T15:50:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wMhoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -850,9 +940,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 10356.0,
@@ -869,7 +959,7 @@
               "median_price": 10356.0,
               "max_price": 12214.0,
               "price_range": 1861.0,
-              "price_stddev": 743.7,
+              "price_stddev": 692.81,
               "price_changes": 3,
               "from_low": 3.0,
               "unit_latest_min": 4440.0,
@@ -880,13 +970,14 @@
               "best_airline": "CI",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
               12214.0,
               10353.0,
               10354.0,
+              10356.0,
               10356.0,
               10356.0
             ],
@@ -970,6 +1061,22 @@
                 "outbound_arrival_at": "2027-05-01T11:20:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 10356.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 3.0,
+                "rank_in_batch": 6,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T07:30:00",
+                "arrival_at": "2027-05-01T11:20:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T11:20:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -1005,9 +1112,9 @@
               "schedule_changes": []
             },
             "summary": {
-              "samples": 5,
-              "unit_batches": 5,
-              "total_batches": 5,
+              "samples": 6,
+              "unit_batches": 6,
+              "total_batches": 6,
               "presence_ratio": 1.0,
               "present_in_latest": true,
               "latest_price": 11840.0,
@@ -1024,7 +1131,7 @@
               "median_price": 11840.0,
               "max_price": 12369.0,
               "price_range": 530.0,
-              "price_stddev": 259.07,
+              "price_stddev": 249.26,
               "price_changes": 3,
               "from_low": 1.0,
               "unit_latest_min": 4440.0,
@@ -1035,13 +1142,14 @@
               "best_airline": "CX",
               "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
               "first_seen": "2026-12-14T12:24:45+00:00",
-              "last_seen": "2026-12-18T13:27:04+00:00",
-              "unit_last_seen": "2026-12-18T13:27:04+00:00"
+              "last_seen": "2026-12-19T14:54:59+00:00",
+              "unit_last_seen": "2026-12-19T14:54:59+00:00"
             },
             "sparkline": [
               12368.0,
               12369.0,
               11839.0,
+              11840.0,
               11840.0,
               11840.0
             ],
@@ -1125,6 +1233,22 @@
                 "outbound_arrival_at": "2027-05-01T15:30:00",
                 "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
                 "missed_batches_since_prev": 0
+              },
+              {
+                "captured_at": "2026-12-19T14:54:59+00:00",
+                "price": 11840.0,
+                "prev_delta": 0.0,
+                "prev_delta_pct": 0.0,
+                "from_low": 1.0,
+                "rank_in_batch": 7,
+                "unit_batch_min": 4440.0,
+                "batch_variants": 1,
+                "departure_at": "2027-05-01T11:30:00",
+                "arrival_at": "2027-05-01T15:30:00",
+                "return_departure_at": null,
+                "outbound_arrival_at": "2027-05-01T15:30:00",
+                "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+                "missed_batches_since_prev": 0
               }
             ],
             "timeline": []
@@ -1134,7 +1258,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-19T08:54:45+00:00",
+    "generated_at": "2026-12-19T14:56:29+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
