@@ -1333,12 +1333,12 @@
       }
     ],
     "budget": {
-      "local_date": "2026-12-19",
-      "used": 24,
+      "local_date": "2026-12-20",
+      "used": 0,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 36
+      "remaining": 60
     },
     "coverage": {
       "total_active_units": 24,
@@ -1348,6 +1348,16 @@
       "backoff_units": 0
     },
     "recent_runs": [
+      {
+        "id": 42,
+        "started_at": "2026-12-19T22:11:00+00:00",
+        "finished_at": "2026-12-19T22:11:00+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (24 inside the refresh window)"
+      },
       {
         "id": 41,
         "started_at": "2026-12-19T14:54:59+00:00",
@@ -1387,16 +1397,6 @@
         "failed": 0,
         "observations": 30,
         "note": null
-      },
-      {
-        "id": 37,
-        "started_at": "2026-12-18T19:28:48+00:00",
-        "finished_at": "2026-12-18T19:28:48+00:00",
-        "attempted": 0,
-        "succeeded": 0,
-        "failed": 0,
-        "observations": 0,
-        "note": "no unit is currently eligible (24 inside the refresh window)"
       }
     ]
   },
