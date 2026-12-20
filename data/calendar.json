@@ -34,7 +34,7 @@
         "best_price": 6510.0,
         "median_price": 9832.5,
         "flight_count": 8,
-        "at_low_count": 3,
+        "at_low_count": 4,
         "drop_count": 0,
         "stale": false
       },
@@ -45,7 +45,7 @@
         "best_price": 6304.0,
         "median_price": 7976.0,
         "flight_count": 8,
-        "at_low_count": 2,
+        "at_low_count": 4,
         "drop_count": 0,
         "stale": false
       },
@@ -107,7 +107,7 @@
     "by_nights": []
   },
   "meta": {
-    "generated_at": "2026-12-20T04:58:19+00:00",
+    "generated_at": "2026-12-20T10:01:50+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
