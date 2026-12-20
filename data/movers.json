@@ -40,9 +40,9 @@
         "first_departure_at": "2027-05-08T07:30:00",
         "latest_departure_at": "2027-05-08T07:30:00",
         "schedule_changes": [],
-        "samples": 6,
-        "unit_batches": 6,
-        "total_batches": 6,
+        "samples": 7,
+        "unit_batches": 7,
+        "total_batches": 7,
         "presence_ratio": 1.0,
         "present_in_latest": true,
         "latest_price": 14152.0,
@@ -59,7 +59,7 @@
         "median_price": 14152.0,
         "max_price": 17354.0,
         "price_range": 3205.0,
-        "price_stddev": 1193.69,
+        "price_stddev": 1120.76,
         "price_changes": 3,
         "from_low": 3.0,
         "unit_latest_min": 6699.0,
@@ -70,8 +70,8 @@
         "best_airline": "CI",
         "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDTkdPKgJDSTIDMTU0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "first_seen": "2026-12-14T12:24:55+00:00",
-        "last_seen": "2026-12-19T14:55:09+00:00",
-        "unit_last_seen": "2026-12-19T14:55:09+00:00",
+        "last_seen": "2026-12-20T18:24:55+00:00",
+        "unit_last_seen": "2026-12-20T18:24:55+00:00",
         "total_rows": 90
       },
       {
@@ -358,7 +358,7 @@
     "count": 5
   },
   "meta": {
-    "generated_at": "2026-12-20T10:01:50+00:00",
+    "generated_at": "2026-12-20T19:08:51+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
