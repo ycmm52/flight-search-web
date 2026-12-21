@@ -179,8 +179,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 9,
-        "last_seen": "2026-12-20T04:18:32+00:00",
+        "samples": 10,
+        "last_seen": "2026-12-21T07:31:43+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -363,7 +363,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-20T19:08:51+00:00",
+    "generated_at": "2026-12-21T08:11:30+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
