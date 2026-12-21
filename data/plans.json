@@ -496,9 +496,9 @@
             "latest_price": 6510.0,
             "best_price": 6510.0,
             "prev_delta": 0.0,
-            "samples": 8,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T09:09:27+00:00",
+            "samples": 9,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T12:25:34+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTE1Ih8KA1RQRRIKMjAyNy0wNS0xNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -532,9 +532,9 @@
             "latest_price": 5306.0,
             "best_price": 5288.0,
             "prev_delta": 0.0,
-            "samples": 6,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T09:29:05+00:00",
+            "samples": 7,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T12:45:13+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTIzIh8KA05SVBIKMjAyNy0wNS0yMxoDVFBFKgJNTTIDNjI3agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 11816.0,
@@ -559,7 +559,7 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 11849.0,
+            "min_total_price": 11848.0,
             "best_total_price": 11410.0,
             "outbound_count": 8,
             "return_count": 4,
@@ -590,6 +590,9 @@
           11816.0,
           11816.0,
           11849.0,
+          11816.0,
+          11816.0,
+          11848.0,
           11816.0
         ]
       },
@@ -650,9 +653,9 @@
             "latest_price": 6304.0,
             "best_price": 6304.0,
             "prev_delta": 0.0,
-            "samples": 2,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T09:22:32+00:00",
+            "samples": 3,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T12:38:40+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTIyIh8KA1RQRRIKMjAyNy0wNS0yMhoDSUNOKgJMSjIDMTc0Ih8KA0lDThIKMjAyNy0wNS0yMhoDTkdPKgJMSjIDMjg5agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -686,9 +689,9 @@
             "latest_price": 5306.0,
             "best_price": 5288.0,
             "prev_delta": 0.0,
-            "samples": 6,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T09:48:44+00:00",
+            "samples": 7,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T13:04:52+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTMwIh8KA05SVBIKMjAyNy0wNS0zMBoDVFBFKgJNTTIDNjI3agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 11610.0,
@@ -713,7 +716,7 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 11643.0,
+            "min_total_price": 11642.0,
             "best_total_price": 11176.0,
             "outbound_count": 8,
             "return_count": 4,
@@ -744,6 +747,9 @@
           11610.0,
           11610.0,
           11643.0,
+          11610.0,
+          11610.0,
+          11642.0,
           11610.0
         ]
       },
@@ -770,8 +776,8 @@
         "is_cheapest_slot": false,
         "diff_vs_cheapest": 1045.0,
         "outbound_count": 8,
-        "return_count": 21,
-        "flight_count": 168,
+        "return_count": 22,
+        "flight_count": 176,
         "best_combo": {
           "outbound": {
             "flight_uid": "outbound|TPE-NGO|2027-05-29||TWD|IT:IT206:s0:",
@@ -804,9 +810,9 @@
             "latest_price": 6099.0,
             "best_price": 6099.0,
             "prev_delta": 0.0,
-            "samples": 8,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T09:35:38+00:00",
+            "samples": 9,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T12:51:46+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTI5Ih8KA1RQRRIKMjAyNy0wNS0yORoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -840,9 +846,9 @@
             "latest_price": 4178.0,
             "best_price": 4164.0,
             "prev_delta": 0.0,
-            "samples": 8,
-            "unit_batches": 8,
-            "last_seen": "2026-12-20T10:01:50+00:00",
+            "samples": 9,
+            "unit_batches": 9,
+            "last_seen": "2026-12-21T13:17:58+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA2LTA2Ih4KA05SVBIKMjAyNy0wNi0wNhoDVFBFKgJHSzICMTFqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 10277.0,
@@ -867,10 +873,10 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 10783.0,
+            "min_total_price": 10782.0,
             "best_total_price": 10767.0,
             "outbound_count": 8,
-            "return_count": 3,
+            "return_count": 4,
             "cheapest_outbound_uid": "outbound|TPE-NGO|2027-05-29||TWD|IT:IT206:s0:",
             "cheapest_return_uid": "return|HND-TPE|2027-06-06||TWD|IT:IT217:s0:"
           }
@@ -898,6 +904,9 @@
           10277.0,
           10277.0,
           10783.0,
+          10277.0,
+          10277.0,
+          10782.0,
           10277.0
         ]
       },
@@ -1367,7 +1376,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2026-12-21T08:11:30+00:00",
+    "generated_at": "2026-12-21T13:17:58+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

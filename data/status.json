@@ -3,11 +3,11 @@
   "data": {
     "budget": {
       "local_date": "2026-12-21",
-      "used": 15,
+      "used": 24,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 45,
+      "remaining": 36,
       "min_seconds_between_fetches": 8.0
     },
     "units": {
@@ -28,10 +28,10 @@
         "fresh_units": 8,
         "stale_units": 0,
         "backoff_units": 0,
-        "observations": 472,
+        "observations": 496,
         "min_departure_date": "2027-05-01",
         "max_departure_date": "2027-06-19",
-        "last_captured_at": "2026-12-21T07:31:43+00:00"
+        "last_captured_at": "2026-12-21T12:51:46+00:00"
       },
       {
         "name": "return",
@@ -40,10 +40,10 @@
         "fresh_units": 16,
         "stale_units": 0,
         "backoff_units": 0,
-        "observations": 1350,
+        "observations": 1418,
         "min_departure_date": "2027-05-09",
         "max_departure_date": "2027-06-27",
-        "last_captured_at": "2026-12-21T08:11:30+00:00"
+        "last_captured_at": "2026-12-21T13:17:58+00:00"
       }
     ],
     "watch": {
@@ -53,6 +53,16 @@
       "interval_seconds": 60.0
     },
     "recent_runs": [
+      {
+        "id": 51,
+        "started_at": "2026-12-21T12:11:36+00:00",
+        "finished_at": "2026-12-21T13:17:59+00:00",
+        "attempted": 9,
+        "succeeded": 9,
+        "failed": 0,
+        "observations": 92,
+        "note": null
+      },
       {
         "id": 50,
         "started_at": "2026-12-21T07:09:06+00:00",
@@ -142,32 +152,22 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 41,
-        "started_at": "2026-12-19T14:54:59+00:00",
-        "finished_at": "2026-12-19T14:56:37+00:00",
-        "attempted": 12,
-        "succeeded": 12,
-        "failed": 0,
-        "observations": 121,
-        "note": null
       }
     ],
     "db_stats": {
       "exists": true,
       "sizes": {
-        "db": 1052672,
+        "db": 1114112,
         "wal": 0,
         "shm": 0,
-        "total": 1052672
+        "total": 1114112
       },
       "schema_version": 5,
       "tables": {
-        "observation": 1822,
+        "observation": 1914,
         "unit_state": 24,
         "api_ledger": 12,
-        "run_log": 50,
+        "run_log": 51,
         "runtime_state": 1,
         "fetch_cache": 24
       },
@@ -204,7 +204,7 @@
         {
           "name": "wal_size",
           "status": "ok",
-          "summary": "no -wal beside the database (1052672 byte(s) in the file)",
+          "summary": "no -wal beside the database (1114112 byte(s) in the file)",
           "remediation": null
         },
         {
@@ -235,7 +235,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-12-21T08:11:30+00:00",
+    "generated_at": "2026-12-21T13:17:58+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
