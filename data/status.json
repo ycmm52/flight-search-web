@@ -2,12 +2,12 @@
   "ok": true,
   "data": {
     "budget": {
-      "local_date": "2026-12-25",
-      "used": 24,
+      "local_date": "2026-12-26",
+      "used": 0,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 36,
+      "remaining": 60,
       "min_seconds_between_fetches": 8.0
     },
     "units": {
@@ -53,6 +53,16 @@
       "interval_seconds": 60.0
     },
     "recent_runs": [
+      {
+        "id": 73,
+        "started_at": "2026-12-25T16:00:27+00:00",
+        "finished_at": "2026-12-25T16:00:27+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (24 inside the refresh window)"
+      },
       {
         "id": 72,
         "started_at": "2026-12-25T12:00:22+00:00",
@@ -142,16 +152,6 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 63,
-        "started_at": "2026-12-23T18:25:25+00:00",
-        "finished_at": "2026-12-23T19:32:41+00:00",
-        "attempted": 9,
-        "succeeded": 9,
-        "failed": 0,
-        "observations": 92,
-        "note": null
       }
     ],
     "db_stats": {
@@ -167,7 +167,7 @@
         "observation": 2779,
         "unit_state": 24,
         "api_ledger": 16,
-        "run_log": 72,
+        "run_log": 73,
         "runtime_state": 1,
         "fetch_cache": 24
       },
