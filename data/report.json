@@ -19,8 +19,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 10,
-        "last_seen": "2026-12-24T03:47:23+00:00",
+        "samples": 11,
+        "last_seen": "2026-12-25T07:06:31+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -33,7 +33,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": 4440.0,
+        "prev_price": 4740.0,
         "total_rows": 8,
         "stale": false
       },
@@ -51,8 +51,8 @@
         "outbound_stops": 1,
         "return_stops": null,
         "return_airline": null,
-        "samples": 10,
-        "last_seen": "2026-12-24T03:57:09+00:00",
+        "samples": 11,
+        "last_seen": "2026-12-25T07:16:18+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wORoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "117",
         "return_flight_number": null,
@@ -211,8 +211,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 10,
-        "last_seen": "2026-12-24T04:06:55+00:00",
+        "samples": 11,
+        "last_seen": "2026-12-25T07:26:04+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEyIh8KA1RQRRIKMjAyNy0wNi0xMhoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "206",
         "return_flight_number": null,
@@ -225,7 +225,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": 5560.0,
+        "prev_price": 6199.0,
         "total_rows": 8,
         "stale": false
       },
@@ -243,8 +243,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 10,
-        "last_seen": "2026-12-24T04:16:41+00:00",
+        "samples": 11,
+        "last_seen": "2026-12-25T07:35:50+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTE5Ih8KA1RQRRIKMjAyNy0wNi0xORoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -257,7 +257,7 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "prev_price": 5140.0,
+        "prev_price": 6510.0,
         "total_rows": 8,
         "stale": false
       }
@@ -292,7 +292,7 @@
             "from_low": 300.0,
             "nights": null,
             "at_low": false,
-            "drop": 300.0,
+            "drop": 0.0,
             "stale": false
           },
           "2027-05-08|": {
@@ -346,7 +346,7 @@
             "from_low": 639.0,
             "nights": null,
             "at_low": false,
-            "drop": 639.0,
+            "drop": 0.0,
             "stale": false
           },
           "2027-06-19|": {
@@ -355,7 +355,7 @@
             "from_low": 1370.0,
             "nights": null,
             "at_low": false,
-            "drop": 1370.0,
+            "drop": 0.0,
             "stale": false
           }
         }
@@ -363,7 +363,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-24T22:56:15+00:00",
+    "generated_at": "2026-12-25T08:00:15+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
