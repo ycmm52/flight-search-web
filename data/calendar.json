@@ -32,21 +32,21 @@
         "currency": "TWD",
         "min_latest_price": 6699.0,
         "best_price": 6510.0,
-        "median_price": 7884.0,
+        "median_price": 7882.0,
         "flight_count": 9,
-        "at_low_count": 4,
-        "drop_count": 4,
+        "at_low_count": 7,
+        "drop_count": 5,
         "stale": false
       },
       {
         "departure_date": "2027-05-22",
         "currency": "TWD",
-        "min_latest_price": 6304.0,
-        "best_price": 6304.0,
-        "median_price": 7975.5,
+        "min_latest_price": 6302.0,
+        "best_price": 6302.0,
+        "median_price": 8206.5,
         "flight_count": 8,
-        "at_low_count": 4,
-        "drop_count": 5,
+        "at_low_count": 6,
+        "drop_count": 4,
         "stale": false
       },
       {
@@ -54,10 +54,10 @@
         "currency": "TWD",
         "min_latest_price": 4399.0,
         "best_price": 4399.0,
-        "median_price": 7884.0,
+        "median_price": 7882.0,
         "flight_count": 9,
-        "at_low_count": 2,
-        "drop_count": 6,
+        "at_low_count": 6,
+        "drop_count": 4,
         "stale": false
       },
       {
@@ -99,7 +99,7 @@
         "weekday_index": 5,
         "weekday": "Saturday",
         "currency": "TWD",
-        "avg_min_price": 6145.0,
+        "avg_min_price": 6144.75,
         "min_price": 4399.0,
         "sample_days": 8
       }
@@ -107,7 +107,7 @@
     "by_nights": []
   },
   "meta": {
-    "generated_at": "2026-12-25T21:01:59+00:00",
+    "generated_at": "2026-12-26T02:09:46+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
