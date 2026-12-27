@@ -93,7 +93,7 @@
           8803.0,
           7071.0
         ],
-        "total_rows": 29
+        "total_rows": 26
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-01||TWD|PR:PR897:s1:MNL",
@@ -168,7 +168,7 @@
           9271.0,
           9264.0
         ],
-        "total_rows": 29
+        "total_rows": 26
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|PR:PR897:s1:MNL",
@@ -244,7 +244,7 @@
           7171.0,
           7164.0
         ],
-        "total_rows": 29
+        "total_rows": 26
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-08||TWD|CI:CI150:s0:",
@@ -328,7 +328,7 @@
           11780.0,
           11776.0
         ],
-        "total_rows": 29
+        "total_rows": 26
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-08||TWD|CI:CI154:s0:",
@@ -412,7 +412,7 @@
           14151.0,
           14147.0
         ],
-        "total_rows": 29
+        "total_rows": 26
       }
     ],
     "top_jumps": [
@@ -498,7 +498,7 @@
           11787.0,
           14116.0
         ],
-        "total_rows": 118
+        "total_rows": 101
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|JX:JX838:s0:",
@@ -583,7 +583,7 @@
           11787.0,
           14116.0
         ],
-        "total_rows": 118
+        "total_rows": 101
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-01||TWD|JX:JX838:s0:",
@@ -667,7 +667,7 @@
           8699.0,
           10216.0
         ],
-        "total_rows": 118
+        "total_rows": 101
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|CI:CI154:s0:",
@@ -752,11 +752,11 @@
           9611.0,
           11027.0
         ],
-        "total_rows": 118
+        "total_rows": 101
       },
       {
-        "flight_uid": "return|NRT-TPE|2027-06-13||TWD|JX:JX803:s0:",
-        "flight_key": "JX:JX803:s0:",
+        "flight_uid": "return|NRT-TPE|2027-06-13||TWD|JX:JX805:s0:",
+        "flight_key": "JX:JX805:s0:",
         "leg": "return",
         "origin": "NRT",
         "destination": "TPE",
@@ -765,13 +765,13 @@
         "currency": "TWD",
         "airline": "JX",
         "airline_name": "STARLUX Airlines",
-        "flight_number": "803",
+        "flight_number": "805",
         "return_airline": null,
         "return_airline_name": null,
         "return_flight_number": null,
-        "departure_at": "2027-06-13T16:20:00",
-        "arrival_at": "2027-06-13T19:00:00",
-        "outbound_arrival_at": "2027-06-13T19:00:00",
+        "departure_at": "2027-06-13T20:40:00",
+        "arrival_at": "2027-06-13T23:20:00",
+        "outbound_arrival_at": "2027-06-13T23:20:00",
         "return_departure_at": null,
         "duration_min": 220,
         "outbound_duration_min": 220,
@@ -784,61 +784,62 @@
         "self_transfer": null,
         "mixed_cabin": null,
         "layovers_json": null,
-        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODAzagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODA1agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "nights": null,
         "schedule_changed": false,
-        "first_departure_at": "2027-06-13T16:20:00",
-        "latest_departure_at": "2027-06-13T16:20:00",
+        "first_departure_at": "2027-06-13T20:40:00",
+        "latest_departure_at": "2027-06-13T20:40:00",
         "schedule_changes": [],
-        "samples": 14,
-        "unit_batches": 14,
-        "total_batches": 14,
+        "samples": 15,
+        "unit_batches": 15,
+        "total_batches": 15,
         "presence_ratio": 1.0,
         "present_in_latest": true,
-        "latest_price": 14188.0,
-        "prev_price": 13105.0,
-        "prev_delta": 1083.0,
-        "prev_delta_pct": 8.26,
-        "last_delta": 1083.0,
-        "last_delta_pct": 8.26,
-        "first_price": 12095.0,
-        "net_delta": 2093.0,
-        "net_delta_pct": 17.3,
-        "min_price": 11138.0,
-        "best_price": 11138.0,
-        "median_price": 12078.0,
-        "max_price": 14188.0,
-        "price_range": 3050.0,
-        "price_stddev": 756.28,
-        "price_changes": 11,
-        "from_low": 3050.0,
+        "latest_price": 10478.0,
+        "prev_price": 9582.0,
+        "prev_delta": 896.0,
+        "prev_delta_pct": 9.35,
+        "last_delta": 896.0,
+        "last_delta_pct": 9.35,
+        "first_price": 10045.0,
+        "net_delta": 433.0,
+        "net_delta_pct": 4.31,
+        "min_price": 9355.0,
+        "best_price": 9355.0,
+        "median_price": 10051.0,
+        "max_price": 11096.0,
+        "price_range": 1741.0,
+        "price_stddev": 463.63,
+        "price_changes": 12,
+        "from_low": 1123.0,
         "unit_latest_min": 5465.0,
-        "premium_vs_unit_min": 8723.0,
-        "percentile_rank": 100.0,
-        "buy_signal": "high",
-        "best_captured_at": "2026-12-13T20:11:38+00:00",
+        "premium_vs_unit_min": 5013.0,
+        "percentile_rank": 64.5,
+        "buy_signal": "typical",
+        "best_captured_at": "2026-12-21T08:11:30+00:00",
         "best_airline": "JX",
-        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODAzagcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJKWDIDODA1agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "first_seen": "2026-12-11T13:10:22+00:00",
-        "last_seen": "2026-12-25T21:01:59+00:00",
-        "unit_last_seen": "2026-12-25T21:01:59+00:00",
+        "last_seen": "2026-12-27T00:10:27+00:00",
+        "unit_last_seen": "2026-12-27T00:10:27+00:00",
         "sparkline_prices": [
-          12095.0,
-          11138.0,
-          11138.0,
-          12056.0,
-          12079.0,
-          12037.0,
-          12101.0,
-          12077.0,
-          12077.0,
-          12050.0,
-          12224.0,
-          13138.0,
-          13105.0,
-          14188.0
+          10045.0,
+          10051.0,
+          10051.0,
+          11096.0,
+          9377.0,
+          10263.0,
+          10317.0,
+          10296.0,
+          10296.0,
+          9355.0,
+          9640.0,
+          9604.0,
+          9579.0,
+          9582.0,
+          10478.0
         ],
-        "total_rows": 118
+        "total_rows": 101
       }
     ],
     "best_deals": [
@@ -1393,11 +1394,11 @@
     ],
     "budget": {
       "local_date": "2026-12-27",
-      "used": 0,
+      "used": 3,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 60
+      "remaining": 57
     },
     "coverage": {
       "total_active_units": 24,
@@ -1407,6 +1408,16 @@
       "backoff_units": 0
     },
     "recent_runs": [
+      {
+        "id": 80,
+        "started_at": "2026-12-26T23:17:50+00:00",
+        "finished_at": "2026-12-27T00:10:28+00:00",
+        "attempted": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "observations": 29,
+        "note": null
+      },
       {
         "id": 79,
         "started_at": "2026-12-26T19:17:45+00:00",
@@ -1446,21 +1457,11 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 75,
-        "started_at": "2026-12-26T01:02:06+00:00",
-        "finished_at": "2026-12-26T02:09:47+00:00",
-        "attempted": 9,
-        "succeeded": 9,
-        "failed": 0,
-        "observations": 96,
-        "note": null
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-26T11:17:33+00:00",
+    "generated_at": "2026-12-27T00:10:27+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

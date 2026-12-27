@@ -68,7 +68,7 @@
         "median_price": 10901.0,
         "flight_count": 7,
         "at_low_count": 5,
-        "drop_count": 3,
+        "drop_count": 0,
         "stale": false
       },
       {
@@ -107,7 +107,7 @@
     "by_nights": []
   },
   "meta": {
-    "generated_at": "2026-12-26T11:17:33+00:00",
+    "generated_at": "2026-12-27T00:10:27+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
