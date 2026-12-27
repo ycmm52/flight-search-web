@@ -1891,7 +1891,16 @@ export function createShell(options) {
         ui.historyReturnFlight = comboFlightToken(pickRet);
         ui.historyUnitIndex = 0;
         setUrl(
-          { view: 'history', hmode: 'trip', trip: tripName, date: d, rdate: r, inspect: '' },
+          {
+            view: 'history',
+            hmode: 'trip',
+            trip: tripName,
+            date: d,
+            rdate: r,
+            inspect: '',
+            flight: ui.historyOutbound,
+            return_flight: ui.historyReturnFlight,
+          },
           'push',
         );
       },
@@ -2067,8 +2076,21 @@ export function createShell(options) {
         if (typeof next.trip === 'string') urlPatch.trip = next.trip;
         if (typeof next.date === 'string') urlPatch.date = next.date;
         if (typeof next.rdate === 'string') urlPatch.rdate = next.rdate;
-        if (typeof next.outbound === 'string') ui.historyOutbound = next.outbound;
-        if (typeof next.returnFlight === 'string') ui.historyReturnFlight = next.returnFlight;
+        if (typeof next.outbound === 'string') {
+          ui.historyOutbound = next.outbound;
+          urlPatch.flight = next.outbound;
+        }
+        if (typeof next.returnFlight === 'string') {
+          ui.historyReturnFlight = next.returnFlight;
+          urlPatch.return_flight = next.returnFlight;
+        }
+        if (typeof next.leg === 'string' || typeof next.trip === 'string') {
+          // A different leg/trip is a different pin set; drop the previous pair's tokens.
+          ui.historyOutbound = '';
+          ui.historyReturnFlight = '';
+          urlPatch.flight = '';
+          urlPatch.return_flight = '';
+        }
         ui.historyUnitIndex = 0;
         if (Object.keys(urlPatch).length > 0) setUrl(urlPatch, 'replace');
         else refreshRoute();
@@ -2116,8 +2138,8 @@ export function createShell(options) {
       hmode,
       mode: ui.historyMode,
       selected: ui.historySelected,
-      outbound: ui.historyOutbound,
-      returnFlight: ui.historyReturnFlight,
+      outbound: url.flight || ui.historyOutbound,
+      returnFlight: url.return_flight || ui.historyReturnFlight,
       unitIndex: ui.historyUnitIndex,
     };
   }
@@ -2131,8 +2153,8 @@ export function createShell(options) {
       if (trip !== '' && selection.date !== '') {
         const params = { mode: 'trip', trip, date: selection.date };
         if (selection.rdate !== '') params.return_date = selection.rdate;
-        if (ui.historyOutbound !== '') params.flight = ui.historyOutbound;
-        if (ui.historyReturnFlight !== '') params.return_flight = ui.historyReturnFlight;
+        if (selection.outbound !== '') params.flight = selection.outbound;
+        if (selection.returnFlight !== '') params.return_flight = selection.returnFlight;
         const { data } = await api.historyUnit(params, { signal });
         units = Array.isArray(data.units) ? data.units : [];
       }
@@ -2176,7 +2198,16 @@ export function createShell(options) {
         ui.historyReturnFlight = comboFlightToken(item.return);
         ui.historyUnitIndex = 0;
         setUrl(
-          { view: 'history', hmode: 'trip', trip: tripName, date: d, rdate: r, inspect: '' },
+          {
+            view: 'history',
+            hmode: 'trip',
+            trip: tripName,
+            date: d,
+            rdate: r,
+            inspect: '',
+            flight: ui.historyOutbound,
+            return_flight: ui.historyReturnFlight,
+          },
           'push',
         );
       },

@@ -123,6 +123,8 @@ export const DEFAULT_URL_STATE = Object.freeze({
   date: '',
   rdate: '',
   hmode: 'flight',
+  flight: '',
+  return_flight: '',
   no_self_transfer: false,
   no_mixed_cabin: false,
   max_stops: '',
@@ -454,6 +456,12 @@ function validToken(value) {
   return TOKEN_PATTERN.test(text) ? text : '';
 }
 
+/** A flight-number token (`IT206`); an empty string when the input is not one. */
+function validFlightToken(value) {
+  const text = trimOnly(value).replace(/\s+/g, '').toUpperCase();
+  return /^[A-Z0-9]{1,12}$/.test(text) ? text : '';
+}
+
 function validIata(value) {
   const text = trimOnly(value).toUpperCase();
   return IATA_PATTERN.test(text) ? text : '';
@@ -603,6 +611,8 @@ export function parseUrl(search) {
   state.date = validDate(params.get('date'));
   state.rdate = validDate(params.get('rdate'));
   state.hmode = params.get('hmode') === 'trip' ? 'trip' : DEFAULT_URL_STATE.hmode;
+  state.flight = validFlightToken(params.get('flight'));
+  state.return_flight = validFlightToken(params.get('return_flight'));
 
   state.no_self_transfer = isOn(params.get('no_self_transfer'));
   state.no_mixed_cabin = isOn(params.get('no_mixed_cabin'));
@@ -740,6 +750,14 @@ export function buildUrl(state) {
   if (rdate !== '') params.set('rdate', rdate);
 
   if (merged.hmode === 'trip') params.set('hmode', 'trip');
+
+  /* The history view's pinned flights (去程 / 回程航班號) live in the URL so a reload or a
+   * shared link reopens the same pinned pair instead of the unfiltered unit list. */
+  const flight = validFlightToken(merged.flight);
+  if (flight !== '') params.set('flight', flight);
+
+  const returnFlight = validFlightToken(merged.return_flight);
+  if (returnFlight !== '') params.set('return_flight', returnFlight);
 
   const query = params.toString();
   return query === '' ? '' : '?' + query;
