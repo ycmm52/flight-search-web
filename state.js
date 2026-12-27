@@ -49,7 +49,7 @@ export const STORAGE_KEYS = Object.freeze({
 export const THEMES = Object.freeze(['system', 'light', 'dark']);
 export const DENSITIES = Object.freeze(['cards', 'table']);
 
-export const URL_VIEWS = Object.freeze(['overview', 'plans', 'search', 'matrix', 'history', 'system']);
+export const URL_VIEWS = Object.freeze(['overview', 'plans', 'search', 'matrix', 'history', 'watchlist', 'system']);
 export const URL_HMODES = Object.freeze(['flight', 'trip']);
 export const URL_PLAN_SORTS = Object.freeze(['date', 'price', 'drop', 'from_low']);
 

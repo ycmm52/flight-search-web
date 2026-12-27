@@ -75,6 +75,7 @@ import { render as renderPlans } from './views/plans.js';
 import { render as renderSearch } from './views/search.js';
 import { render as renderMatrix } from './views/matrix.js';
 import { render as renderHistory } from './views/history.js';
+import { render as renderWatchlist } from './views/watchlist.js';
 import { render as renderSystem } from './views/system.js';
 import { render as renderDrawer, restoreFocus as restoreDrawerFocus } from './components/drawer.js';
 import { render as renderCompare, capNotice } from './components/compare.js';
@@ -94,14 +95,15 @@ function themeLabel(value) {
   return THEME_LABELS[value] || value;
 }
 
-/** The six workspaces, in tab order, with the digit that selects each one. */
+/** The seven workspaces, in tab order, with the digit that selects each one. */
 export const TABS = Object.freeze([
   { id: 'overview', label: '概覽', key: '1' },
   { id: 'plans', label: '行程方案', key: '2' },
   { id: 'search', label: '搜尋航班', key: '3' },
   { id: 'matrix', label: '矩陣與日曆', key: '4' },
   { id: 'history', label: '價格歷史', key: '5' },
-  { id: 'system', label: '系統與額度', key: '6' },
+  { id: 'watchlist', label: '觀察清單', key: '6' },
+  { id: 'system', label: '系統與額度', key: '7' },
 ]);
 
 const TAB_IDS = TABS.map((tab) => tab.id);
@@ -245,7 +247,7 @@ const CSV_COLUMNS = Object.freeze([
 const SHORTCUTS = Object.freeze([
   ['/', '聚焦快速搜尋'],
   ['\u2318K / Ctrl+K', '聚焦快速搜尋'],
-  ['1 \u2013 6', '切換工作區'],
+  ['1 \u2013 7', '切換工作區'],
   ['r', '從本機資料庫重新整理'],
   ['?', '快速鍵說明'],
   ['Esc', '關閉說明，再關閉比較，最後關閉詳細資料'],
@@ -419,6 +421,29 @@ function rowLabel(row) {
   if (route !== '\u2192') parts.push(route);
   if (typeof row.departure_date === 'string' && row.departure_date !== '') parts.push(row.departure_date);
   return parts.join(' ');
+}
+
+/**
+ * The `flight` / `return_flight` token the history API filters on: a flight NUMBER
+ * (`IT206`), never the `flight_uid`. That endpoint matches stored flight numbers
+ * (`_flight_number_predicate`), so a uid matched nothing and "查看此組合歷史" opened an
+ * empty page. This mirrors `_normalize_flight_number`: bare digits gain their two-character
+ * carrier code, while an already composed token passes through unchanged; a bare number
+ * without an airline still identifies the flight on its own leg.
+ */
+export function comboFlightToken(pick) {
+  if (pick === null || typeof pick !== 'object') return '';
+  const number = typeof pick.flight_number === 'string' ? pick.flight_number.trim() : '';
+  if (number === '') return '';
+  const airline = typeof pick.airline === 'string' ? pick.airline.trim() : '';
+  const token = number.replace(/\s+/g, '').toUpperCase();
+  /* Mirror `_normalize_flight_number`: a bare digits token gains its two-character
+   * carrier prefix, while an already-composed token (`IT206`) is left as-is. */
+  if (/^\d+$/.test(token)) {
+    const code = airline.replace(/\s+/g, '').toUpperCase();
+    return /^[A-Z0-9]{2}$/.test(code) ? code + token : token;
+  }
+  return token;
 }
 
 /** The keys whose value differs between two URL states. */
@@ -662,7 +687,7 @@ export function createShell(options) {
 
   const ui = {
     /** Cached API payload per workspace, so a pure-UI toggle repaints without a fetch. */
-    cache: { overview: null, plans: null, search: null, matrix: null, history: null, system: null },
+    cache: { overview: null, plans: null, search: null, matrix: null, history: null, watchlist: null, system: null },
     /** The URL the current paint was built from; a diff drives the reload decision. */
     paintedUrl: null,
     /** Pagination offset. Not in the URL schema, so it is session-only. */
@@ -713,6 +738,7 @@ export function createShell(options) {
     search: renderSearch,
     matrix: renderMatrix,
     history: renderHistory,
+    watchlist: renderWatchlist,
     system: renderSystem,
   };
 
@@ -1861,15 +1887,39 @@ export function createShell(options) {
             : firstTripName();
         const d = slot && typeof slot.departure_date === 'string' ? slot.departure_date : '';
         const r = slot && typeof slot.return_date === 'string' ? slot.return_date : '';
-        ui.historyOutbound =
-          pickOut && typeof pickOut.flight_uid === 'string' ? pickOut.flight_uid : '';
-        ui.historyReturnFlight =
-          pickRet && typeof pickRet.flight_uid === 'string' ? pickRet.flight_uid : '';
+        ui.historyOutbound = comboFlightToken(pickOut);
+        ui.historyReturnFlight = comboFlightToken(pickRet);
         ui.historyUnitIndex = 0;
         setUrl(
           { view: 'history', hmode: 'trip', trip: tripName, date: d, rdate: r, inspect: '' },
           'push',
         );
+      },
+      addWatchlist: async (slot, pickOut, pickRet) => {
+        if (!pickOut || !pickRet) return false;
+        const planObj = activePlanObj();
+        const tripName =
+          planObj && typeof planObj.trip === 'string' && planObj.trip !== ''
+            ? planObj.trip
+            : firstTripName();
+        const d = slot && typeof slot.departure_date === 'string' ? slot.departure_date : '';
+        const r = slot && typeof slot.return_date === 'string' ? slot.return_date : '';
+        if (typeof api.watchlistAdd !== 'function') return false;
+        try {
+          await api.watchlistAdd({
+            trip: tripName,
+            departure_date: d,
+            return_date: r,
+            outbound_flight_uid: String(pickOut.flight_uid || ''),
+            return_flight_uid: String(pickRet.flight_uid || ''),
+            notify: true,
+          });
+          toast('已加入觀察清單', 'success');
+          return true;
+        } catch (error) {
+          if (!isAbort(error)) toast(describe(error), 'error');
+          return false;
+        }
       },
     };
   }
@@ -2100,6 +2150,55 @@ export function createShell(options) {
     return { units, legs: legsOf(), trips: tripsOf(), selection, currency: '', on: historyActions() };
   }
 
+  /** The watchlist workspace's callbacks; shared by the loader and the pure-UI repaint. */
+  function watchlistActions() {
+    return {
+      remove: async (id) => {
+        const key = typeof id === 'string' ? id : '';
+        if (key === '') return false;
+        if (typeof api.watchlistRemove !== 'function') return false;
+        try {
+          await api.watchlistRemove(key);
+          toast('已從觀察清單移除', 'success');
+          refreshRoute();
+          return true;
+        } catch (error) {
+          if (!isAbort(error)) toast(describe(error), 'error');
+          return false;
+        }
+      },
+      openHistory: (item) => {
+        if (item === null || typeof item !== 'object') return;
+        const tripName = typeof item.trip === 'string' ? item.trip : '';
+        const d = typeof item.departure_date === 'string' ? item.departure_date : '';
+        const r = typeof item.return_date === 'string' ? item.return_date : '';
+        ui.historyOutbound = comboFlightToken(item.outbound);
+        ui.historyReturnFlight = comboFlightToken(item.return);
+        ui.historyUnitIndex = 0;
+        setUrl(
+          { view: 'history', hmode: 'trip', trip: tripName, date: d, rdate: r, inspect: '' },
+          'push',
+        );
+      },
+      refresh: () => refreshRoute(),
+    };
+  }
+
+  async function loadWatchlist(url, signal) {
+    const { data } = await api.watchlist({ signal });
+    const items = Array.isArray(data)
+      ? data
+      : data && typeof data === 'object' && Array.isArray(data.items)
+        ? data.items
+        : [];
+    return {
+      items,
+      loading: false,
+      currency: ui.currency,
+      on: watchlistActions(),
+    };
+  }
+
   async function loadSystem(url, signal) {
     const meta = await ensureMeta(signal);
     const status = await api.status({ signal });
@@ -2198,6 +2297,14 @@ export function createShell(options) {
         selection: historySelection(currentUrl()),
         currency: '',
         on: historyActions(),
+      };
+    }
+    if (view === 'watchlist') {
+      return {
+        items: Array.isArray(payload.items) ? payload.items : [],
+        loading: payload.loading === true,
+        currency: ui.currency,
+        on: watchlistActions(),
       };
     }
     return null;
@@ -2378,6 +2485,7 @@ export function createShell(options) {
       else if (view === 'search') payload = await loadSearch(url, controller.signal);
       else if (view === 'matrix') payload = await loadMatrix(url, controller.signal);
       else if (view === 'history') payload = await loadHistory(url, controller.signal);
+      else if (view === 'watchlist') payload = await loadWatchlist(url, controller.signal);
       else payload = await loadSystem(url, controller.signal);
     } catch (error) {
       if (token !== ui.routeToken || isAbort(error)) return;

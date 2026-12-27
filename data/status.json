@@ -159,8 +159,8 @@
       "sizes": {
         "db": 1851392,
         "wal": 0,
-        "shm": 0,
-        "total": 1851392
+        "shm": 32768,
+        "total": 1884160
       },
       "schema_version": 5,
       "tables": {

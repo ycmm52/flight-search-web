@@ -226,6 +226,7 @@ function unwrap(response, text) {
  * @returns {{
  *   baseUrl: string,
  *   get: Function,
+ *   post: Function,
  *   meta: Function,
  *   overview: Function,
  *   plans: Function,
@@ -236,6 +237,9 @@ function unwrap(response, text) {
  *   movers: Function,
  *   calendar: Function,
  *   status: Function,
+ *   watchlist: Function,
+ *   watchlistAdd: Function,
+ *   watchlistRemove: Function,
  *   cancelAll: Function,
  *   inflightCount: Function,
  * }}
@@ -279,9 +283,50 @@ export function createApi({ baseUrl = '' } = {}) {
     }
   }
 
+  /**
+   * Send a JSON POST body. Mirrors `get`'s abort forwarding, error wrapping and
+   * `{ data, meta }` envelope unwrapping so callers handle failures the same way.
+   */
+  async function post(path, body, options) {
+    const settings = options && typeof options === 'object' ? options : {};
+    const controller = new AbortController();
+    inflight.add(controller);
+
+    let detach = null;
+    if (settings.signal) {
+      if (settings.signal.aborted) {
+        controller.abort();
+      } else {
+        const forward = () => controller.abort();
+        settings.signal.addEventListener('abort', forward, { once: true });
+        detach = () => settings.signal.removeEventListener('abort', forward);
+      }
+    }
+
+    try {
+      const url = base + normalisePath(path);
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        cache: 'no-store',
+        body: JSON.stringify(body === undefined ? {} : body),
+        signal: controller.signal,
+      });
+      const text = await readBody(response);
+      return unwrap(response, text);
+    } catch (error) {
+      throw toApiError(error);
+    } finally {
+      inflight.delete(controller);
+      if (detach) detach();
+    }
+  }
+
   return Object.freeze({
     baseUrl: base,
     get,
+    post,
     meta: (options) => get('/meta', null, options),
     overview: (options) => get('/overview', null, options),
     plans: (params, options) => get('/plans', params, options),
@@ -292,6 +337,9 @@ export function createApi({ baseUrl = '' } = {}) {
     movers: (params, options) => get('/movers', params, options),
     calendar: (params, options) => get('/calendar', params, options),
     status: (options) => get('/status', null, options),
+    watchlist: (options) => get('/watchlist', null, options),
+    watchlistAdd: (payload, options) => post('/watchlist', payload, options),
+    watchlistRemove: (id, options) => post('/watchlist/remove', { id }, options),
     /** Abort every request this client has in flight (workspace switches call this). */
     cancelAll() {
       for (const controller of Array.from(inflight)) {

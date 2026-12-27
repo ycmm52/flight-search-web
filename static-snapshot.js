@@ -1223,6 +1223,21 @@
     const at = url.pathname.indexOf(MARKER);
     if (at < 0) return nativeFetch(input, init);
     const route = url.pathname.slice(at + MARKER.length).replace(/\/+$/, '');
+    /* The snapshot is read-only: the watchlist lives on the local `flightsearch web`
+     * server (it writes a JSON file), never in a published page. */
+    const verb = String((init && init.method) || 'GET').toUpperCase();
+    if (verb !== 'GET' && verb !== 'HEAD') {
+      return jsonResponse(
+        {
+          ok: false,
+          error: {
+            code: 'static_snapshot',
+            message: '這份靜態快照是唯讀的；請在本機執行 flightsearch web 才能修改觀察清單。',
+          },
+        },
+        405,
+      );
+    }
     const index = await loadIndex();
     const sp = url.searchParams;
 

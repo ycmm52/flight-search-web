@@ -678,6 +678,18 @@ function openJawCombiner(slot, detail, props, actions) {
               '查看此組合歷史',
             )
           : null,
+        pickOut && pickRet && typeof actions.addWatchlist === 'function'
+          ? el(
+              'button',
+              {
+                class: 'btn btn--sm',
+                type: 'button',
+                dataset: { addWatchlist: 'true' },
+                on: { click: () => actions.addWatchlist(slot, pickOut, pickRet) },
+              },
+              '加入觀察清單',
+            )
+          : null,
         pickOut ? bookLink(pickOut.booking_url, '去程訂票 \u2197') : null,
         pickRet ? bookLink(pickRet.booking_url, '回程訂票 \u2197') : null,
       ),

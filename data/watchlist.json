@@ -1,0 +1,373 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "id": "wl-0f9cf9b4",
+        "created_at": "2026-12-27T13:42:35+00:00",
+        "trip": "nagoya-tokyo",
+        "departure_date": "2027-05-29",
+        "return_date": "2027-06-06",
+        "currency": "TWD",
+        "outbound": {
+          "airline": "IT",
+          "airline_name": "Tigerair Taiwan",
+          "flight_number": "206",
+          "flight_uid": "outbound|TPE-NGO|2027-05-29||TWD|IT:IT206:s0:",
+          "origin": "TPE",
+          "destination": "NGO",
+          "departure_at": "2027-05-29T09:00:00",
+          "arrival_at": "2027-05-29T12:55:00"
+        },
+        "return": {
+          "airline": "IT",
+          "airline_name": "Tigerair Taiwan",
+          "flight_number": "701",
+          "flight_uid": "return|NRT-TPE|2027-06-06||TWD|IT:IT701:s0:",
+          "origin": "NRT",
+          "destination": "TPE",
+          "departure_at": "2027-06-06T20:45:00",
+          "arrival_at": "2027-06-06T23:25:00"
+        },
+        "notify": true,
+        "target_price": null,
+        "last_notified_price": 10943.0,
+        "last_notified_at": null,
+        "label": "TPE→NGO IT206 · NRT→TPE IT701",
+        "status": "ok",
+        "latest_price": 10943.0,
+        "prev_delta": 0.0,
+        "best_price": 10343.0,
+        "from_low": 600.0,
+        "samples": 27,
+        "last_captured_at": "2026-12-27T03:19:06+00:00",
+        "points": [
+          {
+            "captured_at": "2026-12-12T20:33:51+00:00",
+            "price": 12082.0
+          },
+          {
+            "captured_at": "2026-12-14T02:12:16+00:00",
+            "price": 12082.0
+          },
+          {
+            "captured_at": "2026-12-14T02:12:52+00:00",
+            "price": 12069.0
+          },
+          {
+            "captured_at": "2026-12-15T07:15:45+00:00",
+            "price": 12069.0
+          },
+          {
+            "captured_at": "2026-12-15T07:16:21+00:00",
+            "price": 12065.0
+          },
+          {
+            "captured_at": "2026-12-16T07:19:13+00:00",
+            "price": 12065.0
+          },
+          {
+            "captured_at": "2026-12-16T07:19:49+00:00",
+            "price": 12053.0
+          },
+          {
+            "captured_at": "2026-12-17T07:22:42+00:00",
+            "price": 12053.0
+          },
+          {
+            "captured_at": "2026-12-17T07:23:18+00:00",
+            "price": 12048.0
+          },
+          {
+            "captured_at": "2026-12-18T07:26:14+00:00",
+            "price": 12048.0
+          },
+          {
+            "captured_at": "2026-12-18T07:26:50+00:00",
+            "price": 12098.0
+          },
+          {
+            "captured_at": "2026-12-19T08:54:10+00:00",
+            "price": 12098.0
+          },
+          {
+            "captured_at": "2026-12-19T08:54:45+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-20T09:35:38+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-20T10:01:50+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-21T12:51:46+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-21T13:17:58+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-22T15:54:44+00:00",
+            "price": 12068.0
+          },
+          {
+            "captured_at": "2026-12-22T16:20:56+00:00",
+            "price": 12072.0
+          },
+          {
+            "captured_at": "2026-12-23T19:06:29+00:00",
+            "price": 12072.0
+          },
+          {
+            "captured_at": "2026-12-23T19:32:40+00:00",
+            "price": 12060.0
+          },
+          {
+            "captured_at": "2026-12-24T22:30:03+00:00",
+            "price": 10360.0
+          },
+          {
+            "captured_at": "2026-12-24T22:56:15+00:00",
+            "price": 10343.0
+          },
+          {
+            "captured_at": "2026-12-26T01:43:34+00:00",
+            "price": 10343.0
+          },
+          {
+            "captured_at": "2026-12-26T02:09:46+00:00",
+            "price": 10343.0
+          },
+          {
+            "captured_at": "2026-12-27T02:52:55+00:00",
+            "price": 10943.0
+          },
+          {
+            "captured_at": "2026-12-27T03:19:06+00:00",
+            "price": 10943.0
+          }
+        ],
+        "sparkline_prices": [
+          12082.0,
+          12082.0,
+          12069.0,
+          12069.0,
+          12065.0,
+          12065.0,
+          12053.0,
+          12053.0,
+          12048.0,
+          12048.0,
+          12098.0,
+          12098.0,
+          12068.0,
+          12068.0,
+          12068.0,
+          12068.0,
+          12068.0,
+          12068.0,
+          12072.0,
+          12072.0,
+          12060.0,
+          10360.0,
+          10343.0,
+          10343.0,
+          10343.0,
+          10943.0,
+          10943.0
+        ]
+      },
+      {
+        "id": "wl-8bda341a",
+        "created_at": "2026-12-27T13:42:35+00:00",
+        "trip": "nagoya-tokyo",
+        "departure_date": "2027-05-22",
+        "return_date": "2027-05-30",
+        "currency": "TWD",
+        "outbound": {
+          "airline": "IT",
+          "airline_name": "Tigerair Taiwan",
+          "flight_number": "206",
+          "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|IT:IT206:s0:",
+          "origin": "TPE",
+          "destination": "NGO",
+          "departure_at": "2027-05-22T09:00:00",
+          "arrival_at": "2027-05-22T12:55:00"
+        },
+        "return": {
+          "airline": "IT",
+          "airline_name": "Tigerair Taiwan",
+          "flight_number": "701",
+          "flight_uid": "return|NRT-TPE|2027-05-30||TWD|IT:IT701:s0:",
+          "origin": "NRT",
+          "destination": "TPE",
+          "departure_at": "2027-05-30T20:45:00",
+          "arrival_at": "2027-05-30T23:25:00"
+        },
+        "notify": true,
+        "target_price": null,
+        "last_notified_price": 12441.0,
+        "last_notified_at": null,
+        "label": "TPE→NGO IT206 · NRT→TPE IT701",
+        "status": "ok",
+        "latest_price": 12441.0,
+        "prev_delta": 0.0,
+        "best_price": 12441.0,
+        "from_low": 0.0,
+        "samples": 27,
+        "last_captured_at": "2026-12-27T03:06:00+00:00",
+        "points": [
+          {
+            "captured_at": "2026-12-12T20:33:33+00:00",
+            "price": 12479.0
+          },
+          {
+            "captured_at": "2026-12-14T02:11:58+00:00",
+            "price": 12479.0
+          },
+          {
+            "captured_at": "2026-12-14T02:12:34+00:00",
+            "price": 12467.0
+          },
+          {
+            "captured_at": "2026-12-15T07:15:27+00:00",
+            "price": 12467.0
+          },
+          {
+            "captured_at": "2026-12-15T07:16:03+00:00",
+            "price": 12463.0
+          },
+          {
+            "captured_at": "2026-12-16T07:18:55+00:00",
+            "price": 12463.0
+          },
+          {
+            "captured_at": "2026-12-16T07:19:31+00:00",
+            "price": 12451.0
+          },
+          {
+            "captured_at": "2026-12-17T07:22:25+00:00",
+            "price": 12451.0
+          },
+          {
+            "captured_at": "2026-12-17T07:23:00+00:00",
+            "price": 12446.0
+          },
+          {
+            "captured_at": "2026-12-18T07:25:56+00:00",
+            "price": 12446.0
+          },
+          {
+            "captured_at": "2026-12-18T07:26:32+00:00",
+            "price": 12495.0
+          },
+          {
+            "captured_at": "2026-12-19T08:53:52+00:00",
+            "price": 12495.0
+          },
+          {
+            "captured_at": "2026-12-19T08:54:27+00:00",
+            "price": 12466.0
+          },
+          {
+            "captured_at": "2026-12-20T09:22:32+00:00",
+            "price": 12466.0
+          },
+          {
+            "captured_at": "2026-12-20T09:48:44+00:00",
+            "price": 12466.0
+          },
+          {
+            "captured_at": "2026-12-21T12:38:40+00:00",
+            "price": 12466.0
+          },
+          {
+            "captured_at": "2026-12-21T13:04:52+00:00",
+            "price": 12465.0
+          },
+          {
+            "captured_at": "2026-12-22T15:41:38+00:00",
+            "price": 12465.0
+          },
+          {
+            "captured_at": "2026-12-22T16:07:50+00:00",
+            "price": 12473.0
+          },
+          {
+            "captured_at": "2026-12-23T18:53:23+00:00",
+            "price": 12473.0
+          },
+          {
+            "captured_at": "2026-12-23T19:19:34+00:00",
+            "price": 12458.0
+          },
+          {
+            "captured_at": "2026-12-24T22:16:57+00:00",
+            "price": 12458.0
+          },
+          {
+            "captured_at": "2026-12-24T22:43:09+00:00",
+            "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-26T01:30:28+00:00",
+            "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-26T01:56:40+00:00",
+            "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-27T02:39:49+00:00",
+            "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-27T03:06:00+00:00",
+            "price": 12441.0
+          }
+        ],
+        "sparkline_prices": [
+          12479.0,
+          12479.0,
+          12467.0,
+          12467.0,
+          12463.0,
+          12463.0,
+          12451.0,
+          12451.0,
+          12446.0,
+          12446.0,
+          12495.0,
+          12495.0,
+          12466.0,
+          12466.0,
+          12466.0,
+          12466.0,
+          12465.0,
+          12465.0,
+          12473.0,
+          12473.0,
+          12458.0,
+          12458.0,
+          12441.0,
+          12441.0,
+          12441.0,
+          12441.0,
+          12441.0
+        ]
+      }
+    ],
+    "count": 2
+  },
+  "meta": {
+    "generated_at": "2026-12-27T12:25:37+00:00",
+    "read_only": true,
+    "schema_version": 5,
+    "database_missing": false,
+    "truncated": false
+  }
+}
