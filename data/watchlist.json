@@ -30,9 +30,9 @@
           "arrival_at": "2027-06-06T23:25:00"
         },
         "notify": true,
-        "target_price": null,
+        "target_price": 10000.0,
         "last_notified_price": 10943.0,
-        "last_notified_at": null,
+        "last_notified_at": "2026-12-27T14:00:37+00:00",
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
         "latest_price": 10943.0,
@@ -209,7 +209,7 @@
           "arrival_at": "2027-05-30T23:25:00"
         },
         "notify": true,
-        "target_price": null,
+        "target_price": 10000.0,
         "last_notified_price": 12441.0,
         "last_notified_at": null,
         "label": "TPE→NGO IT206 · NRT→TPE IT701",

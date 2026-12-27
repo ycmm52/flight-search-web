@@ -1184,11 +1184,160 @@
     return jsonResponse(cloned);
   };
 
+  /* One outbound + one return flight pinned in a trip-mode history request.
+   *
+   * The exported `history_unit` documents hold the cheapest combination per route pair
+   * (HND / NRT), so answering a pinned request with them showed a price the chosen
+   * flights never had (e.g. 9,663 for IT206 + IT701, whose own curve ends at 10,943).
+   * The per-flight datasets (`history_flight`) carry every flight's own points, so the
+   * pair's as-of total curve is computed here — the same pairing
+   * `Store.trip_price_history(flight_number=, return_flight_number=)` performs: union of
+   * both flights' capture instants, each side carried forward to at-or-before. */
+  const pinnedFlightToken = (flight) => {
+    const id = (flight && flight.identity) || {};
+    const number = String(id.flight_number || '').replace(/\s+/g, '').toUpperCase();
+    const airline = String(id.airline || '').replace(/\s+/g, '').toUpperCase();
+    if (number === '') return '';
+    if (airline !== '' && number.indexOf(airline) !== 0) return airline + number;
+    return number;
+  };
+
+  const pinnedFindFlight = (doc, token) => {
+    if (token === '') return null;
+    const units = (doc && doc.data && doc.data.units) || [];
+    for (const entry of units) {
+      for (const flight of (entry && entry.flights) || []) {
+        const id = (flight && flight.identity) || {};
+        const bare = String(id.flight_number || '').replace(/\s+/g, '').toUpperCase();
+        if (pinnedFlightToken(flight) === token || bare === token) {
+          return { flight, unit: (entry && entry.unit) || {} };
+        }
+      }
+    }
+    return null;
+  };
+
+  const pinnedTripUnit = async (index, tripName, date, ret, outToken, retToken) => {
+    if (outToken === '' || retToken === '') return null;
+    const metaFile = (index.routes || {})['meta'];
+    const metaDoc = metaFile ? await loadDataDoc(metaFile) : null;
+    const trips = metaDoc && metaDoc.data && Array.isArray(metaDoc.data.trips) ? metaDoc.data.trips : [];
+    const trip = trips.find((entry) => entry && String(entry.name || '') === tripName);
+    if (!trip) return null;
+    const map = (index.datasets && index.datasets.history_flight) || {};
+    const outFile = map[String(trip.outbound || '') + '|' + date + '|'];
+    const retFile = map[String(trip.return_leg || '') + '|' + ret + '|'];
+    if (!outFile || !retFile) return null;
+    const outDoc = await loadDataDoc(outFile);
+    const retDoc = await loadDataDoc(retFile);
+    const outHit = pinnedFindFlight(outDoc, outToken);
+    const retHit = pinnedFindFlight(retDoc, retToken);
+    if (!outHit || !retHit) return null;
+    const at = (stamp) => {
+      const ms = Date.parse(String(stamp || ''));
+      return Number.isFinite(ms) ? ms : null;
+    };
+    const seriesOf = (hit) =>
+      ((hit.flight && hit.flight.points) || [])
+        .map((point) => ({
+          stamp: String((point && point.captured_at) || ''),
+          ms: at(point && point.captured_at),
+          price: finite(point && point.price),
+        }))
+        .filter((point) => point.stamp !== '' && point.ms !== null && point.price !== null)
+        .sort((a, b) => a.ms - b.ms || (a.stamp < b.stamp ? -1 : a.stamp > b.stamp ? 1 : 0));
+    const outSeries = seriesOf(outHit);
+    const retSeries = seriesOf(retHit);
+    const stamps = Array.from(new Set(outSeries.map((p) => p.stamp).concat(retSeries.map((p) => p.stamp))));
+    stamps.sort((a, b) => at(a) - at(b) || (a < b ? -1 : a > b ? 1 : 0));
+    const points = [];
+    let oi = 0;
+    let ri = 0;
+    let outLast = null;
+    let retLast = null;
+    for (const stamp of stamps) {
+      const ms = at(stamp);
+      while (oi < outSeries.length && outSeries[oi].ms <= ms) {
+        outLast = outSeries[oi];
+        oi += 1;
+      }
+      while (ri < retSeries.length && retSeries[ri].ms <= ms) {
+        retLast = retSeries[ri];
+        ri += 1;
+      }
+      if (outLast === null || retLast === null) continue;
+      points.push({
+        captured_at: stamp,
+        price: outLast.price + retLast.price,
+        return_price: retLast.price,
+        prev_delta: null,
+        from_low: null,
+        total_batches: null,
+      });
+    }
+    if (points.length === 0) return null;
+    const prices = points.map((point) => point.price);
+    const latest = prices[prices.length - 1];
+    const first = prices[0];
+    const best = Math.min.apply(null, prices);
+    const prev = prices.length > 1 ? prices[prices.length - 2] : null;
+    const summary = {
+      samples: points.length,
+      latest_price: latest,
+      prev_price: prev,
+      prev_delta: prev === null ? null : latest - prev,
+      net_delta: latest - first,
+      best_price: best,
+      from_low: latest - best,
+      total_batches: stamps.length,
+    };
+    const outUnit = outHit.unit || {};
+    const retUnit = retHit.unit || {};
+    return {
+      ok: true,
+      data: {
+        mode: 'trip',
+        name: tripName,
+        departure_date: date,
+        return_date: ret || null,
+        units: [
+          {
+            unit: {
+              leg: null,
+              origin: outUnit.origin || '',
+              destination: outUnit.destination || '',
+              return_origin: retUnit.origin || '',
+              return_destination: retUnit.destination || '',
+              departure_date: date,
+              return_date: ret || null,
+              currency: outUnit.currency || 'TWD',
+            },
+            summary,
+            sparkline: prices,
+            points,
+          },
+        ],
+      },
+      meta: makeMeta(index),
+    };
+  };
+
   const handleHistoryUnit = async (sp, index) => {
     const mode = (sp.get('mode') || 'leg').trim();
     const name = (mode === 'trip' ? sp.get('trip') : sp.get('leg')) || '';
     const date = (sp.get('date') || '').trim();
     const ret = (sp.get('return_date') || '').trim();
+    const outToken = (sp.get('flight') || '').trim().toUpperCase();
+    const retToken = (sp.get('return_flight') || '').trim().toUpperCase();
+    if (mode === 'trip' && (outToken !== '' || retToken !== '')) {
+      const pinned = await pinnedTripUnit(index, String(name).trim(), date, ret, outToken, retToken);
+      if (pinned) return jsonResponse(pinned);
+      return jsonResponse({
+        ok: true,
+        data: { mode, name: String(name).trim(), departure_date: date, return_date: ret || null, units: [] },
+        meta: makeMeta(index),
+      });
+    }
     const map = (index.datasets && index.datasets.history_unit) || {};
     const file =
       map[mode + '|' + name.trim() + '|' + date + '|' + ret] ||
