@@ -33,6 +33,8 @@
         "target_price": 10000.0,
         "last_notified_price": 10943.0,
         "last_notified_at": "2026-12-27T14:00:37+00:00",
+        "low_notified": false,
+        "target_notified": false,
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
         "latest_price": 10930.0,
@@ -222,6 +224,8 @@
         "target_price": 10000.0,
         "last_notified_price": 12438.0,
         "last_notified_at": "2026-12-28T06:26:14+00:00",
+        "low_notified": true,
+        "target_notified": false,
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
         "latest_price": 12438.0,
@@ -384,7 +388,7 @@
     "count": 2
   },
   "meta": {
-    "generated_at": "2026-12-28T06:26:13+00:00",
+    "generated_at": "2026-12-28T15:31:13+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
