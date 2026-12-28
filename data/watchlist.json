@@ -35,12 +35,12 @@
         "last_notified_at": "2026-12-27T14:00:37+00:00",
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
-        "latest_price": 10943.0,
-        "prev_delta": 0.0,
+        "latest_price": 10930.0,
+        "prev_delta": -13.0,
         "best_price": 10343.0,
-        "from_low": 600.0,
-        "samples": 27,
-        "last_captured_at": "2026-12-27T03:19:06+00:00",
+        "from_low": 587.0,
+        "samples": 29,
+        "last_captured_at": "2026-12-28T06:26:13+00:00",
         "points": [
           {
             "captured_at": "2026-12-12T20:33:51+00:00",
@@ -149,6 +149,14 @@
           {
             "captured_at": "2026-12-27T03:19:06+00:00",
             "price": 10943.0
+          },
+          {
+            "captured_at": "2026-12-28T06:00:01+00:00",
+            "price": 10943.0
+          },
+          {
+            "captured_at": "2026-12-28T06:26:13+00:00",
+            "price": 10930.0
           }
         ],
         "sparkline_prices": [
@@ -178,7 +186,9 @@
           10343.0,
           10343.0,
           10943.0,
-          10943.0
+          10943.0,
+          10943.0,
+          10930.0
         ]
       },
       {
@@ -210,16 +220,16 @@
         },
         "notify": true,
         "target_price": 10000.0,
-        "last_notified_price": 12441.0,
-        "last_notified_at": null,
+        "last_notified_price": 12438.0,
+        "last_notified_at": "2026-12-28T06:26:14+00:00",
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
-        "latest_price": 12441.0,
-        "prev_delta": 0.0,
-        "best_price": 12441.0,
+        "latest_price": 12438.0,
+        "prev_delta": -3.0,
+        "best_price": 12438.0,
         "from_low": 0.0,
-        "samples": 27,
-        "last_captured_at": "2026-12-27T03:06:00+00:00",
+        "samples": 29,
+        "last_captured_at": "2026-12-28T06:13:07+00:00",
         "points": [
           {
             "captured_at": "2026-12-12T20:33:33+00:00",
@@ -328,6 +338,14 @@
           {
             "captured_at": "2026-12-27T03:06:00+00:00",
             "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-28T05:46:55+00:00",
+            "price": 12441.0
+          },
+          {
+            "captured_at": "2026-12-28T06:13:07+00:00",
+            "price": 12438.0
           }
         ],
         "sparkline_prices": [
@@ -357,14 +375,16 @@
           12441.0,
           12441.0,
           12441.0,
-          12441.0
+          12441.0,
+          12441.0,
+          12438.0
         ]
       }
     ],
     "count": 2
   },
   "meta": {
-    "generated_at": "2026-12-28T01:20:45+00:00",
+    "generated_at": "2026-12-28T06:26:13+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
