@@ -1467,6 +1467,16 @@
     },
     "recent_runs": [
       {
+        "id": 94,
+        "started_at": "2026-12-29T13:38:12+00:00",
+        "finished_at": "2026-12-29T13:38:12+00:00",
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "observations": 0,
+        "note": "no unit is currently eligible (24 inside the refresh window)"
+      },
+      {
         "id": 93,
         "started_at": "2026-12-29T08:33:35+00:00",
         "finished_at": "2026-12-29T09:38:06+00:00",
@@ -1505,16 +1515,6 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 89,
-        "started_at": "2026-12-28T14:26:25+00:00",
-        "finished_at": "2026-12-28T15:31:14+00:00",
-        "attempted": 12,
-        "succeeded": 12,
-        "failed": 0,
-        "observations": 121,
-        "note": null
       }
     ]
   },
