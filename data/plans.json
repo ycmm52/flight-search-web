@@ -60,6 +60,10 @@
         "name": "EVA Air"
       },
       {
+        "code": "CA",
+        "name": "Air China"
+      },
+      {
         "code": "CI",
         "name": "China Airlines"
       },
@@ -133,8 +137,8 @@
         "stale_slots": 0,
         "cheapest_slot_key": "2027-05-29..2027-06-06",
         "cheapest_latest_price": 9151.0,
-        "most_expensive_latest_price": 13079.0,
-        "price_spread": 3928.0
+        "most_expensive_latest_price": 13062.0,
+        "price_spread": 3911.0
       }
     ],
     "slots": [
@@ -1018,19 +1022,19 @@
         "status": "priced",
         "covered_by_config": true,
         "stale": false,
-        "latest_price": 13079.0,
-        "best_price": 11024.0,
-        "prev_delta": 4.0,
-        "prev_delta_pct": 0.030592734225621414,
-        "from_low": 2055.0,
+        "latest_price": 13062.0,
+        "best_price": 11012.0,
+        "prev_delta": -17.0,
+        "prev_delta_pct": -0.12997935621989448,
+        "from_low": 2050.0,
         "at_low": false,
         "meets_target": false,
         "rank": 8,
         "is_cheapest_slot": false,
-        "diff_vs_cheapest": 3928.0,
+        "diff_vs_cheapest": 3911.0,
         "outbound_count": 7,
-        "return_count": 22,
-        "flight_count": 154,
+        "return_count": 28,
+        "flight_count": 196,
         "best_combo": {
           "outbound": {
             "flight_uid": "outbound|TPE-NGO|2027-06-05||TWD|MM:MM724:s0:",
@@ -1063,9 +1067,9 @@
             "latest_price": 7610.0,
             "best_price": 5560.0,
             "prev_delta": 0.0,
-            "samples": 16,
-            "unit_batches": 16,
-            "last_seen": "2026-12-28T00:40:59+00:00",
+            "samples": 17,
+            "unit_batches": 17,
+            "last_seen": "2026-12-29T03:53:42+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -1096,15 +1100,15 @@
             "self_transfer": false,
             "mixed_cabin": false,
             "layovers_json": null,
-            "latest_price": 5469.0,
-            "best_price": 5464.0,
-            "prev_delta": 4.0,
-            "samples": 16,
-            "unit_batches": 16,
-            "last_seen": "2026-12-28T01:20:45+00:00",
+            "latest_price": 5452.0,
+            "best_price": 5452.0,
+            "prev_delta": -17.0,
+            "samples": 17,
+            "unit_batches": 17,
+            "last_seen": "2026-12-29T04:33:28+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA2LTEzIh4KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJHSzICMTFqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
-          "total_price": 13079.0,
+          "total_price": 13062.0,
           "total_stops": 0,
           "total_duration_min": 405
         },
@@ -1114,8 +1118,8 @@
             "destination": "NGO",
             "return_origin": "NRT",
             "return_destination": "TPE",
-            "min_total_price": 13079.0,
-            "best_total_price": 11024.0,
+            "min_total_price": 13062.0,
+            "best_total_price": 11012.0,
             "outbound_count": 7,
             "return_count": 18,
             "cheapest_outbound_uid": "outbound|TPE-NGO|2027-06-05||TWD|MM:MM724:s0:",
@@ -1126,10 +1130,10 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 13454.0,
-            "best_total_price": 11404.0,
+            "min_total_price": 13442.0,
+            "best_total_price": 11392.0,
             "outbound_count": 7,
-            "return_count": 4,
+            "return_count": 10,
             "cheapest_outbound_uid": "outbound|TPE-NGO|2027-06-05||TWD|MM:MM724:s0:",
             "cheapest_return_uid": "return|HND-TPE|2027-06-13||TWD|IT:IT217:s0:"
           }
@@ -1180,7 +1184,10 @@
           13075.0,
           13075.0,
           13075.0,
-          13079.0
+          13079.0,
+          13079.0,
+          13079.0,
+          13062.0
         ]
       },
       {
@@ -1532,7 +1539,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2026-12-28T15:31:13+00:00",
+    "generated_at": "2026-12-29T04:33:28+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
