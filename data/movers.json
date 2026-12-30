@@ -72,7 +72,7 @@
         "first_seen": "2026-12-14T12:24:55+00:00",
         "last_seen": "2026-12-29T18:01:46+00:00",
         "unit_last_seen": "2026-12-29T18:01:46+00:00",
-        "total_rows": 179
+        "total_rows": 177
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|CI:CI154:s0:",
@@ -142,7 +142,7 @@
         "first_seen": "2026-12-12T20:32:48+00:00",
         "last_seen": "2026-12-29T08:45:41+00:00",
         "unit_last_seen": "2026-12-29T08:45:41+00:00",
-        "total_rows": 179
+        "total_rows": 177
       },
       {
         "flight_uid": "return|NRT-TPE|2027-06-20||TWD|JX:JX801:s0:",
@@ -212,7 +212,7 @@
         "first_seen": "2026-12-14T12:25:58+00:00",
         "last_seen": "2026-12-29T18:35:56+00:00",
         "unit_last_seen": "2026-12-29T18:35:56+00:00",
-        "total_rows": 179
+        "total_rows": 177
       },
       {
         "flight_uid": "return|HND-TPE|2027-05-23||TWD|UO:UO625:s1:HKG",
@@ -282,7 +282,7 @@
         "first_seen": "2026-12-12T20:32:49+00:00",
         "last_seen": "2026-12-29T08:52:14+00:00",
         "unit_last_seen": "2026-12-29T08:52:14+00:00",
-        "total_rows": 179
+        "total_rows": 177
       },
       {
         "flight_uid": "return|NRT-TPE|2027-05-23||TWD|BR:BR197:s0:",
@@ -352,13 +352,13 @@
         "first_seen": "2026-12-12T20:33:07+00:00",
         "last_seen": "2026-12-29T09:05:20+00:00",
         "unit_last_seen": "2026-12-29T09:05:20+00:00",
-        "total_rows": 179
+        "total_rows": 177
       }
     ],
     "count": 5
   },
   "meta": {
-    "generated_at": "2026-12-29T18:45:42+00:00",
+    "generated_at": "2026-12-30T07:35:58+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
