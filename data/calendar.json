@@ -12,8 +12,8 @@
         "best_price": 4440.0,
         "median_price": 10060.0,
         "flight_count": 7,
-        "at_low_count": 2,
-        "drop_count": 0,
+        "at_low_count": 3,
+        "drop_count": 4,
         "stale": false
       },
       {
@@ -23,8 +23,8 @@
         "best_price": 6699.0,
         "median_price": 11243.0,
         "flight_count": 8,
-        "at_low_count": 2,
-        "drop_count": 0,
+        "at_low_count": 3,
+        "drop_count": 4,
         "stale": false
       },
       {
@@ -78,8 +78,8 @@
         "best_price": 5560.0,
         "median_price": 8426.5,
         "flight_count": 8,
-        "at_low_count": 2,
-        "drop_count": 0,
+        "at_low_count": 3,
+        "drop_count": 4,
         "stale": false
       },
       {
@@ -89,8 +89,8 @@
         "best_price": 5140.0,
         "median_price": 8426.5,
         "flight_count": 8,
-        "at_low_count": 2,
-        "drop_count": 0,
+        "at_low_count": 3,
+        "drop_count": 4,
         "stale": false
       }
     ],
@@ -107,7 +107,7 @@
     "by_nights": []
   },
   "meta": {
-    "generated_at": "2026-12-30T12:42:14+00:00",
+    "generated_at": "2026-12-31T01:17:53+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
