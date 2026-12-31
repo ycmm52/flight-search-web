@@ -133,8 +133,8 @@
         "stale_slots": 0,
         "cheapest_slot_key": "2027-05-01..2027-05-09",
         "cheapest_latest_price": 7859.0,
-        "most_expensive_latest_price": 13072.0,
-        "price_spread": 5213.0
+        "most_expensive_latest_price": 13082.0,
+        "price_spread": 5223.0
       }
     ],
     "slots": [
@@ -1048,16 +1048,16 @@
         "status": "priced",
         "covered_by_config": true,
         "stale": false,
-        "latest_price": 13072.0,
+        "latest_price": 13082.0,
         "best_price": 11012.0,
         "prev_delta": 10.0,
-        "prev_delta_pct": 0.0765579543714592,
-        "from_low": 2060.0,
+        "prev_delta_pct": 0.07649938800489596,
+        "from_low": 2070.0,
         "at_low": false,
         "meets_target": false,
         "rank": 8,
         "is_cheapest_slot": false,
-        "diff_vs_cheapest": 5213.0,
+        "diff_vs_cheapest": 5223.0,
         "outbound_count": 7,
         "return_count": 22,
         "flight_count": 154,
@@ -1093,9 +1093,9 @@
             "latest_price": 7610.0,
             "best_price": 5560.0,
             "prev_delta": 0.0,
-            "samples": 18,
-            "unit_batches": 18,
-            "last_seen": "2026-12-30T06:56:12+00:00",
+            "samples": 19,
+            "unit_batches": 19,
+            "last_seen": "2026-12-31T09:44:04+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -1126,15 +1126,15 @@
             "self_transfer": false,
             "mixed_cabin": false,
             "layovers_json": null,
-            "latest_price": 5462.0,
+            "latest_price": 5472.0,
             "best_price": 5452.0,
             "prev_delta": 10.0,
-            "samples": 18,
-            "unit_batches": 18,
-            "last_seen": "2026-12-30T07:35:58+00:00",
+            "samples": 19,
+            "unit_batches": 19,
+            "last_seen": "2026-12-31T10:23:51+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA2LTEzIh4KA05SVBIKMjAyNy0wNi0xMxoDVFBFKgJHSzICMTFqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
-          "total_price": 13072.0,
+          "total_price": 13082.0,
           "total_stops": 0,
           "total_duration_min": 405
         },
@@ -1144,7 +1144,7 @@
             "destination": "NGO",
             "return_origin": "NRT",
             "return_destination": "TPE",
-            "min_total_price": 13072.0,
+            "min_total_price": 13082.0,
             "best_total_price": 11012.0,
             "outbound_count": 7,
             "return_count": 18,
@@ -1156,7 +1156,7 @@
             "destination": "NGO",
             "return_origin": "HND",
             "return_destination": "TPE",
-            "min_total_price": 13440.0,
+            "min_total_price": 13464.0,
             "best_total_price": 11390.0,
             "outbound_count": 7,
             "return_count": 4,
@@ -1216,7 +1216,10 @@
           13062.0,
           13062.0,
           13062.0,
-          13072.0
+          13072.0,
+          13072.0,
+          13072.0,
+          13082.0
         ]
       },
       {
@@ -1580,7 +1583,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2026-12-31T01:17:53+00:00",
+    "generated_at": "2026-12-31T10:23:51+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
