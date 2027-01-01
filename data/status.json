@@ -3,19 +3,19 @@
   "data": {
     "budget": {
       "local_date": "2027-01-01",
-      "used": 12,
+      "used": 15,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 48,
+      "remaining": 45,
       "min_seconds_between_fetches": 8.0
     },
     "units": {
       "total_configured": 24,
       "active": 24,
       "past": 0,
-      "fresh": 24,
-      "stale": 0,
+      "fresh": 23,
+      "stale": 1,
       "never_attempted": 0,
       "backoff": 0,
       "next_backoff_expiry": null
@@ -25,13 +25,13 @@
         "name": "outbound",
         "trip": "ONE_WAY",
         "active_units": 8,
-        "fresh_units": 8,
-        "stale_units": 0,
+        "fresh_units": 7,
+        "stale_units": 1,
         "backoff_units": 0,
-        "observations": 1110,
+        "observations": 1117,
         "min_departure_date": "2027-05-01",
         "max_departure_date": "2027-06-19",
-        "last_captured_at": "2027-01-01T04:49:25+00:00"
+        "last_captured_at": "2027-01-01T14:03:08+00:00"
       },
       {
         "name": "return",
@@ -40,10 +40,10 @@
         "fresh_units": 16,
         "stale_units": 0,
         "backoff_units": 0,
-        "observations": 3143,
+        "observations": 3165,
         "min_departure_date": "2027-05-09",
         "max_departure_date": "2027-06-27",
-        "last_captured_at": "2027-01-01T05:40:08+00:00"
+        "last_captured_at": "2027-01-01T14:42:54+00:00"
       }
     ],
     "watch": {
@@ -53,6 +53,16 @@
       "interval_seconds": 60.0
     },
     "recent_runs": [
+      {
+        "id": 109,
+        "started_at": "2027-01-01T13:40:22+00:00",
+        "finished_at": "2027-01-01T14:42:55+00:00",
+        "attempted": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "observations": 29,
+        "note": null
+      },
       {
         "id": 108,
         "started_at": "2027-01-01T09:40:16+00:00",
@@ -142,32 +152,22 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 99,
-        "started_at": "2026-12-30T11:36:05+00:00",
-        "finished_at": "2026-12-30T12:42:15+00:00",
-        "attempted": 9,
-        "succeeded": 9,
-        "failed": 0,
-        "observations": 95,
-        "note": null
       }
     ],
     "db_stats": {
       "exists": true,
       "sizes": {
-        "db": 2400256,
+        "db": 2412544,
         "wal": 0,
         "shm": 0,
-        "total": 2400256
+        "total": 2412544
       },
       "schema_version": 5,
       "tables": {
-        "observation": 4253,
+        "observation": 4282,
         "unit_state": 24,
         "api_ledger": 23,
-        "run_log": 108,
+        "run_log": 109,
         "runtime_state": 1,
         "fetch_cache": 24
       },
@@ -204,7 +204,7 @@
         {
           "name": "wal_size",
           "status": "ok",
-          "summary": "no -wal beside the database (2400256 byte(s) in the file)",
+          "summary": "no -wal beside the database (2412544 byte(s) in the file)",
           "remediation": null
         },
         {
@@ -235,7 +235,7 @@
     }
   },
   "meta": {
-    "generated_at": "2027-01-01T05:40:08+00:00",
+    "generated_at": "2027-01-01T14:42:54+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
