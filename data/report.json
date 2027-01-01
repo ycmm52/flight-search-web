@@ -19,8 +19,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 16,
-        "last_seen": "2026-12-30T20:52:45+00:00",
+        "samples": 17,
+        "last_seen": "2026-12-31T23:51:31+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "724",
         "return_flight_number": null,
@@ -51,8 +51,8 @@
         "outbound_stops": 1,
         "return_stops": null,
         "return_airline": null,
-        "samples": 16,
-        "last_seen": "2026-12-30T21:02:31+00:00",
+        "samples": 17,
+        "last_seen": "2027-01-01T00:15:17+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wORoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "117",
         "return_flight_number": null,
@@ -211,8 +211,8 @@
         "outbound_stops": 0,
         "return_stops": null,
         "return_airline": null,
-        "samples": 16,
-        "last_seen": "2026-12-30T21:12:17+00:00",
+        "samples": 17,
+        "last_seen": "2027-01-01T00:39:02+00:00",
         "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEyIh8KA1RQRRIKMjAyNy0wNi0xMhoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
         "flight_number": "206",
         "return_flight_number": null,
@@ -259,7 +259,7 @@
         "layovers_json": null,
         "prev_price": 6510.0,
         "total_rows": 8,
-        "stale": false
+        "stale": true
       }
     ],
     "total_rows": 8,
@@ -356,14 +356,14 @@
             "nights": null,
             "at_low": false,
             "drop": 0.0,
-            "stale": false
+            "stale": true
           }
         }
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-31T15:30:47+00:00",
+    "generated_at": "2027-01-01T00:39:02+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
