@@ -65,9 +65,9 @@
         "currency": "TWD",
         "min_latest_price": 7610.0,
         "best_price": 5560.0,
-        "median_price": 10901.0,
+        "median_price": 10834.0,
         "flight_count": 7,
-        "at_low_count": 3,
+        "at_low_count": 2,
         "drop_count": 1,
         "stale": false
       },
@@ -107,7 +107,7 @@
     "by_nights": []
   },
   "meta": {
-    "generated_at": "2027-01-02T10:09:09+00:00",
+    "generated_at": "2027-01-02T15:16:43+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

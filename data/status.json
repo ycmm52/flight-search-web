@@ -3,19 +3,19 @@
   "data": {
     "budget": {
       "local_date": "2027-01-02",
-      "used": 21,
+      "used": 22,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 39,
+      "remaining": 38,
       "min_seconds_between_fetches": 8.0
     },
     "units": {
       "total_configured": 24,
       "active": 24,
       "past": 0,
-      "fresh": 24,
-      "stale": 0,
+      "fresh": 22,
+      "stale": 2,
       "never_attempted": 0,
       "backoff": 0,
       "next_backoff_expiry": null
@@ -28,17 +28,17 @@
         "fresh_units": 8,
         "stale_units": 0,
         "backoff_units": 0,
-        "observations": 1174,
+        "observations": 1181,
         "min_departure_date": "2027-05-01",
         "max_departure_date": "2027-06-19",
-        "last_captured_at": "2027-01-02T09:18:25+00:00"
+        "last_captured_at": "2027-01-02T15:16:43+00:00"
       },
       {
         "name": "return",
         "trip": "ONE_WAY",
         "active_units": 16,
-        "fresh_units": 16,
-        "stale_units": 0,
+        "fresh_units": 14,
+        "stale_units": 2,
         "backoff_units": 0,
         "observations": 3330,
         "min_departure_date": "2027-05-09",
@@ -53,6 +53,16 @@
       "interval_seconds": 60.0
     },
     "recent_runs": [
+      {
+        "id": 114,
+        "started_at": "2027-01-02T14:09:17+00:00",
+        "finished_at": "2027-01-02T15:16:44+00:00",
+        "attempted": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "observations": 7,
+        "note": null
+      },
       {
         "id": 113,
         "started_at": "2027-01-02T08:59:55+00:00",
@@ -142,16 +152,6 @@
         "failed": 0,
         "observations": 0,
         "note": "no unit is currently eligible (24 inside the refresh window)"
-      },
-      {
-        "id": 104,
-        "started_at": "2026-12-31T14:23:58+00:00",
-        "finished_at": "2026-12-31T15:30:48+00:00",
-        "attempted": 9,
-        "succeeded": 9,
-        "failed": 0,
-        "observations": 94,
-        "note": null
       }
     ],
     "db_stats": {
@@ -164,10 +164,10 @@
       },
       "schema_version": 5,
       "tables": {
-        "observation": 4504,
+        "observation": 4511,
         "unit_state": 24,
         "api_ledger": 24,
-        "run_log": 113,
+        "run_log": 114,
         "runtime_state": 1,
         "fetch_cache": 24
       },
@@ -235,7 +235,7 @@
     }
   },
   "meta": {
-    "generated_at": "2027-01-02T10:09:09+00:00",
+    "generated_at": "2027-01-02T15:16:43+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

@@ -134,7 +134,7 @@
         "total_slots": 8,
         "at_low_slots": 0,
         "meets_target_slots": 0,
-        "stale_slots": 0,
+        "stale_slots": 1,
         "cheapest_slot_key": "2027-05-01..2027-05-09",
         "cheapest_latest_price": 7865.0,
         "most_expensive_latest_price": 13082.0,
@@ -1081,7 +1081,7 @@
         "currency": "TWD",
         "status": "priced",
         "covered_by_config": true,
-        "stale": false,
+        "stale": true,
         "latest_price": 13082.0,
         "best_price": 11012.0,
         "prev_delta": 0.0,
@@ -1127,9 +1127,9 @@
             "latest_price": 7610.0,
             "best_price": 5560.0,
             "prev_delta": 0.0,
-            "samples": 20,
-            "unit_batches": 20,
-            "last_seen": "2027-01-01T14:03:08+00:00",
+            "samples": 21,
+            "unit_batches": 21,
+            "last_seen": "2027-01-02T15:16:43+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -1253,6 +1253,7 @@
           13072.0,
           13072.0,
           13072.0,
+          13082.0,
           13082.0,
           13082.0,
           13082.0,
@@ -1632,7 +1633,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2027-01-02T10:09:09+00:00",
+    "generated_at": "2027-01-02T15:16:43+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

@@ -287,98 +287,6 @@
         "total_rows": 28
       },
       {
-        "flight_uid": "outbound|TPE-NGO|2027-06-05||TWD|CX:CX530:s0:",
-        "flight_key": "CX:CX530:s0:",
-        "leg": "outbound",
-        "origin": "TPE",
-        "destination": "NGO",
-        "departure_date": "2027-06-05",
-        "return_date": null,
-        "currency": "TWD",
-        "airline": "CX",
-        "airline_name": "Cathay Pacific",
-        "flight_number": "530",
-        "return_airline": null,
-        "return_airline_name": null,
-        "return_flight_number": null,
-        "departure_at": "2027-06-05T11:30:00",
-        "arrival_at": "2027-06-05T15:30:00",
-        "outbound_arrival_at": "2027-06-05T15:30:00",
-        "return_departure_at": null,
-        "duration_min": 180,
-        "outbound_duration_min": 180,
-        "return_duration_min": null,
-        "total_duration_min": 180,
-        "stops": 0,
-        "outbound_stops": 0,
-        "return_stops": null,
-        "effective_stops": 0,
-        "self_transfer": null,
-        "mixed_cabin": null,
-        "layovers_json": null,
-        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "nights": null,
-        "schedule_changed": false,
-        "first_departure_at": "2027-06-05T11:30:00",
-        "latest_departure_at": "2027-06-05T11:30:00",
-        "schedule_changes": [],
-        "samples": 20,
-        "unit_batches": 20,
-        "total_batches": 20,
-        "presence_ratio": 1.0,
-        "present_in_latest": true,
-        "latest_price": 11640.0,
-        "prev_price": 11838.0,
-        "prev_delta": -198.0,
-        "prev_delta_pct": -1.67,
-        "last_delta": -198.0,
-        "last_delta_pct": -1.67,
-        "first_price": 12368.0,
-        "net_delta": -728.0,
-        "net_delta_pct": -5.89,
-        "min_price": 11640.0,
-        "best_price": 11640.0,
-        "median_price": 11840.0,
-        "max_price": 12369.0,
-        "price_range": 729.0,
-        "price_stddev": 220.92,
-        "price_changes": 10,
-        "from_low": 0.0,
-        "unit_latest_min": 7610.0,
-        "premium_vs_unit_min": 4030.0,
-        "percentile_rank": 0.0,
-        "buy_signal": "at_low",
-        "best_captured_at": "2027-01-01T14:03:08+00:00",
-        "best_airline": "CX",
-        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTA1Ih8KA1RQRRIKMjAyNy0wNi0wNRoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
-        "first_seen": "2026-12-11T13:10:12+00:00",
-        "last_seen": "2027-01-01T14:03:08+00:00",
-        "unit_last_seen": "2027-01-01T14:03:08+00:00",
-        "sparkline_prices": [
-          12368.0,
-          12368.0,
-          12368.0,
-          12369.0,
-          11839.0,
-          11840.0,
-          11840.0,
-          11840.0,
-          11840.0,
-          11840.0,
-          11840.0,
-          11838.0,
-          11840.0,
-          11838.0,
-          11838.0,
-          11838.0,
-          11837.0,
-          11839.0,
-          11838.0,
-          11640.0
-        ],
-        "total_rows": 28
-      },
-      {
         "flight_uid": "outbound|TPE-NGO|2027-05-15||TWD|CX:CX530:s0:",
         "flight_key": "CX:CX530:s0:",
         "leg": "outbound",
@@ -446,6 +354,97 @@
         "first_seen": "2026-12-12T20:32:48+00:00",
         "last_seen": "2027-01-01T18:58:49+00:00",
         "unit_last_seen": "2027-01-01T18:58:49+00:00",
+        "sparkline_prices": [
+          12368.0,
+          12368.0,
+          12369.0,
+          11839.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11840.0,
+          11838.0,
+          11838.0,
+          11838.0,
+          11837.0,
+          11839.0,
+          11838.0,
+          11641.0
+        ],
+        "total_rows": 28
+      },
+      {
+        "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|CX:CX530:s0:",
+        "flight_key": "CX:CX530:s0:",
+        "leg": "outbound",
+        "origin": "TPE",
+        "destination": "NGO",
+        "departure_date": "2027-05-22",
+        "return_date": null,
+        "currency": "TWD",
+        "airline": "CX",
+        "airline_name": "Cathay Pacific",
+        "flight_number": "530",
+        "return_airline": null,
+        "return_airline_name": null,
+        "return_flight_number": null,
+        "departure_at": "2027-05-22T11:30:00",
+        "arrival_at": "2027-05-22T15:30:00",
+        "outbound_arrival_at": "2027-05-22T15:30:00",
+        "return_departure_at": null,
+        "duration_min": 180,
+        "outbound_duration_min": 180,
+        "return_duration_min": null,
+        "total_duration_min": 180,
+        "stops": 0,
+        "outbound_stops": 0,
+        "return_stops": null,
+        "effective_stops": 0,
+        "self_transfer": null,
+        "mixed_cabin": null,
+        "layovers_json": null,
+        "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTIyIh8KA1RQRRIKMjAyNy0wNS0yMhoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "nights": null,
+        "schedule_changed": false,
+        "first_departure_at": "2027-05-22T11:30:00",
+        "latest_departure_at": "2027-05-22T11:30:00",
+        "schedule_changes": [],
+        "samples": 19,
+        "unit_batches": 19,
+        "total_batches": 19,
+        "presence_ratio": 1.0,
+        "present_in_latest": true,
+        "latest_price": 11641.0,
+        "prev_price": 11838.0,
+        "prev_delta": -197.0,
+        "prev_delta_pct": -1.66,
+        "last_delta": -197.0,
+        "last_delta_pct": -1.66,
+        "first_price": 12368.0,
+        "net_delta": -727.0,
+        "net_delta_pct": -5.88,
+        "min_price": 11641.0,
+        "best_price": 11641.0,
+        "median_price": 11840.0,
+        "max_price": 12369.0,
+        "price_range": 728.0,
+        "price_stddev": 202.33,
+        "price_changes": 8,
+        "from_low": 0.0,
+        "unit_latest_min": 6307.0,
+        "premium_vs_unit_min": 5334.0,
+        "percentile_rank": 0.0,
+        "buy_signal": "at_low",
+        "best_captured_at": "2027-01-01T19:11:56+00:00",
+        "best_airline": "CX",
+        "best_booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTIyIh8KA1RQRRIKMjAyNy0wNS0yMhoDTkdPKgJDWDIDNTMwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+        "first_seen": "2026-12-12T20:32:58+00:00",
+        "last_seen": "2027-01-01T19:11:56+00:00",
+        "unit_last_seen": "2027-01-01T19:11:56+00:00",
         "sparkline_prices": [
           12368.0,
           12368.0,
@@ -559,7 +558,7 @@
           11640.0,
           14181.0
         ],
-        "total_rows": 114
+        "total_rows": 115
       },
       {
         "flight_uid": "return|NRT-TPE|2027-05-16||TWD|MM:MM623:s0:",
@@ -648,7 +647,7 @@
           6698.0,
           7311.0
         ],
-        "total_rows": 114
+        "total_rows": 115
       },
       {
         "flight_uid": "return|NRT-TPE|2027-05-30||TWD|IT:IT701:s0:",
@@ -739,7 +738,7 @@
           5848.0,
           6380.0
         ],
-        "total_rows": 114
+        "total_rows": 115
       },
       {
         "flight_uid": "return|HND-TPE|2027-05-23||TWD|NH:NH753:s1:KMQ",
@@ -830,7 +829,7 @@
           51921.0,
           51991.0
         ],
-        "total_rows": 114
+        "total_rows": 115
       },
       {
         "flight_uid": "return|HND-TPE|2027-06-13||TWD|7G:7G51:s1:FUK",
@@ -918,7 +917,7 @@
           52473.0,
           52530.0
         ],
-        "total_rows": 114
+        "total_rows": 115
       }
     ],
     "best_deals": [
@@ -1010,7 +1009,7 @@
           5099.0,
           5099.0
         ],
-        "total_rows": 20
+        "total_rows": 19
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-06-12||TWD|IT:IT206:s0:",
@@ -1100,7 +1099,7 @@
           6199.0,
           6199.0
         ],
-        "total_rows": 20
+        "total_rows": 19
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-22||TWD|MM:MM724:s0:",
@@ -1191,7 +1190,7 @@
           6510.0,
           6510.0
         ],
-        "total_rows": 20
+        "total_rows": 19
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-05-29||TWD|UO:UO117:s1:HKG",
@@ -1278,7 +1277,7 @@
           6699.0,
           6675.0
         ],
-        "total_rows": 20
+        "total_rows": 19
       },
       {
         "flight_uid": "outbound|TPE-NGO|2027-06-19||TWD|UO:UO117:s1:HKG",
@@ -1380,7 +1379,7 @@
           6675.0,
           6675.0
         ],
-        "total_rows": 20
+        "total_rows": 19
       }
     ],
     "best_trips": [
@@ -1510,20 +1509,30 @@
     ],
     "budget": {
       "local_date": "2027-01-02",
-      "used": 21,
+      "used": 22,
       "cap": 60,
       "daily_page_fetches_ceiling": 100,
       "min_seconds_between_fetches_floor": 2.0,
-      "remaining": 39
+      "remaining": 38
     },
     "coverage": {
       "total_active_units": 24,
-      "fresh_units": 24,
-      "stale_units": 0,
+      "fresh_units": 22,
+      "stale_units": 2,
       "never_attempted": 0,
       "backoff_units": 0
     },
     "recent_runs": [
+      {
+        "id": 114,
+        "started_at": "2027-01-02T14:09:17+00:00",
+        "finished_at": "2027-01-02T15:16:44+00:00",
+        "attempted": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "observations": 7,
+        "note": null
+      },
       {
         "id": 113,
         "started_at": "2027-01-02T08:59:55+00:00",
@@ -1563,21 +1572,11 @@
         "failed": 0,
         "observations": 94,
         "note": null
-      },
-      {
-        "id": 109,
-        "started_at": "2027-01-01T13:40:22+00:00",
-        "finished_at": "2027-01-01T14:42:55+00:00",
-        "attempted": 3,
-        "succeeded": 3,
-        "failed": 0,
-        "observations": 29,
-        "note": null
       }
     ]
   },
   "meta": {
-    "generated_at": "2027-01-02T10:09:09+00:00",
+    "generated_at": "2027-01-02T15:16:43+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
