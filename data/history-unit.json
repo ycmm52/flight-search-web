@@ -16,13 +16,13 @@
           "currency": "TWD"
         },
         "summary": {
-          "samples": 17,
+          "samples": 18,
           "latest_price": 4740.0,
           "prev_price": 4740.0,
           "net_delta": 300.0,
           "best_price": 4440.0,
           "from_low": 300.0,
-          "total_batches": 17
+          "total_batches": 18
         },
         "sparkline": [
           4440.0,
@@ -34,6 +34,7 @@
           4440.0,
           4440.0,
           4440.0,
+          4740.0,
           4740.0,
           4740.0,
           4740.0,
@@ -59,7 +60,7 @@
             "captured_at": "2026-12-14T12:24:45+00:00",
             "prev_delta": null,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -76,7 +77,7 @@
             "captured_at": "2026-12-15T13:16:34+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -93,7 +94,7 @@
             "captured_at": "2026-12-16T13:20:02+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -110,7 +111,7 @@
             "captured_at": "2026-12-17T13:23:32+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -127,7 +128,7 @@
             "captured_at": "2026-12-18T13:27:04+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -144,7 +145,7 @@
             "captured_at": "2026-12-19T14:54:59+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -161,7 +162,7 @@
             "captured_at": "2026-12-20T18:15:09+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -178,7 +179,7 @@
             "captured_at": "2026-12-21T21:28:25+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -195,7 +196,7 @@
             "captured_at": "2026-12-23T00:36:00+00:00",
             "prev_delta": 0.0,
             "from_low": 0.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -212,7 +213,7 @@
             "captured_at": "2026-12-24T03:47:23+00:00",
             "prev_delta": 300.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -229,7 +230,7 @@
             "captured_at": "2026-12-25T07:06:31+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -246,7 +247,7 @@
             "captured_at": "2026-12-26T10:23:50+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -263,7 +264,7 @@
             "captured_at": "2026-12-27T11:31:54+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -280,7 +281,7 @@
             "captured_at": "2026-12-28T14:37:30+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -297,7 +298,7 @@
             "captured_at": "2026-12-29T17:52:00+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -314,7 +315,7 @@
             "captured_at": "2026-12-30T20:52:45+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
           },
           {
             "origin": "TPE",
@@ -331,14 +332,31 @@
             "captured_at": "2026-12-31T23:51:31+00:00",
             "prev_delta": 0.0,
             "from_low": 300.0,
-            "total_batches": 17
+            "total_batches": 18
+          },
+          {
+            "origin": "TPE",
+            "destination": "NGO",
+            "departure_date": "2027-05-01",
+            "return_date": null,
+            "currency": "TWD",
+            "price": 4740.0,
+            "airline": "MM",
+            "airline_name": "Peach Aviation",
+            "flight_number": "724",
+            "stops": 0,
+            "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW",
+            "captured_at": "2027-01-02T04:12:16+00:00",
+            "prev_delta": 0.0,
+            "from_low": 300.0,
+            "total_batches": 18
           }
         ]
       }
     ]
   },
   "meta": {
-    "generated_at": "2027-01-01T19:51:14+00:00",
+    "generated_at": "2027-01-02T04:59:48+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,

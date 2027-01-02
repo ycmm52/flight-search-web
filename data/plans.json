@@ -130,7 +130,7 @@
         "total_slots": 8,
         "at_low_slots": 0,
         "meets_target_slots": 0,
-        "stale_slots": 0,
+        "stale_slots": 2,
         "cheapest_slot_key": "2027-05-01..2027-05-09",
         "cheapest_latest_price": 7865.0,
         "most_expensive_latest_price": 13082.0,
@@ -152,8 +152,8 @@
         "stale": false,
         "latest_price": 7865.0,
         "best_price": 7548.0,
-        "prev_delta": 6.0,
-        "prev_delta_pct": 0.07634559104211731,
+        "prev_delta": 0.0,
+        "prev_delta_pct": 0.0,
         "from_low": 317.0,
         "at_low": false,
         "meets_target": false,
@@ -195,9 +195,9 @@
             "latest_price": 4740.0,
             "best_price": 4440.0,
             "prev_delta": 0.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2026-12-31T23:51:31+00:00",
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T04:12:16+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA1LTAxIh8KA1RQRRIKMjAyNy0wNS0wMRoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -230,10 +230,10 @@
             "layovers_json": null,
             "latest_price": 3125.0,
             "best_price": 3119.0,
-            "prev_delta": 6.0,
-            "samples": 12,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T00:27:09+00:00",
+            "prev_delta": 0.0,
+            "samples": 13,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T04:47:55+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA1LTA5Ih4KA05SVBIKMjAyNy0wNS0wORoDVFBFKgJHSzICMTNqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 7865.0,
@@ -315,6 +315,9 @@
           7859.0,
           7859.0,
           7859.0,
+          7865.0,
+          7865.0,
+          7865.0,
           7865.0
         ]
       },
@@ -329,7 +332,7 @@
         "currency": "TWD",
         "status": "priced",
         "covered_by_config": true,
-        "stale": false,
+        "stale": true,
         "latest_price": 10008.0,
         "best_price": 10004.0,
         "prev_delta": 4.0,
@@ -375,9 +378,9 @@
             "latest_price": 6699.0,
             "best_price": 6699.0,
             "prev_delta": 0.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T00:15:17+00:00",
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T04:36:02+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA1LTA4Ih8KA1RQRRIKMjAyNy0wNS0wOBoDSEtHKgJVTzIDMTE3Ih8KA0hLRxIKMjAyNy0wNS0wORoDTkdPKgJVTzIDNjkwagcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -496,6 +499,7 @@
           10004.0,
           10004.0,
           10004.0,
+          10008.0,
           10008.0
         ]
       },
@@ -1306,9 +1310,9 @@
             "latest_price": 6199.0,
             "best_price": 6199.0,
             "prev_delta": 0.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T00:39:02+00:00",
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T04:59:48+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEyIh8KA1RQRRIKMjAyNy0wNi0xMhoDTkdPKgJJVDIDMjA2agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -1427,6 +1431,7 @@
           11067.0,
           11067.0,
           11073.0,
+          11073.0,
           11073.0
         ]
       },
@@ -1441,7 +1446,7 @@
         "currency": "TWD",
         "status": "priced",
         "covered_by_config": true,
-        "stale": false,
+        "stale": true,
         "latest_price": 11430.0,
         "best_price": 10031.0,
         "prev_delta": 3.0,
@@ -1616,7 +1621,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2027-01-01T19:51:14+00:00",
+    "generated_at": "2027-01-02T04:59:48+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
