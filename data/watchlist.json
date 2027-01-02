@@ -269,11 +269,11 @@
         "label": "TPE→NGO IT206 · NRT→TPE IT701",
         "status": "ok",
         "latest_price": 13579.0,
-        "prev_delta": 532.0,
+        "prev_delta": 0.0,
         "best_price": 12438.0,
         "from_low": 1141.0,
-        "samples": 37,
-        "last_captured_at": "2027-01-01T19:38:08+00:00",
+        "samples": 38,
+        "last_captured_at": "2027-01-02T19:57:51+00:00",
         "points": [
           {
             "captured_at": "2026-12-12T20:33:33+00:00",
@@ -422,6 +422,10 @@
           {
             "captured_at": "2027-01-01T19:38:08+00:00",
             "price": 13579.0
+          },
+          {
+            "captured_at": "2027-01-02T19:57:51+00:00",
+            "price": 13579.0
           }
         ],
         "sparkline_prices": [
@@ -461,6 +465,7 @@
           13036.0,
           13047.0,
           13047.0,
+          13579.0,
           13579.0
         ]
       }
@@ -468,7 +473,7 @@
     "count": 2
   },
   "meta": {
-    "generated_at": "2027-01-02T15:16:43+00:00",
+    "generated_at": "2027-01-02T20:21:37+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
