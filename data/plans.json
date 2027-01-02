@@ -60,6 +60,10 @@
         "name": "EVA Air"
       },
       {
+        "code": "CA",
+        "name": "Air China"
+      },
+      {
         "code": "CI",
         "name": "China Airlines"
       },
@@ -130,7 +134,7 @@
         "total_slots": 8,
         "at_low_slots": 0,
         "meets_target_slots": 0,
-        "stale_slots": 2,
+        "stale_slots": 0,
         "cheapest_slot_key": "2027-05-01..2027-05-09",
         "cheapest_latest_price": 7865.0,
         "most_expensive_latest_price": 13082.0,
@@ -332,11 +336,11 @@
         "currency": "TWD",
         "status": "priced",
         "covered_by_config": true,
-        "stale": true,
+        "stale": false,
         "latest_price": 10008.0,
         "best_price": 10004.0,
-        "prev_delta": 4.0,
-        "prev_delta_pct": 0.03998400639744103,
+        "prev_delta": 0.0,
+        "prev_delta_pct": 0.0,
         "from_low": 4.0,
         "at_low": false,
         "meets_target": false,
@@ -413,10 +417,10 @@
             "layovers_json": null,
             "latest_price": 3309.0,
             "best_price": 3305.0,
-            "prev_delta": 4.0,
-            "samples": 13,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T05:06:19+00:00",
+            "prev_delta": 0.0,
+            "samples": 14,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T09:35:20+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho-EgoyMDI3LTA1LTE2Ih4KA05SVBIKMjAyNy0wNS0xNhoDVFBFKgJHSzICMTNqBwgBEgNOUlRyBwgBEgNUUEVAAUgBcAGCAQsI____________AZgBAg&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 10008.0,
@@ -499,6 +503,8 @@
           10004.0,
           10004.0,
           10004.0,
+          10008.0,
+          10008.0,
           10008.0,
           10008.0
         ]
@@ -1267,8 +1273,8 @@
         "stale": false,
         "latest_price": 11073.0,
         "best_price": 10405.0,
-        "prev_delta": 6.0,
-        "prev_delta_pct": 0.05421523448088912,
+        "prev_delta": 0.0,
+        "prev_delta_pct": 0.0,
         "from_low": 668.0,
         "at_low": false,
         "meets_target": false,
@@ -1276,8 +1282,8 @@
         "is_cheapest_slot": false,
         "diff_vs_cheapest": 3208.0,
         "outbound_count": 8,
-        "return_count": 22,
-        "flight_count": 176,
+        "return_count": 28,
+        "flight_count": 224,
         "best_combo": {
           "outbound": {
             "flight_uid": "outbound|TPE-NGO|2027-06-12||TWD|IT:IT206:s0:",
@@ -1345,10 +1351,10 @@
             "layovers_json": null,
             "latest_price": 4874.0,
             "best_price": 4845.0,
-            "prev_delta": 6.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T05:14:47+00:00",
+            "prev_delta": 0.0,
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T09:43:47+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTIwIh8KA0hORBIKMjAyNy0wNi0yMBoDVFBFKgJJVDIDMjE3agcIARIDSE5EcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 11073.0,
@@ -1364,7 +1370,7 @@
             "min_total_price": 11073.0,
             "best_total_price": 10405.0,
             "outbound_count": 8,
-            "return_count": 4,
+            "return_count": 10,
             "cheapest_outbound_uid": "outbound|TPE-NGO|2027-06-12||TWD|IT:IT206:s0:",
             "cheapest_return_uid": "return|HND-TPE|2027-06-20||TWD|IT:IT217:s0:"
           },
@@ -1432,6 +1438,8 @@
           11067.0,
           11073.0,
           11073.0,
+          11073.0,
+          11073.0,
           11073.0
         ]
       },
@@ -1446,11 +1454,11 @@
         "currency": "TWD",
         "status": "priced",
         "covered_by_config": true,
-        "stale": true,
+        "stale": false,
         "latest_price": 11430.0,
         "best_price": 10031.0,
-        "prev_delta": 3.0,
-        "prev_delta_pct": 0.026253609871357313,
+        "prev_delta": 0.0,
+        "prev_delta_pct": 0.0,
         "from_low": 1399.0,
         "at_low": false,
         "meets_target": false,
@@ -1492,9 +1500,9 @@
             "latest_price": 6510.0,
             "best_price": 5140.0,
             "prev_delta": 0.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T04:49:25+00:00",
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T09:18:25+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTE5Ih8KA1RQRRIKMjAyNy0wNi0xORoDTkdPKgJNTTIDNzI0agcIARIDVFBFcgcIARIDTkdPQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "return": {
@@ -1527,10 +1535,10 @@
             "layovers_json": null,
             "latest_price": 4920.0,
             "best_price": 4891.0,
-            "prev_delta": 3.0,
-            "samples": 17,
-            "unit_batches": 17,
-            "last_seen": "2027-01-01T05:40:08+00:00",
+            "prev_delta": 0.0,
+            "samples": 18,
+            "unit_batches": 18,
+            "last_seen": "2027-01-02T10:09:09+00:00",
             "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTI3Ih8KA05SVBIKMjAyNy0wNi0yNxoDVFBFKgJTTDIDMzk1agcIARIDTlJUcgcIARIDVFBFQAFIAXABggELCP___________wGYAQI&curr=TWD&hl=zh-TW&gl=TW"
           },
           "total_price": 11430.0,
@@ -1613,6 +1621,9 @@
           11427.0,
           11427.0,
           11427.0,
+          11430.0,
+          11430.0,
+          11430.0,
           11430.0
         ]
       }
@@ -1621,7 +1632,7 @@
     "database_missing": false
   },
   "meta": {
-    "generated_at": "2027-01-02T04:59:48+00:00",
+    "generated_at": "2027-01-02T10:09:09+00:00",
     "read_only": true,
     "schema_version": 5,
     "database_missing": false,
